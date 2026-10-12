@@ -1,10 +1,10 @@
 ﻿=== WP Affiliate Disclosure ===
 
-Contributors: mojofywp, freemius
+Contributors: mojofywp
 Requires at least: 5.8
 Requires PHP: 7.4
-Tested up to: 6.7.1
-Stable tag: 1.4.0
+Tested up to: 7.1.3
+Stable tag: 1.4.1
 Tags: affiliate, disclosure, affiliate disclosure, affiliate disclosure statement, disclosure statement, FTC-compliant disclosure, affiliate disclaimer, affiliate disclaimer statement, FTC, FTC disclosure statement
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -95,6 +95,11 @@ WP Affiliate Disclosure is compatible with most of the themes that follow wordpr
 Yes, absolutely! The plugin comes with a PO file that you can use to translate WP Affiliate Disclosure to any desired language.
 
 == Changelog ==
+
+= 1.4.1 =
+
+* Updated: Freemius SDK to 2.13.5.
+* Compatibility: Tested up to WordPress 7.1.3.
 
 = 1.4.0 =
 
