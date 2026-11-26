@@ -15,6 +15,16 @@ namespace WPADC\Styling;
 final class Presets {
 
 	/**
+	 * Built-in preset slugs, in display order. Single source of truth for the
+	 * slug list (fix 04.2): get_all() is keyed by exactly these, and PostMeta,
+	 * Schema and the editor data read them.
+	 */
+	const SLUGS = array( 'minimal', 'boxed', 'banner', 'inline' );
+
+	/** Pseudo-preset: "use the rule's own custom style" (not a built-in). */
+	const CUSTOM = 'custom';
+
+	/**
 	 * All shipped presets keyed by slug.
 	 *
 	 * Values mirror spec 01 § Presets exactly.

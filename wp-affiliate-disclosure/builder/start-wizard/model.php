@@ -104,6 +104,11 @@ class WPADC_Start_Wizard_Model {
 	public function create_rule() {
 		$values = wpadcb_get_start_wizard_data();
 
+		// v1.5: never create a rule with an empty post type (it would render nothing).
+		if ( is_array( $values ) && isset( $values['post_type'] ) && '' === trim( (string) $values['post_type'] ) ) {
+			$values['post_type'] = 'post';
+		}
+
 		$id = null;
 		$meta_prefix = wpadc()->plugin_meta_prefix();
 
@@ -119,6 +124,11 @@ class WPADC_Start_Wizard_Model {
 
 				$default = wpadcb_default_meta();
 				$checkboxes = wpadcb_checkbox_meta();
+
+				// Rule text goes through kses like REST and import (the option holds slashed text).
+				if ( isset( $values['disclosure_statement'] ) ) {
+					$values['disclosure_statement'] = $this->kses_statement( $values['disclosure_statement'] );
+				}
 
 				// update meta
 				if ( !empty( $default ) && is_array( $default ) ) {
@@ -144,6 +154,22 @@ class WPADC_Start_Wizard_Model {
 
 		} // end - $values[rule_name]
 		
+	}
+
+	/**
+	 * Run slashed rule text (as it comes from $_POST) through wp_kses_post(),
+	 * the same as the REST and import paths, and return it slashed again.
+	 * Non-strings become ''.
+	 *
+	 * @access public
+	 * @param mixed $value Slashed rule text.
+	 * @return string
+	 */
+	public function kses_statement( $value ) {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		return wp_slash( wp_kses_post( wp_unslash( $value ) ) );
 	}
 
 	/**

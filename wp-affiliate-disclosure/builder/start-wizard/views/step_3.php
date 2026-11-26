@@ -33,7 +33,7 @@
         .wpadcb-template-variant-picker button { margin:6px 4px 0 0; }
         </style>
         <div class="wpadcb-form-control wpadcb-template-library">
-            <label class="wpadcb-input-label"><?php _e( 'Start from a template:', WPADC_SLUG ); ?></label>
+            <label class="wpadcb-input-label"><?php esc_html_e( 'Start from a template:', WPADC_SLUG ); ?></label>
             <div class="wpadcb-template-cards">
                 <?php foreach ( $wpadcb_templates as $tpl ) : ?>
                     <div class="wpadcb-template-card" data-template-id="<?php echo esc_attr( $tpl['id'] ); ?>"
@@ -43,12 +43,12 @@
                         <div class="wpadcb-template-card-icon"><span class="dashicons <?php echo esc_attr( $tpl['icon'] ); ?>"></span></div>
                         <div class="wpadcb-template-card-name"><?php echo esc_html( $tpl['name'] ); ?></div>
                         <div class="wpadcb-template-card-desc"><?php echo esc_html( $tpl['description'] ); ?></div>
-                        <button type="button" class="wpadcb-button-info wpadcb-template-use-btn"><?php _e( 'Use This', WPADC_SLUG ); ?></button>
+                        <button type="button" class="wpadcb-button-info wpadcb-template-use-btn"><?php esc_html_e( 'Use This', WPADC_SLUG ); ?></button>
                         <div class="wpadcb-template-variant-picker" style="display:none;">
-                            <label><input type="radio" name="wpadcb-template-variant-<?php echo esc_attr( $tpl['id'] ); ?>" value="short" checked /> <?php _e( 'Short', WPADC_SLUG ); ?></label>
-                            <label><input type="radio" name="wpadcb-template-variant-<?php echo esc_attr( $tpl['id'] ); ?>" value="long" /> <?php _e( 'Long', WPADC_SLUG ); ?></label>
-                            <button type="button" class="wpadcb-button-info wpadcb-template-insert-btn"><?php _e( 'Insert', WPADC_SLUG ); ?></button>
-                            <button type="button" class="wpadcb-button-info wpadcb-template-cancel-btn"><?php _e( 'Cancel', WPADC_SLUG ); ?></button>
+                            <label><input type="radio" name="wpadcb-template-variant-<?php echo esc_attr( $tpl['id'] ); ?>" value="short" checked /> <?php esc_html_e( 'Short', WPADC_SLUG ); ?></label>
+                            <label><input type="radio" name="wpadcb-template-variant-<?php echo esc_attr( $tpl['id'] ); ?>" value="long" /> <?php esc_html_e( 'Long', WPADC_SLUG ); ?></label>
+                            <button type="button" class="wpadcb-button-info wpadcb-template-insert-btn"><?php esc_html_e( 'Insert', WPADC_SLUG ); ?></button>
+                            <button type="button" class="wpadcb-button-info wpadcb-template-cancel-btn"><?php esc_html_e( 'Cancel', WPADC_SLUG ); ?></button>
                         </div>
                     </div>
                 <?php endforeach; ?>

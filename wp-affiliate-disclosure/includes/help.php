@@ -66,7 +66,8 @@ if ( ! function_exists( 'wpadc_help_gs_guides' ) ) :
 /**
  * Get Getting Started guide registry.
  *
- * @return array Map of slug => array( label, summary, icon, renderer ).
+ * @return array Map of slug => array( label, summary, icon, renderer, premium? ).
+ *               `premium` marks a guide about premium-only features (labelled on free).
  */
 function wpadc_help_gs_guides() {
 	return array(
@@ -99,6 +100,7 @@ function wpadc_help_gs_guides() {
 			'summary'  => __( 'After-paragraph, shortcode, and inline placement options.', WPADC_SLUG ),
 			'icon'     => 'dashicons-editor-insertmore',
 			'renderer' => 'wpadc_render_help_gs_placement',
+			'premium'  => true,
 		),
 	);
 }
@@ -454,12 +456,38 @@ function wpadc_render_help_gs_back() {
 }
 endif;
 
+if ( ! function_exists( 'wpadc_help_is_premium' ) ) :
+/**
+ * Whether premium code may run (same Freemius test as the rest of the plugin).
+ *
+ * @return bool
+ */
+function wpadc_help_is_premium() {
+	global $wp_affiliate_disclosure_fs;
+	return is_object( $wp_affiliate_disclosure_fs ) && $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure_fs->can_use_premium_code();
+}
+endif;
+
+if ( ! function_exists( 'wpadc_help_premium_badge' ) ) :
+/**
+ * Print the "Premium" label used on the Help page (free tier only).
+ *
+ * @return void
+ */
+function wpadc_help_premium_badge() {
+	?>
+	<small class="wpadc-help-premium-badge" style="font-size:12px;background:#dba617;color:#fff;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:6px;"><?php esc_html_e( 'Premium', WPADC_SLUG ); ?></small>
+	<?php
+}
+endif;
+
 if ( ! function_exists( 'wpadc_render_help_gs_hub' ) ) :
 /**
  * Render the Getting Started hub — 5 task cards.
  */
 function wpadc_render_help_gs_hub() {
-	$guides = wpadc_help_gs_guides();
+	$guides     = wpadc_help_gs_guides();
+	$is_premium = wpadc_help_is_premium();
 	?>
 	<div class="wpadc-help-tab">
 		<h3><?php esc_html_e( 'Getting Started', WPADC_SLUG ); ?></h3>
@@ -471,7 +499,14 @@ function wpadc_render_help_gs_hub() {
 					<div class="wpadc-gs-card-icon">
 						<span class="dashicons <?php echo esc_attr( $guide['icon'] ); ?>"></span>
 					</div>
-					<h4><?php echo esc_html( $guide['label'] ); ?></h4>
+					<h4>
+						<?php echo esc_html( $guide['label'] ); ?>
+						<?php
+						if ( ! $is_premium && ! empty( $guide['premium'] ) ) {
+							wpadc_help_premium_badge();
+						}
+						?>
+					</h4>
 					<p><?php echo esc_html( $guide['summary'] ); ?></p>
 					<span class="wpadc-gs-card-cta"><?php esc_html_e( 'Start &rarr;', WPADC_SLUG ); ?></span>
 				</a>
@@ -715,18 +750,33 @@ if ( ! function_exists( 'wpadc_render_help_gs_placement' ) ) :
  * Guide: Precise Placement — after-paragraph, shortcode, and shortcode reference.
  */
 function wpadc_render_help_gs_placement() {
-	global $wp_affiliate_disclosure_fs;
-
-	$is_premium = is_object( $wp_affiliate_disclosure_fs ) && $wp_affiliate_disclosure_fs->can_use_premium_code();
+	$is_premium = wpadc_help_is_premium();
 	$img        = wpadc()->plugin_url( 'assets/img/help/' );
 	?>
 	<div class="wpadc-help-tab">
 		<?php wpadc_render_help_gs_back(); ?>
-		<h3><?php esc_html_e( 'Precise Placement', WPADC_SLUG ); ?></h3>
+		<h3>
+			<?php esc_html_e( 'Precise Placement', WPADC_SLUG ); ?>
+			<?php
+			if ( ! $is_premium ) {
+				wpadc_help_premium_badge();
+			}
+			?>
+		</h3>
 		<p><?php esc_html_e( 'Beyond Before and After Content, v1.4 adds after-paragraph insertion and an enhanced shortcode. All placement options are set under Show Statement At in the rule editor.', WPADC_SLUG ); ?></p>
+		<?php if ( ! $is_premium ) : ?>
+			<p><strong><?php esc_html_e( 'Premium:', WPADC_SLUG ); ?></strong> <?php esc_html_e( 'After-paragraph and Shortcode placements are part of the premium version. The free version places the disclosure Before or After Content.', WPADC_SLUG ); ?></p>
+		<?php endif; ?>
 
 		<div class="wpadc-gs-section">
-			<h4><?php esc_html_e( 'After-paragraph placement', WPADC_SLUG ); ?></h4>
+			<h4>
+				<?php esc_html_e( 'After-paragraph placement', WPADC_SLUG ); ?>
+				<?php
+				if ( ! $is_premium ) {
+					wpadc_help_premium_badge();
+				}
+				?>
+			</h4>
 			<p><?php esc_html_e( 'After P1, After P2, and After P3 insert the disclosure after the 1st, 2nd, or 3rd paragraph of your post content. Only direct child paragraphs of the content container are counted — paragraphs inside other injected disclosure blocks are ignored. If the post has fewer paragraphs than selected, the disclosure appears after the last paragraph.', WPADC_SLUG ); ?></p>
 			<figure class="wpadc-gs-figure  wpadc-gs-figure-small">
 				<img src="<?php echo esc_url( $img . 'placement-after-paragraph.png' ); ?>" alt="<?php esc_attr_e( 'Frontend post showing the disclosure correctly positioned after the first content paragraph', WPADC_SLUG ); ?>" />
@@ -742,9 +792,11 @@ function wpadc_render_help_gs_placement() {
 		<div class="wpadc-gs-section">
 			<h4>
 				<?php esc_html_e( 'Shortcode placement', WPADC_SLUG ); ?>
-				<?php if ( ! $is_premium ) : ?>
-					<small style="font-size:12px;background:#dba617;color:#fff;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:6px;"><?php esc_html_e( 'Premium', WPADC_SLUG ); ?></small>
-				<?php endif; ?>
+				<?php
+				if ( ! $is_premium ) {
+					wpadc_help_premium_badge();
+				}
+				?>
 			</h4>
 			<p><?php esc_html_e( 'Select the Shortcode position in the rule editor to get a [wpadc] shortcode you can paste directly into post content. This places the disclosure exactly where you put it — useful when you want it next to a specific product or link.', WPADC_SLUG ); ?></p>
 			<figure class="wpadc-gs-figure">

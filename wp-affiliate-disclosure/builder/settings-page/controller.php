@@ -242,14 +242,14 @@ class WPADC_Builder_Settings {
 		$totals = $this->_model->get_total_items();
 
 		if ( $wp_affiliate_disclosure_fs->can_use_premium_code() ) {
-			if ( isset( $_POST['_wpadcb_create_item_nonce'] ) && wp_verify_nonce( $_POST['_wpadcb_create_item_nonce'] , 'wpadcb_create_item' ) && !empty( $values ) ) {
+			if ( isset( $_POST['_wpadcb_create_item_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpadcb_create_item_nonce'] ) ) , 'wpadcb_create_item' ) && !empty( $values ) ) {
 				$id = $this->_model->create_new( $values );	
 				if ( !empty( $id ) )
 					$status = true;
 			}	
 		} else {
 			if ( $totals < 1 ) {
-				if ( isset( $_POST['_wpadcb_create_item_nonce'] ) && wp_verify_nonce( $_POST['_wpadcb_create_item_nonce'] , 'wpadcb_create_item' ) && !empty( $values ) ) {
+				if ( isset( $_POST['_wpadcb_create_item_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpadcb_create_item_nonce'] ) ) , 'wpadcb_create_item' ) && !empty( $values ) ) {
 					$id = $this->_model->create_new( $values );	
 					if ( !empty( $id ) )
 						$status = true;
@@ -304,7 +304,7 @@ class WPADC_Builder_Settings {
 		$id = ( isset( $_POST['wpadcb_item_id'] ) ? intval( $_POST['wpadcb_item_id'] ) : 0 );
 		$values = ( isset( $_POST['wpadcb_item'] ) ? $_POST['wpadcb_item'] : array() );
 
-		if ( isset( $_POST['_wpadcb_update_settings_nonce'] ) && !empty( $_POST['_wpadcb_update_settings_nonce'] ) && wp_verify_nonce( $_POST['_wpadcb_update_settings_nonce'] , 'wpadcb_update_settings' ) && !empty( $values ) && !empty( $id ) ) {
+		if ( isset( $_POST['_wpadcb_update_settings_nonce'] ) && !empty( $_POST['_wpadcb_update_settings_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpadcb_update_settings_nonce'] ) ) , 'wpadcb_update_settings' ) && !empty( $values ) && !empty( $id ) ) {
 			$status = $this->_model->update_settings( $id , $values );	
 		}	
 
@@ -360,6 +360,12 @@ class WPADC_Builder_Settings {
 	 * @return string
 	 */
 	public function update_overview() {
+
+		// Read-only refresh of the rule list: admins only (the JS sends no nonce).
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$this->deny_request();
+		}
+
 		$items = $this->_model->get_all_items();
 		$view = new WPADC_Builder_Settings_View();
 		if (defined('DOING_AJAX') && DOING_AJAX) {
@@ -376,10 +382,22 @@ class WPADC_Builder_Settings {
 	 * @access public
 	 */
 	public function trigger_wizard_action() {
+		$action = ( isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '' );
+
+		// Admins only. Reset must also carry the wizard nonce; the other actions
+		// verify it in WPADC_Start_Wizard.
+		$allowed = current_user_can( 'manage_options' );
+		if ( $allowed && 'wpadcb-startw-reset' === $action ) {
+			$allowed = ( isset( $_POST['_wpadcb_start_wizard_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpadcb_start_wizard_nonce'] ) ), 'wpadcb_start_wizard' ) );
+		}
+		if ( ! $allowed ) {
+			$this->deny_request();
+		}
+
 		if ( isset( $_POST['action'] ) ) {
 			if (defined('DOING_AJAX') && DOING_AJAX) {
 				$start_wizard = WPADC_Start_Wizard::get_instance();
-				switch( $_POST['action'] ) {
+				switch( $action ) {
 					case 'wpadcb-startw-back':
 						$start_wizard->wizard_back();
 						break;
@@ -399,6 +417,19 @@ class WPADC_Builder_Settings {
 	}	
 
 	/**
+	 * Refuse an AJAX request: 403 with the check_capability() error message.
+	 *
+	 * @access private
+	 */
+	private function deny_request() {
+		wp_die(
+			'error_|_' . esc_html( apply_filters( $this->_hook_prefix . 'check_capability/error_msg' , __( 'You do not have sufficient permissions to perform this action.' , WPADC_SLUG ) , $this ) ),
+			'',
+			array( 'response' => 403 )
+		);
+	}
+
+	/**
 	 * make sure only user with manage_options capability can perform actions
 	 *
 	 * @access public
@@ -413,14 +444,15 @@ class WPADC_Builder_Settings {
 		}
 
 		// do nonce check
-		if ( !( isset( $_POST['_wpdcb_user_action_nonce'] ) && !empty( $_POST['_wpdcb_user_action_nonce'] ) ) || 
-			! wp_verify_nonce( $_POST['_wpdcb_user_action_nonce'], 'wpdcb_user_action' ) ) {
+		// wpscan:ignore WP-CSRF-003  (FP: the || guards the *invalid* condition — wp_verify_nonce always runs; see notes/security-scans/v1.5/01-critical-and-high.md)
+		if ( !( isset( $_POST['_wpdcb_user_action_nonce'] ) && !empty( $_POST['_wpdcb_user_action_nonce'] ) ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpdcb_user_action_nonce'] ) ), 'wpdcb_user_action' ) ) {
 			$invalid = true;
 		}
 
 		if ( $invalid ) {
 			if (defined('DOING_AJAX') && DOING_AJAX) {
-				echo 'error_|_' . apply_filters( $this->_hook_prefix . 'check_capability/error_msg' , __( 'You do not have sufficient permissions to perform this action.' , WPADC_SLUG ) , $this );
+				echo 'error_|_' . esc_html( apply_filters( $this->_hook_prefix . 'check_capability/error_msg' , __( 'You do not have sufficient permissions to perform this action.' , WPADC_SLUG ) , $this ) );
 				exit;
 			} // end - DOING_AJAX
 		}

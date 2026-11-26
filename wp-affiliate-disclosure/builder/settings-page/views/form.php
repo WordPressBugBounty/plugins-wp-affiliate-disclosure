@@ -62,14 +62,14 @@ $post_types = get_post_types( array(
 <div id="wpadcb-form-general" class="wpadcb-form-section">
 
 	<h3 class="wpadcb-form-section-title"><?php 
-_e( 'General', WPADC_SLUG );
+esc_html_e( 'General', WPADC_SLUG );
 ?></h3>
 
 	<div class="wpadcb-form-control">
 		<label class="wpadcb-input-label" for="<?php 
 echo $this->input_id( 'title' );
 ?>"><?php 
-_e( 'Rule Name', WPADC_SLUG );
+esc_html_e( 'Rule Name', WPADC_SLUG );
 ?></label>
 		<input<?php 
 echo $this->attributes( 'title' );
@@ -84,7 +84,7 @@ echo $this->get_value( 'title', $values );
 <div id="wpadcb-form-statement" class="wpadcb-form-section">
 
 	<h3 class="wpadcb-form-section-title"><?php 
-_e( 'Disclosure Statement', WPADC_SLUG );
+esc_html_e( 'Disclosure Statement', WPADC_SLUG );
 ?></h3>
 
 	<?php 
@@ -94,7 +94,7 @@ if ( !empty( $wpadcb_templates ) ) {
     ?>
 	<div class="wpadcb-form-control wpadcb-template-library">
 		<label class="wpadcb-input-label"><?php 
-    _e( 'Start from a template:', WPADC_SLUG );
+    esc_html_e( 'Start from a template:', WPADC_SLUG );
     ?></label>
 		<div class="wpadcb-template-cards">
 			<?php 
@@ -122,24 +122,24 @@ if ( !empty( $wpadcb_templates ) ) {
         echo esc_html( $tpl['description'] );
         ?></div>
 					<button type="button" class="wpadcb-button-info wpadcb-template-use-btn"><?php 
-        _e( 'Use This', WPADC_SLUG );
+        esc_html_e( 'Use This', WPADC_SLUG );
         ?></button>
 					<div class="wpadcb-template-variant-picker" style="display:none;">
 						<label><input type="radio" name="wpadcb-template-variant-<?php 
         echo esc_attr( $tpl['id'] );
         ?>" value="short" checked /> <?php 
-        _e( 'Short', WPADC_SLUG );
+        esc_html_e( 'Short', WPADC_SLUG );
         ?></label>
 						<label><input type="radio" name="wpadcb-template-variant-<?php 
         echo esc_attr( $tpl['id'] );
         ?>" value="long" /> <?php 
-        _e( 'Long', WPADC_SLUG );
+        esc_html_e( 'Long', WPADC_SLUG );
         ?></label>
 						<button type="button" class="wpadcb-button-info wpadcb-template-insert-btn"><?php 
-        _e( 'Insert', WPADC_SLUG );
+        esc_html_e( 'Insert', WPADC_SLUG );
         ?></button>
 						<button type="button" class="wpadcb-button-info wpadcb-template-cancel-btn"><?php 
-        _e( 'Cancel', WPADC_SLUG );
+        esc_html_e( 'Cancel', WPADC_SLUG );
         ?></button>
 					</div>
 				</div>
@@ -183,7 +183,7 @@ $wpadcb_customize_on = $this->get_value( 'customize_appearance', $values ) === '
 ?>
 	<div class="wpadcb-form-control wpadcb-appearance-section">
 		<label class="wpadcb-input-label"><?php 
-_e( 'Appearance', WPADC_SLUG );
+esc_html_e( 'Appearance', WPADC_SLUG );
 ?></label>
 
 		<div class="wpadcb-appearance-toggle">
@@ -195,7 +195,7 @@ checked( $wpadcb_customize_on );
 			<label for="<?php 
 echo esc_attr( $this->input_id( 'customize_appearance' ) );
 ?>"><?php 
-_e( 'Customize appearance', WPADC_SLUG );
+esc_html_e( 'Customize appearance', WPADC_SLUG );
 ?></label>
 		</div>
 
@@ -207,36 +207,36 @@ echo ( $wpadcb_customize_on ? '' : ' style="display:none"' );
 			<button type="button" class="wpadcb-preset-btn<?php 
 echo ( 'minimal' === $wpadcb_preset_slug ? ' wpadcb-active' : '' );
 ?>" data-preset="minimal"><?php 
-_e( 'Minimal', WPADC_SLUG );
+esc_html_e( 'Minimal', WPADC_SLUG );
 ?></button>
 			<button type="button" class="wpadcb-preset-btn<?php 
 echo ( 'boxed' === $wpadcb_preset_slug ? ' wpadcb-active' : '' );
 ?>" data-preset="boxed"><?php 
-_e( 'Boxed', WPADC_SLUG );
+esc_html_e( 'Boxed', WPADC_SLUG );
 ?></button>
 			<button type="button" class="wpadcb-preset-btn<?php 
 echo ( 'banner' === $wpadcb_preset_slug ? ' wpadcb-active' : '' );
 ?>" data-preset="banner"><?php 
-_e( 'Banner', WPADC_SLUG );
+esc_html_e( 'Banner', WPADC_SLUG );
 ?></button>
 			<button type="button" class="wpadcb-preset-btn<?php 
 echo ( 'inline' === $wpadcb_preset_slug ? ' wpadcb-active' : '' );
 ?>" data-preset="inline"><?php 
-_e( 'Inline', WPADC_SLUG );
+esc_html_e( 'Inline', WPADC_SLUG );
 ?></button>
 			<button type="button" class="wpadcb-preset-btn<?php 
 echo ( 'custom' === $wpadcb_preset_slug ? ' wpadcb-active' : '' );
 ?>" data-preset="custom"><?php 
-_e( 'Custom', WPADC_SLUG );
+esc_html_e( 'Custom', WPADC_SLUG );
 ?></button>
 		</div>
 		<div class="wpadcb-preset-confirm">
 			<span class="wpadcb-preset-confirm-msg"></span>
 			<button type="button" class="wpadcb-preset-confirm-yes"><?php 
-_e( 'Yes, apply', WPADC_SLUG );
+esc_html_e( 'Yes, apply', WPADC_SLUG );
 ?></button>
 			<button type="button" class="wpadcb-preset-confirm-cancel"><?php 
-_e( 'Cancel', WPADC_SLUG );
+esc_html_e( 'Cancel', WPADC_SLUG );
 ?></button>
 		</div>
 
@@ -249,7 +249,7 @@ echo esc_attr( $wpadcb_preset_slug );
 		<div class="wpadcb-style-grid">
 			<div>
 				<label><?php 
-_e( 'Background', WPADC_SLUG );
+esc_html_e( 'Background', WPADC_SLUG );
 ?></label>
 				<input<?php 
 echo $this->attributes( 'style_bg_color' );
@@ -259,7 +259,7 @@ echo $this->get_value( 'style_bg_color', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Text Color', WPADC_SLUG );
+esc_html_e( 'Text Color', WPADC_SLUG );
 ?></label>
 				<input<?php 
 echo $this->attributes( 'style_text_color' );
@@ -269,7 +269,7 @@ echo $this->get_value( 'style_text_color', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Border Color', WPADC_SLUG );
+esc_html_e( 'Border Color', WPADC_SLUG );
 ?></label>
 				<input<?php 
 echo $this->attributes( 'style_border_color' );
@@ -279,7 +279,7 @@ echo $this->get_value( 'style_border_color', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Border Style', WPADC_SLUG );
+esc_html_e( 'Border Style', WPADC_SLUG );
 ?></label>
 				<select<?php 
 echo $this->attributes( 'style_border_style' );
@@ -290,28 +290,28 @@ $bs = $this->get_value( 'style_border_style', $values );
 					<option value="solid" <?php 
 selected( $bs, 'solid' );
 ?>><?php 
-_e( 'Solid', WPADC_SLUG );
+esc_html_e( 'Solid', WPADC_SLUG );
 ?></option>
 					<option value="dashed" <?php 
 selected( $bs, 'dashed' );
 ?>><?php 
-_e( 'Dashed', WPADC_SLUG );
+esc_html_e( 'Dashed', WPADC_SLUG );
 ?></option>
 					<option value="dotted" <?php 
 selected( $bs, 'dotted' );
 ?>><?php 
-_e( 'Dotted', WPADC_SLUG );
+esc_html_e( 'Dotted', WPADC_SLUG );
 ?></option>
 					<option value="none" <?php 
 selected( $bs, 'none' );
 ?>><?php 
-_e( 'None', WPADC_SLUG );
+esc_html_e( 'None', WPADC_SLUG );
 ?></option>
 				</select>
 			</div>
 			<div>
 				<label><?php 
-_e( 'Border Width (px)', WPADC_SLUG );
+esc_html_e( 'Border Width (px)', WPADC_SLUG );
 ?></label>
 				<div class="wpadcb-slider-wrap">
 					<input type="range" class="wpadcb-style-slider" min="0" max="10" value="<?php 
@@ -326,7 +326,7 @@ echo $this->get_value( 'style_border_width', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Border Radius (px)', WPADC_SLUG );
+esc_html_e( 'Border Radius (px)', WPADC_SLUG );
 ?></label>
 				<div class="wpadcb-slider-wrap">
 					<input type="range" class="wpadcb-style-slider" min="0" max="50" value="<?php 
@@ -341,7 +341,7 @@ echo $this->get_value( 'style_border_radius', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Padding Vertical (px)', WPADC_SLUG );
+esc_html_e( 'Padding Vertical (px)', WPADC_SLUG );
 ?></label>
 				<div class="wpadcb-slider-wrap">
 					<input type="range" class="wpadcb-style-slider" min="0" max="60" value="<?php 
@@ -356,7 +356,7 @@ echo $this->get_value( 'style_padding_y', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Padding Horizontal (px)', WPADC_SLUG );
+esc_html_e( 'Padding Horizontal (px)', WPADC_SLUG );
 ?></label>
 				<div class="wpadcb-slider-wrap">
 					<input type="range" class="wpadcb-style-slider" min="0" max="60" value="<?php 
@@ -371,7 +371,7 @@ echo $this->get_value( 'style_padding_x', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Margin Vertical (px)', WPADC_SLUG );
+esc_html_e( 'Margin Vertical (px)', WPADC_SLUG );
 ?></label>
 				<div class="wpadcb-slider-wrap">
 					<input type="range" class="wpadcb-style-slider" min="0" max="60" value="<?php 
@@ -386,7 +386,7 @@ echo $this->get_value( 'style_margin_y', $values );
 			</div>
 			<div>
 				<label><?php 
-_e( 'Margin Horizontal (px)', WPADC_SLUG );
+esc_html_e( 'Margin Horizontal (px)', WPADC_SLUG );
 ?></label>
 				<div class="wpadcb-slider-wrap">
 					<input type="range" class="wpadcb-style-slider" min="0" max="60" value="<?php 
@@ -403,10 +403,10 @@ echo $this->get_value( 'style_margin_x', $values );
 
 		<div class="wpadcb-style-preview-wrap">
 			<label><?php 
-_e( 'Preview:', WPADC_SLUG );
+esc_html_e( 'Preview:', WPADC_SLUG );
 ?></label>
 			<div class="wpadcb-style-preview-inner"><?php 
-_e( 'Your disclosure will look like this.', WPADC_SLUG );
+esc_html_e( 'Your disclosure will look like this.', WPADC_SLUG );
 ?></div>
 		</div>
 
@@ -418,19 +418,19 @@ _e( 'Your disclosure will look like this.', WPADC_SLUG );
 echo $this->input_id( 'statement_position' );
 ?>>
 			<?php 
-_e( 'Show Statement At', WPADC_SLUG );
+esc_html_e( 'Show Statement At', WPADC_SLUG );
 ?>
 		</label>
 		<div class="wpadcb-multioptselector-options">
 			<button class="wpadcb-multioptselector-btn<?php 
 echo $this->multi_option_selected( $values, 'statement_position', 'before-content' );
 ?>" data-multioptselector-value="before-content"><?php 
-_e( 'Before Post Content', WPADC_SLUG );
+esc_html_e( 'Before Post Content', WPADC_SLUG );
 ?></button>
 			<button class="wpadcb-multioptselector-btn<?php 
 echo $this->multi_option_selected( $values, 'statement_position', 'after-content' );
 ?>" data-multioptselector-value="after-content"><?php 
-_e( 'After Post Content', WPADC_SLUG );
+esc_html_e( 'After Post Content', WPADC_SLUG );
 ?></button>
 		<?php 
 if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure_fs->can_use_premium_code() ) {
@@ -438,25 +438,25 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 			<button class="wpadcb-multioptselector-btn<?php 
     echo $this->multi_option_selected( $values, 'statement_position', 'shortcode' );
     ?>" data-multioptselector-value="shortcode"><?php 
-    _e( 'Shortcode', WPADC_SLUG );
+    esc_html_e( 'Shortcode', WPADC_SLUG );
     ?></button>
 			<button class="wpadcb-multioptselector-btn<?php 
     echo $this->multi_option_selected( $values, 'statement_position', 'widget' );
     ?>" data-multioptselector-value="widget"><?php 
-    _e( 'Widget', WPADC_SLUG );
+    esc_html_e( 'Widget', WPADC_SLUG );
     ?></button>
 			<?php 
 } else {
     ?>
 			<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'Shortcode', WPADC_SLUG );
+    esc_html_e( 'Shortcode', WPADC_SLUG );
     ?></div>
 			<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'Widget', WPADC_SLUG );
+    esc_html_e( 'Widget', WPADC_SLUG );
     ?></div>
 			<?php 
 }
@@ -467,45 +467,45 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 			<button class="wpadcb-multioptselector-btn<?php 
     echo $this->multi_option_selected( $values, 'statement_position', 'after_p1' );
     ?>" data-multioptselector-value="after_p1"><?php 
-    _e( 'After P1', WPADC_SLUG );
+    esc_html_e( 'After P1', WPADC_SLUG );
     ?></button>
 			<button class="wpadcb-multioptselector-btn<?php 
     echo $this->multi_option_selected( $values, 'statement_position', 'after_p2' );
     ?>" data-multioptselector-value="after_p2"><?php 
-    _e( 'After P2', WPADC_SLUG );
+    esc_html_e( 'After P2', WPADC_SLUG );
     ?></button>
 			<button class="wpadcb-multioptselector-btn<?php 
     echo $this->multi_option_selected( $values, 'statement_position', 'after_p3' );
     ?>" data-multioptselector-value="after_p3"><?php 
-    _e( 'After P3', WPADC_SLUG );
+    esc_html_e( 'After P3', WPADC_SLUG );
     ?></button>
 			<?php 
 } else {
     ?>
 			<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'After P1', WPADC_SLUG );
+    esc_html_e( 'After P1', WPADC_SLUG );
     ?></div>
 			<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'After P2', WPADC_SLUG );
+    esc_html_e( 'After P2', WPADC_SLUG );
     ?></div>
 			<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'After P3', WPADC_SLUG );
+    esc_html_e( 'After P3', WPADC_SLUG );
     ?></div>
 			<?php 
 }
 ?>
 		</div>
 		<div class="wpadcb-form-desc"><em><?php 
-_e( '*selection of multiple options is allowed', WPADC_SLUG );
+esc_html_e( '*selection of multiple options is allowed', WPADC_SLUG );
 ?></em></div>
 		<div class="wpadcb-form-desc"><em><?php 
-_e( 'If the post has fewer paragraphs than selected, the disclosure will appear after the last paragraph.', WPADC_SLUG );
+esc_html_e( 'If the post has fewer paragraphs than selected, the disclosure will appear after the last paragraph.', WPADC_SLUG );
 ?></em></div>
 		<input<?php 
 echo $this->attributes( 'statement_position' );
@@ -520,7 +520,7 @@ echo $this->show_if( 'statement_position', 'after_p', 'contains_reverse' );
 		<label class="wpadcb-input-label" for="<?php 
 echo $this->input_id( 'content_parent_selector' );
 ?>"><?php 
-_e( 'Content Container Selector', WPADC_SLUG );
+esc_html_e( 'Content Container Selector', WPADC_SLUG );
 ?></label>
 		<input<?php 
 echo $this->attributes( 'content_parent_selector' );
@@ -528,7 +528,7 @@ echo $this->attributes( 'content_parent_selector' );
 echo $this->get_value( 'content_parent_selector', $values );
 ?>">
 		<div class="wpadcb-form-desc"><em><?php 
-_e( 'CSS selector for the element that directly wraps your post paragraphs. Default: .entry-content — change only if your theme uses a different selector.', WPADC_SLUG );
+esc_html_e( 'CSS selector for the element that directly wraps your post paragraphs. Default: .entry-content — change only if your theme uses a different selector.', WPADC_SLUG );
 ?></em></div>
 	</div><!-- .wpadcb-form-control -->
 
@@ -541,7 +541,7 @@ _e( 'CSS selector for the element that directly wraps your post paragraphs. Defa
 <div id="wpadcb-form-condition" class="wpadcb-form-section">
 
 	<h3 class="wpadcb-form-section-title"><?php 
-_e( 'Conditions', WPADC_SLUG );
+esc_html_e( 'Conditions', WPADC_SLUG );
 ?></h3>
 	<?php 
 ?>
@@ -550,7 +550,7 @@ _e( 'Conditions', WPADC_SLUG );
 echo $this->input_id( 'post_type' );
 ?>>
 			<?php 
-_e( 'Selected Post Type', WPADC_SLUG );
+esc_html_e( 'Selected Post Type', WPADC_SLUG );
 ?>
 		</label>
 		<div class="wpadcb-optselector-options">
@@ -583,24 +583,24 @@ echo $this->get_value( 'post_type', $values );
 echo $this->input_id( 'condition' );
 ?>>
 			<?php 
-_e( 'Post Type Condition', WPADC_SLUG );
+esc_html_e( 'Post Type Condition', WPADC_SLUG );
 ?>
 		</label>
 		<div class="wpadcb-optselector-options">
 			<button class="wpadcb-optselector-btn<?php 
 echo $this->option_selected( $values, 'condition', 'none' );
 ?>" data-optselector-value="none"><?php 
-_e( 'Show on All', WPADC_SLUG );
+esc_html_e( 'Show on All', WPADC_SLUG );
 ?></button>
 			<button class="wpadcb-optselector-btn<?php 
 echo $this->option_selected( $values, 'condition', 'taxonomy' );
 ?>" data-optselector-value="taxonomy"><?php 
-_e( 'Only Show on Selected Taxonomies (categories / tags )', WPADC_SLUG );
+esc_html_e( 'Only Show on Selected Taxonomies (categories / tags )', WPADC_SLUG );
 ?></button>
 			<button class="wpadcb-optselector-btn<?php 
 echo $this->option_selected( $values, 'condition', 'ids' );
 ?>" data-optselector-value="ids"><?php 
-_e( 'Only Show on Selected Post(s)', WPADC_SLUG );
+esc_html_e( 'Only Show on Selected Post(s)', WPADC_SLUG );
 ?></button>
 		</div>
 		<input<?php 
@@ -616,12 +616,12 @@ echo $this->show_if( 'condition', 'taxonomy', 'opt_selected' );
 		<label class="wpadcb-input-label" for=<?php 
 echo $this->input_id( 'taxonomies' );
 ?>><?php 
-_e( 'Please insert taxonomy slug(s) below: ', WPADC_SLUG );
+esc_html_e( 'Please insert taxonomy slug(s) below: ', WPADC_SLUG );
 ?></label>
 		<input<?php 
 echo $this->attributes( 'taxonomies' );
 ?> type="text" class="wpadcb-input-text" placeholder="<?php 
-_e( 'Each taxonomy slug must be separated by comma - Ex: slug-1,slug-2,slug-3', WPADC_SLUG );
+esc_attr_e( 'Each taxonomy slug must be separated by comma - Ex: slug-1,slug-2,slug-3', WPADC_SLUG );
 ?>" value="<?php 
 echo $this->get_value( 'taxonomies', $values );
 ?>">
@@ -630,11 +630,11 @@ echo $this->get_value( 'taxonomies', $values );
 			<div class="wpadcb-message-success">
 				<div class="wpadcb-message-icon"><i class="fa fa-exclamation-circle"></i></div>
 				<h4 class="wpadcb-message-title"><?php 
-_e( 'Need help locating the correct slug?', WPADC_SLUG );
+esc_html_e( 'Need help locating the correct slug?', WPADC_SLUG );
 ?></h4>
 				<div class="wpadcb-message-excerpt">
 					<p><?php 
-_e( "If you need to find the slug of a category, simply go to Posts > Categories, and you should see the 'slug column' in the category table.", WPADC_SLUG );
+esc_html_e( "If you need to find the slug of a category, simply go to Posts > Categories, and you should see the 'slug column' in the category table.", WPADC_SLUG );
 ?></p>
 					<img src="<?php 
 echo wpadc()->plugin_url( "assets/img/help/" );
@@ -651,12 +651,12 @@ echo $this->show_if( 'condition', 'ids', 'opt_selected' );
 		<label class="wpadcb-input-label" for=<?php 
 echo $this->input_id( 'ids' );
 ?>><?php 
-_e( 'Please insert post ID(s) below:', WPADC_SLUG );
+esc_html_e( 'Please insert post ID(s) below:', WPADC_SLUG );
 ?></label>
 		<input<?php 
 echo $this->attributes( 'ids' );
 ?> type="text" class="wpadcb-input-text" placeholder="<?php 
-_e( 'Each Post ID must be separated by comma - Ex: 1,2,3', WPADC_SLUG );
+esc_attr_e( 'Each Post ID must be separated by comma - Ex: 1,2,3', WPADC_SLUG );
 ?>" value="<?php 
 echo $this->get_value( 'ids', $values );
 ?>">
@@ -665,11 +665,11 @@ echo $this->get_value( 'ids', $values );
 			<div class="wpadcb-message-success">
 				<div class="wpadcb-message-icon"><i class="fa fa-exclamation-circle"></i></div>
 				<h4 class="wpadcb-message-title"><?php 
-_e( 'Need help locating the post ID?', WPADC_SLUG );
+esc_html_e( 'Need help locating the post ID?', WPADC_SLUG );
 ?></h4>
 				<div class="wpadcb-message-excerpt">
 					<p><?php 
-_e( "In the edit post screen, look at the URL in your web browser. The post ID is the number in the URL.", WPADC_SLUG );
+esc_html_e( "In the edit post screen, look at the URL in your web browser. The post ID is the number in the URL.", WPADC_SLUG );
 ?></p>
 					<img src="<?php 
 echo wpadc()->plugin_url( "assets/img/help/" );
@@ -688,24 +688,24 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
     echo $this->input_id( 'advanced_filter' );
     ?>>
 				<?php 
-    _e( 'Advanced Filtering', WPADC_SLUG );
+    esc_html_e( 'Advanced Filtering', WPADC_SLUG );
     ?>
 			</label>
 			<div class="wpadcb-optselector-options">
 				<button class="wpadcb-optselector-btn<?php 
     echo $this->option_selected( $values, 'advanced_filter', 'none' );
     ?>" data-optselector-value="none"><?php 
-    _e( 'Disabled', WPADC_SLUG );
+    esc_html_e( 'Disabled', WPADC_SLUG );
     ?></button>
 				<button class="wpadcb-optselector-btn<?php 
     echo $this->option_selected( $values, 'advanced_filter', 'exclude_taxonomy' );
     ?>" data-optselector-value="exclude_taxonomy"><?php 
-    _e( 'Exclude Selected Taxonomies (categories / tags )', WPADC_SLUG );
+    esc_html_e( 'Exclude Selected Taxonomies (categories / tags )', WPADC_SLUG );
     ?></button>
 				<button class="wpadcb-optselector-btn<?php 
     echo $this->option_selected( $values, 'advanced_filter', 'exclude_ids' );
     ?>" data-optselector-value="exclude_ids"><?php 
-    _e( 'Exclude Selected Post(s)', WPADC_SLUG );
+    esc_html_e( 'Exclude Selected Post(s)', WPADC_SLUG );
     ?></button>
 			</div>
 			<input<?php 
@@ -721,12 +721,12 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 			<label class="wpadcb-input-label" for=<?php 
     echo $this->input_id( 'exclude_taxonomies' );
     ?>><?php 
-    _e( 'Please insert taxonomy slug(s) below: ', WPADC_SLUG );
+    esc_html_e( 'Please insert taxonomy slug(s) below: ', WPADC_SLUG );
     ?></label>
 			<input<?php 
     echo $this->attributes( 'exclude_taxonomies' );
     ?> type="text" class="wpadcb-input-text" placeholder="<?php 
-    _e( 'Each taxonomy slug must be separated by comma - Ex: slug-1,slug-2,slug-3', WPADC_SLUG );
+    esc_attr_e( 'Each taxonomy slug must be separated by comma - Ex: slug-1,slug-2,slug-3', WPADC_SLUG );
     ?>" value="<?php 
     echo $this->get_value( 'exclude_taxonomies', $values );
     ?>">
@@ -735,11 +735,11 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 				<div class="wpadcb-message-success">
 					<div class="wpadcb-message-icon"><i class="fa fa-exclamation-circle"></i></div>
 					<h4 class="wpadcb-message-title"><?php 
-    _e( 'Need help locating the correct slug?', WPADC_SLUG );
+    esc_html_e( 'Need help locating the correct slug?', WPADC_SLUG );
     ?></h4>
 					<div class="wpadcb-message-excerpt">
 						<p><?php 
-    _e( "If you need to find the slug of a category, simply go to Posts > Categories, and you should see the 'slug column' in the category table.", WPADC_SLUG );
+    esc_html_e( "If you need to find the slug of a category, simply go to Posts > Categories, and you should see the 'slug column' in the category table.", WPADC_SLUG );
     ?></p>
 						<img src="<?php 
     echo wpadc()->plugin_url( "assets/img/help/" );
@@ -756,12 +756,12 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 			<label class="wpadcb-input-label" for=<?php 
     echo $this->input_id( 'excludes_ids' );
     ?>><?php 
-    _e( 'Please insert post ID(s) below:', WPADC_SLUG );
+    esc_html_e( 'Please insert post ID(s) below:', WPADC_SLUG );
     ?></label>
 			<input<?php 
     echo $this->attributes( 'excludes_ids' );
     ?> type="text" class="wpadcb-input-text" placeholder="<?php 
-    _e( 'Each Post ID must be separated by comma - Ex: 1,2,3', WPADC_SLUG );
+    esc_attr_e( 'Each Post ID must be separated by comma - Ex: 1,2,3', WPADC_SLUG );
     ?>" value="<?php 
     echo $this->get_value( 'excludes_ids', $values );
     ?>">
@@ -770,11 +770,11 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 				<div class="wpadcb-message-success">
 					<div class="wpadcb-message-icon"><i class="fa fa-exclamation-circle"></i></div>
 					<h4 class="wpadcb-message-title"><?php 
-    _e( 'Need help locating the post ID?', WPADC_SLUG );
+    esc_html_e( 'Need help locating the post ID?', WPADC_SLUG );
     ?></h4>
 					<div class="wpadcb-message-excerpt">
 						<p><?php 
-    _e( "In the edit post screen, look at the URL in your web browser. The post ID is the number in the URL.", WPADC_SLUG );
+    esc_html_e( "In the edit post screen, look at the URL in your web browser. The post ID is the number in the URL.", WPADC_SLUG );
     ?></p>
 						<img src="<?php 
     echo wpadc()->plugin_url( "assets/img/help/" );
@@ -793,24 +793,24 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
     echo $this->input_id( 'advanced_filter' );
     ?>>
 				<?php 
-    _e( 'Advanced Filtering', WPADC_SLUG );
+    esc_html_e( 'Advanced Filtering', WPADC_SLUG );
     ?>
 			</label>
 			<div class="wpadcb-optselector-options">
 				<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'Disabled', WPADC_SLUG );
+    esc_html_e( 'Disabled', WPADC_SLUG );
     ?></div>
 				<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'Exclude Selected Taxonomies (categories / tags )', WPADC_SLUG );
+    esc_html_e( 'Exclude Selected Taxonomies (categories / tags )', WPADC_SLUG );
     ?></div>
 				<div class="wpadcb-feature-disabled" data-powertip="<?php 
-    _e( 'Only Available in Premium Version', WPADC_SLUG );
+    esc_attr_e( 'Only Available in Premium Version', WPADC_SLUG );
     ?>"><?php 
-    _e( 'Exclude Selected Post(s)', WPADC_SLUG );
+    esc_html_e( 'Exclude Selected Post(s)', WPADC_SLUG );
     ?></div>
 			</div>
 			<input<?php 
@@ -829,14 +829,14 @@ if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure
 <div id="wpadcb-form-priority" class="wpadcb-form-section">
 
 	<h3 class="wpadcb-form-section-title"><?php 
-_e( 'Priority', WPADC_SLUG );
+esc_html_e( 'Priority', WPADC_SLUG );
 ?></h3>
 
 	<div class="wpadcb-form-control">
 		<label class="wpadcb-input-label" for=<?php 
 echo $this->input_id( 'priority' );
 ?>><?php 
-_e( 'The lower the number, the higher the priority', WPADC_SLUG );
+esc_html_e( 'The lower the number, the higher the priority', WPADC_SLUG );
 ?></label>
 		<input<?php 
 echo $this->attributes( 'priority' );
@@ -850,6 +850,6 @@ echo $this->get_value( 'priority', $values );
 <!-- Save Button -->
 <div id="wpadcb-form-save" class="wpadcb-form-section">
 	<button type="submit" class="wpadcb-button-info wpadcb-save-changes"><?php 
-_e( 'Save Changes', WPADC_SLUG );
+esc_html_e( 'Save Changes', WPADC_SLUG );
 ?></button>
 </div><!-- .wpadcb-form-section -->

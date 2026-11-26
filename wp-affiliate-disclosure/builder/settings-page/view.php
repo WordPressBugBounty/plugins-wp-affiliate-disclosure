@@ -65,7 +65,7 @@ class WPADC_Builder_Settings_View {
 			<button 
 				class="wpadcb-button-success wpadcb-new-item"
 				data-action-nonce="<?php echo wp_create_nonce("wpdcb_user_action"); ?>"	
-			><i class="fa fa-plus-circle"></i><?php _e( 'Add New Rule' , WPADC_SLUG ); ?></button>
+			><i class="fa fa-plus-circle"></i><?php esc_html_e( 'Add New Rule' , WPADC_SLUG ); ?></button>
 		</div>
 		<div class="wpadcb-items-wrapper">
 			<?php echo $this->render_overview_table( $args ); ?>
@@ -94,9 +94,9 @@ class WPADC_Builder_Settings_View {
 		?>
 		<table id="wpadcb-items-list" class="wpadcb-table">
 			<thead>
-				<td class="wpadcb-trow-name"><?php _e( 'Name' , WPADC_SLUG ); ?></td>
-				<td class="wpadcb-trow-shortcode"><?php _e( 'Priority' , WPADC_SLUG ); ?></td>
-				<td class="wpadcb-trow-actions"><?php _e( 'Actions' , WPADC_SLUG ); ?></td>
+				<td class="wpadcb-trow-name"><?php esc_html_e( 'Name' , WPADC_SLUG ); ?></td>
+				<td class="wpadcb-trow-shortcode"><?php esc_html_e( 'Priority' , WPADC_SLUG ); ?></td>
+				<td class="wpadcb-trow-actions"><?php esc_html_e( 'Actions' , WPADC_SLUG ); ?></td>
 			</thead>
 			<tbody>
 			<?php if ( !empty( $items ) ) : ?>
@@ -104,20 +104,20 @@ class WPADC_Builder_Settings_View {
 					$priority = wpadcb_get_meta( array( 'id' => $item['id'], 'key' => 'priority', 'default' => '1' ) );
 					?>
 					<tr>
-						<td class="wpadcb-trow-name"><?php echo get_the_title( $item['id'] ); ?></td>
+						<td class="wpadcb-trow-name"><?php echo esc_html( get_the_title( $item['id'] ) ); ?></td>
 						<td class="wpadcb-trow-priority">
-							<?php echo $priority; ?>
+							<?php echo esc_html( $priority ); ?>
 						</td>
 						<td class="wpadcb-trow-actions">
-							<a href="<?php echo wpadcb_options_page_url( array( 'view' => 'edit' , 'id' => $item['id'] ) ); ?>" class="wpadcb-button-info"><i class="fa fa-edit"></i><?php _e( 'Edit' , WPADC_SLUG ); ?></a>
-							<button class="wpadcb-button-danger wpadcb-open-selectedmodal" data-modal-id="#wpadcb-delete-confirm-<?php echo $item['id']; ?>" data-modal-type="small"><i class="fa fa-trash-o"></i><?php _e( 'Delete' , WPADC_SLUG ); ?></button>
+							<a href="<?php echo esc_url( wpadcb_options_page_url( array( 'view' => 'edit' , 'id' => $item['id'] ) ) ); ?>" class="wpadcb-button-info"><i class="fa fa-edit"></i><?php esc_html_e( 'Edit' , WPADC_SLUG ); ?></a>
+							<button class="wpadcb-button-danger wpadcb-open-selectedmodal" data-modal-id="#wpadcb-delete-confirm-<?php echo esc_attr( $item['id'] ); ?>" data-modal-type="small"><i class="fa fa-trash-o"></i><?php esc_html_e( 'Delete' , WPADC_SLUG ); ?></button>
 							<?php echo $this->delete_confirmation( $item['id'] ); ?>
 						</td>
 					</tr>
 				<?php } // end - foreach ?>
 			<?php else : ?>
 				<tr>
-					<td colspan="3"><?php _e( 'No rule(s) added yet.' , WPADC_SLUG ); ?></td>
+					<td colspan="3"><?php esc_html_e( 'No rule(s) added yet.' , WPADC_SLUG ); ?></td>
 				</tr>
 			<?php endif; ?>
 			</tbody>
@@ -147,7 +147,7 @@ class WPADC_Builder_Settings_View {
 		?>
 		<div class="wpadcb-edit-wrapper">
 			<div class="wpadcb-back-overview">
-				<a href="<?php echo wpadcb_options_page_url(); ?>" class="wpadcb-button-success"><i class="fa fa-angle-double-left"></i><?php _e( 'Go back' , WPADC_SLUG ); ?></a>
+				<a href="<?php echo wpadcb_options_page_url(); ?>" class="wpadcb-button-success"><i class="fa fa-angle-double-left"></i><?php esc_html_e( 'Go back' , WPADC_SLUG ); ?></a>
 			</div>
 			<form id="wpadcb-edit-form-<?php echo $id; ?>" class="wpadcb-edit-form" method="post">
 
@@ -358,14 +358,14 @@ class WPADC_Builder_Settings_View {
 		ob_start();
 		?>
 		<div class="wpadcb-addnew-container">
-			<h2 class="wpadcb-modal-headline"><?php _e( 'Add New Rule' , WPADC_SLUG ); ?></h2>
+			<h2 class="wpadcb-modal-headline"><?php esc_html_e( 'Add New Rule' , WPADC_SLUG ); ?></h2>
 
 			<div class="wpadcb-addnew-fields">
 				<form class="wpadcb-addnew-form" method="post">
 					<div class="wpadcb-form-section">
 						<div class="wpadcb-form-control">
-							<label class="wpadcb-input-label" for="wpadcb-new-item-title"><?php _e( 'Enter a name below' , WPADC_SLUG ); ?></label>
-							<input id="wpadcb-new-item-title" name="wpadcb_new_item[title]" type="text" class="wpadcb-input-text" value="" placeholder="<?php _e( '( e.g. Apple Orange Banana )' , WPADC_SLUG ); ?>">
+							<label class="wpadcb-input-label" for="wpadcb-new-item-title"><?php esc_html_e( 'Enter a name below' , WPADC_SLUG ); ?></label>
+							<input id="wpadcb-new-item-title" name="wpadcb_new_item[title]" type="text" class="wpadcb-input-text" value="" placeholder="<?php esc_attr_e( '( e.g. Apple Orange Banana )' , WPADC_SLUG ); ?>">
 						</div><!-- .wpadcb-form-control -->
 					</div><!-- .wpadcb-form-section -->
 					<input type="hidden" name="action" value="wpadcb-create-new" />
@@ -375,8 +375,8 @@ class WPADC_Builder_Settings_View {
 			</div><!-- .wpadcb-addnew-fields -->
 
 			<div class="wpadcb-modal-actions">
-				<button class="wpadcb-modal-cancel-btn wpadcb-close-modal"><?php _e( 'Cancel' , WPADC_SLUG ); ?></button>
-				<button class="wpadcb-create-item wpadcb-modal-action-primary"><?php _e( 'Create' , WPADC_SLUG ); ?></button>
+				<button class="wpadcb-modal-cancel-btn wpadcb-close-modal"><?php esc_html_e( 'Cancel' , WPADC_SLUG ); ?></button>
+				<button class="wpadcb-create-item wpadcb-modal-action-primary"><?php esc_html_e( 'Create' , WPADC_SLUG ); ?></button>
 			</div>
 		</div>
 		<?php
@@ -394,18 +394,20 @@ class WPADC_Builder_Settings_View {
 
 		ob_start();
 		?>
-		<div id="wpadcb-delete-confirm-<?php echo $id; ?>" class="wpadcb-delete-confirm zoom-anim-dialog mfp-hide">
+		<div id="wpadcb-delete-confirm-<?php echo esc_attr( $id ); ?>" class="wpadcb-delete-confirm zoom-anim-dialog mfp-hide">
 			<div class="wpadcb-modal-container">
 				<div class="wpadcb-modal-delete">
-					<h3 class="wpadcb-modal-headline"><?php echo sprintf( __( 'Are you sure you want to delete "%s"?' , WPADC_SLUG ) , get_the_title( $id ) ); ?></h3>
-					<h4 class="wpadcb-modal-subheadline"><?php _e( 'You will not be able to recover it' , WPADC_SLUG ); ?></h4>
+					<h3 class="wpadcb-modal-headline"><?php
+						/* translators: %s: rule name */
+						echo esc_html( sprintf( __( 'Are you sure you want to delete "%s"?' , WPADC_SLUG ) , get_the_title( $id ) ) ); ?></h3>
+					<h4 class="wpadcb-modal-subheadline"><?php esc_html_e( 'You will not be able to recover it' , WPADC_SLUG ); ?></h4>
 				</div><!-- .wpadcb-modal-delete -->
 				<div class="wpadcb-modal-actions">
-					<button class="wpadcb-modal-cancel-btn wpadcb-close-selectedmodal" data-modal-id="wpadcb-delete-confirm-<?php echo $id; ?>"><?php _e( 'Cancel' , WPADC_SLUG ); ?></button>
+					<button class="wpadcb-modal-cancel-btn wpadcb-close-selectedmodal" data-modal-id="wpadcb-delete-confirm-<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Cancel' , WPADC_SLUG ); ?></button>
 					<button class="wpadcb-delete-item wpadcb-modal-action-danger" 
-						data-item-id="<?php echo $id; ?>"
+						data-item-id="<?php echo esc_attr( $id ); ?>"
 						data-action-nonce="<?php echo wp_create_nonce("wpdcb_user_action"); ?>"
-						><?php _e( 'Delete' , WPADC_SLUG ); ?></button>
+						><?php esc_html_e( 'Delete' , WPADC_SLUG ); ?></button>
 				</div>
 			</div><!-- .wpadcb-modal-container -->
 		</div><!-- #wpadcb-delete-confirm- -->
@@ -432,14 +434,16 @@ class WPADC_Builder_Settings_View {
 		ob_start();
 		?>
 		<div class="wpadcb-upgrade-modal">
-			<h3 class="wpadcb-upgrade-heading"><?php _e( 'You reached the limits of your plan!', WPADC_SLUG ); ?></h3>
+			<h3 class="wpadcb-upgrade-heading"><?php esc_html_e( 'You reached the limits of your plan!', WPADC_SLUG ); ?></h3>
 			<div class="wpadcb-upgrade-message">
-				<?php echo sprintf( __( 'On the %s plan, you can only have one rule active at a time. To create more rules, please consider to upgrade your plan to %s.' , WPADC_SLUG ), '<strong>'.__( 'Free', WPADC_SLUG ).'</strong>', '<strong>'.__( 'Premium', WPADC_SLUG ).'</strong>' ); ?>
+				<?php
+					/* translators: 1: plan name (Free), 2: plan name (Premium) */
+					echo sprintf( esc_html__( 'On the %1$s plan, you can only have one rule active at a time. To create more rules, please consider to upgrade your plan to %2$s.' , WPADC_SLUG ), '<strong>'.esc_html__( 'Free', WPADC_SLUG ).'</strong>', '<strong>'.esc_html__( 'Premium', WPADC_SLUG ).'</strong>' ); ?>
 			</div>
 			<div>
-				<a href="<?php echo admin_url( 'admin.php?page=wpadc-builder-pricing' ); ?>" class="wpadcb-upgrade-button"><?php _e( 'Upgrade Now', WPADC_SLUG ); ?></a>
+				<a href="<?php echo admin_url( 'admin.php?page=wpadc-builder-pricing' ); ?>" class="wpadcb-upgrade-button"><?php esc_html_e( 'Upgrade Now', WPADC_SLUG ); ?></a>
 			</div>
-			<a href="#cancel" class="wpadcb-upgrade-cancel wpadcb-close-modal"><?php _e( "Nah, I'll stick with just one rule for now", WPADC_SLUG ); ?></a>
+			<a href="#cancel" class="wpadcb-upgrade-cancel wpadcb-close-modal"><?php esc_html_e( "Nah, I'll stick with just one rule for now", WPADC_SLUG ); ?></a>
 		</div>
 		<?php
 		$html = ob_get_clean();

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "affiliate-disclosure/notice",
+  "title": "Affiliate Disclosure",
+  "category": "widgets",
+  "description": "Display an FTC-compliant affiliate disclosure statement.",
+  "keywords": [
+    "affiliate",
+    "disclosure",
+    "ftc",
+    "amazon",
+    "disclaimer"
+  ],
+  "textdomain": "wp-affiliate-disclosure",
+  "icon": "info-outline",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "className": true,
+    "spacing": {
+      "margin": true
+    },
+    "visibility": false
+  },
+  "attributes": {
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "preset": {
+      "type": "string",
+      "default": "boxed"
+    },
+    "template": {
+      "type": "string",
+      "default": ""
+    },
+    "ruleId": {
+      "type": "integer",
+      "default": 0
+    },
+    "bindToRule": {
+      "type": "boolean",
+      "default": false
+    },
+    "fallback": {
+      "type": "string",
+      "source": "text",
+      "selector": ".wpadc-fallback",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "postId"
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

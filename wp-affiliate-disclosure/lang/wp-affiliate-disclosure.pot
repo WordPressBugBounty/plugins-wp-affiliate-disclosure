@@ -1,0 +1,847 @@
+# Copyright (C) 2026 MojofyWP
+# This file is distributed under the same license as the WP Affiliate Disclosure plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Affiliate Disclosure 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-affiliate-disclosure\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T02:23:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-affiliate-disclosure\n"
+
+#. Plugin Name of the plugin
+#: functions.php
+#: src/Admin/HelpPage.php:46
+msgid "WP Affiliate Disclosure"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: functions.php
+msgid "https://www.mojofywp.com/wp-affiliate-disclosure"
+msgstr ""
+
+#. Description of the plugin
+#: functions.php
+msgid "Automatically add a customizable, FTC-compliant disclosure statement across your WordPress website based on the rule(s) you define."
+msgstr ""
+
+#. Author of the plugin
+#: functions.php
+msgid "MojofyWP"
+msgstr ""
+
+#. Author URI of the plugin
+#: functions.php
+msgid "https://www.mojofywp.com"
+msgstr ""
+
+#: compatibility-check.php:91
+msgid "WP Affiliate Disclosure - Requirements Not Met"
+msgstr ""
+
+#: compatibility-check.php:97
+msgid "The plugin has been deactivated. Your previous version's settings are kept. Please update your environment and reactivate WP Affiliate Disclosure."
+msgstr ""
+
+#. translators: %s: error message
+#: functions.php:91
+#, php-format
+msgid "WP Affiliate Disclosure: Autoloader error — %s. Please deactivate and reinstall the plugin."
+msgstr ""
+
+#: src/Admin/ConfigurationNotices.php:53
+msgid "WP Affiliate Disclosure: No active disclosure rules found. Create a rule to start displaying disclosures."
+msgstr ""
+
+#. translators: %s: rule name
+#: src/Admin/ConfigurationNotices.php:68
+#, php-format
+msgid "WP Affiliate Disclosure: Rule \"%s\" has no targeting conditions and won't display on any posts."
+msgstr ""
+
+#: src/Admin/HelpPage.php:32
+msgid "Getting Started"
+msgstr ""
+
+#: src/Admin/HelpPage.php:33
+msgid "Create a disclosure rule, choose where it should appear, then preview a matching post to confirm the disclosure displays."
+msgstr ""
+
+#: src/Admin/HelpPage.php:40
+msgid "Troubleshooting"
+msgstr ""
+
+#: src/Admin/HelpPage.php:41
+msgid "If a disclosure does not appear, check the rule status, display position, post type, conditions, and any page cache before testing theme or plugin conflicts."
+msgstr ""
+
+#: src/Admin/HelpPage.php:47
+msgid "Open Help & FAQ"
+msgstr ""
+
+#: src/Admin/ToolsPage.php:18
+msgid "Tools — WP Affiliate Disclosure"
+msgstr ""
+
+#: src/Admin/ToolsPage.php:19
+msgid "Tools"
+msgstr ""
+
+#: src/Admin/ToolsPage.php:28
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: src/API/RulesController.php:99
+msgid "Disclosure rule ID."
+msgstr ""
+
+#: src/API/RulesController.php:132
+msgid "You must be logged in to manage disclosure rules."
+msgstr ""
+
+#: src/API/RulesController.php:139
+msgid "You do not have permission to manage disclosure rules."
+msgstr ""
+
+#: src/API/RulesController.php:217
+msgid "Title is required."
+msgstr ""
+
+#: src/API/RulesController.php:237
+#: src/API/RulesController.php:286
+msgid "Rule storage is unavailable."
+msgstr ""
+
+#: src/API/RulesController.php:243
+msgid "Failed to create rule."
+msgstr ""
+
+#: src/API/RulesController.php:328
+msgid "Failed to delete rule."
+msgstr ""
+
+#: src/API/RulesController.php:343
+msgid "Missing or invalid order array."
+msgstr ""
+
+#: src/API/RulesController.php:351
+#, php-format
+msgid "Entry at index %d must include id and priority."
+msgstr ""
+
+#: src/API/RulesController.php:357
+msgid "Invalid id in order array."
+msgstr ""
+
+#: src/API/RulesController.php:362
+#, php-format
+msgid "Post %d is not a disclosure rule."
+msgstr ""
+
+#: src/API/RulesController.php:402
+msgid "placement must be an array of strings."
+msgstr ""
+
+#: src/API/RulesController.php:407
+#, php-format
+msgid "Invalid placement value. Must be one of: %s."
+msgstr ""
+
+#: src/API/RulesController.php:418
+msgid "post_types must be an array."
+msgstr ""
+
+#: src/API/RulesController.php:422
+msgid "Invalid post type value."
+msgstr ""
+
+#: src/API/RulesController.php:430
+msgid "condition must be one of: none, ids, taxonomy."
+msgstr ""
+
+#: src/API/RulesController.php:434
+msgid "advanced_filter must be one of: none, exclude_ids, exclude_taxonomy."
+msgstr ""
+
+#: src/API/RulesController.php:438
+msgid "priority must be a positive integer."
+msgstr ""
+
+#: src/API/RulesController.php:442
+msgid "status must be \"publish\" or \"draft\"."
+msgstr ""
+
+#: src/API/RulesController.php:446
+msgid "template_id must be one of: amazon, ftc."
+msgstr ""
+
+#: src/API/RulesController.php:450
+msgid "template_variant must be one of: short, long."
+msgstr ""
+
+#: src/API/RulesController.php:456
+msgid "style must be an object."
+msgstr ""
+
+#: src/API/RulesController.php:460
+msgid "Invalid preset value."
+msgstr ""
+
+#: src/API/RulesController.php:465
+msgid "Invalid color. Expected hex color (e.g., #ff0000) or the literal token 'transparent'."
+msgstr ""
+
+#: src/API/RulesController.php:472
+msgid "Invalid hex color."
+msgstr ""
+
+#: src/API/RulesController.php:477
+msgid "Invalid border style."
+msgstr ""
+
+#: src/API/RulesController.php:506
+msgid "Free version is limited to 1 disclosure rule. Upgrade to Pro for unlimited rules."
+msgstr ""
+
+#: src/API/RulesController.php:519
+msgid "Shortcode and Widget placements require the premium version."
+msgstr ""
+
+#: src/API/RulesController.php:530
+msgid "Targeting multiple post types requires the premium version."
+msgstr ""
+
+#: src/API/RulesController.php:539
+msgid "Advanced filtering requires the premium version."
+msgstr ""
+
+#: src/API/RulesController.php:714
+#, php-format
+msgid "Invalid parameter(s): %s"
+msgstr ""
+
+#: src/API/RulesController.php:728
+msgid "No disclosure rule found with that ID."
+msgstr ""
+
+#: src/API/RulesController.php:768
+msgid "Rule post status."
+msgstr ""
+
+#: src/API/RulesController.php:776
+msgid "Maximum number of rules to return."
+msgstr ""
+
+#: src/API/RulesController.php:785
+msgid "Current page of results."
+msgstr ""
+
+#: src/API/SettingsController.php:109
+msgid "No valid settings fields provided."
+msgstr ""
+
+#: src/API/SettingsController.php:120
+msgid "Settings could not be saved."
+msgstr ""
+
+#: src/API/SettingsController.php:136
+msgid "Default disclosure position for new rules."
+msgstr ""
+
+#: src/API/SettingsController.php:143
+msgid "Whether the disclosure shortcode is enabled."
+msgstr ""
+
+#: src/API/SettingsController.php:149
+msgid "CSS class prefix for disclosure wrappers."
+msgstr ""
+
+#: src/Blocks/EditorData.php:51
+msgid "Custom (rule's custom style)"
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:22
+msgid "Standard FTC Disclosure"
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:23
+msgid "General-purpose FTC affiliate disclosure with bordered notice styling."
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:31
+msgid "Amazon Affiliate Notice"
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:32
+msgid "Amazon Associates Operating Agreement compliant disclosure."
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:40
+msgid "Sponsored Post Header"
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:41
+msgid "High-visibility banner marking sponsored content. Place at the top of sponsored posts."
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:45
+msgid "This post is sponsored. The opinions expressed are my own and reflect my honest review of the product."
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:49
+msgid "Minimal Inline"
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:50
+msgid "Subtle inline disclosure for less-emphatic placements."
+msgstr ""
+
+#: src/Blocks/Patterns/data.php:54
+msgid "(Affiliate links — I may earn a commission at no cost to you.)"
+msgstr ""
+
+#: src/Blocks/Patterns/PatternRegistrar.php:30
+#: src/Editor/sidebar/index.js:11
+msgid "Affiliate Disclosure"
+msgstr ""
+
+#. translators: 1: update URL, 2: minimum WordPress version
+#: src/Compat/VersionGate.php:100
+#, php-format
+msgid "<a href=\"%1$s\">Update WordPress</a> to %2$s to use the block editor features."
+msgstr ""
+
+#: src/Editor/PostMeta.php:73
+msgid "Before content"
+msgstr ""
+
+#: src/Editor/PostMeta.php:74
+msgid "After content"
+msgstr ""
+
+#: src/Editor/PostMeta.php:75
+msgid "After paragraph 1"
+msgstr ""
+
+#: src/Editor/PostMeta.php:76
+msgid "After paragraph 2"
+msgstr ""
+
+#: src/Editor/PostMeta.php:77
+msgid "After paragraph 3"
+msgstr ""
+
+#: src/Editor/PostMeta.php:78
+msgid "Shortcode only"
+msgstr ""
+
+#: src/Editor/PostMeta.php:79
+msgid "Widget"
+msgstr ""
+
+#: src/Editor/RulePickerController.php:40
+msgid "You must be logged in to list disclosure rules."
+msgstr ""
+
+#: src/Editor/RulePickerController.php:47
+msgid "You do not have permission to list disclosure rules."
+msgstr ""
+
+#: src/Styling/Presets.php:37
+msgid "Minimal"
+msgstr ""
+
+#: src/Styling/Presets.php:50
+#: src/Blocks/notice/index.js:25
+msgid "Boxed"
+msgstr ""
+
+#: src/Styling/Presets.php:63
+#: src/Blocks/notice/index.js:37
+msgid "Banner"
+msgstr ""
+
+#: src/Styling/Presets.php:76
+#: src/Blocks/notice/index.js:48
+msgid "Inline"
+msgstr ""
+
+#: src/Templates/TemplateLibrary.php:29
+msgid "Amazon Associates"
+msgstr ""
+
+#: src/Templates/TemplateLibrary.php:31
+msgid "Required disclosure for Amazon affiliate links"
+msgstr ""
+
+#. translators: Amazon Associates disclosure. Keep the phrases "Amazon Associate" and "earn from qualifying purchases"; the Amazon Operating Agreement requires them.
+#: src/Templates/TemplateLibrary.php:33
+msgid "As an Amazon Associate I earn from qualifying purchases."
+msgstr ""
+
+#. translators: Amazon Associates disclosure, long form. Keep the phrases "Amazon Associate" and "earn from qualifying purchases"; the Amazon Operating Agreement requires them.
+#: src/Templates/TemplateLibrary.php:35
+msgid "This post contains affiliate links. As an Amazon Associate I earn from qualifying purchases. If you click a link and make a purchase, I may receive a small commission at no extra cost to you."
+msgstr ""
+
+#: src/Templates/TemplateLibrary.php:43
+msgid "General FTC Compliance"
+msgstr ""
+
+#: src/Templates/TemplateLibrary.php:45
+msgid "Standard FTC-compliant affiliate disclosure"
+msgstr ""
+
+#. translators: General FTC affiliate disclosure. Must clearly say the post has affiliate links and the author may earn a commission.
+#: src/Templates/TemplateLibrary.php:47
+msgid "This post contains affiliate links. I may earn a commission if you make a purchase through these links, at no additional cost to you."
+msgstr ""
+
+#. translators: General FTC affiliate disclosure, long form. Must clearly say the post has affiliate links and the author may earn a commission.
+#: src/Templates/TemplateLibrary.php:49
+msgid "Disclosure: Some of the links in this post are affiliate links. This means if you click on the link and purchase an item, I will receive an affiliate commission at no extra cost to you. All opinions remain my own. I only recommend products or services I believe will add value to my readers."
+msgstr ""
+
+#: src/Tools/BackupStore.php:57
+msgid "No backup found."
+msgstr ""
+
+#. translators: %d: rule ID
+#: src/Tools/Exporter.php:189
+#, php-format
+msgid "Untitled rule #%d"
+msgstr ""
+
+#. translators: %s: validation error
+#: src/Tools/Exporter.php:341
+#, php-format
+msgid "The export could not be created: %s"
+msgstr ""
+
+#: src/Tools/Importer.php:31
+msgid "Invalid JSON — could not parse file."
+msgstr ""
+
+#: src/Tools/Importer.php:45
+msgid "The import plan was changed into an invalid value."
+msgstr ""
+
+#: src/Tools/Importer.php:63
+msgid "Not a WP Affiliate Disclosure config file (missing or wrong \"format\" key)."
+msgstr ""
+
+#: src/Tools/Importer.php:68
+msgid "Missing or malformed \"format_version\" key."
+msgstr ""
+
+#: src/Tools/Importer.php:74
+msgid "This export was created by a newer plugin version. Update WP Affiliate Disclosure and try again."
+msgstr ""
+
+#: src/Tools/Importer.php:79
+msgid "This export was created by a newer version; unknown fields were ignored."
+msgstr ""
+
+#: src/Tools/Importer.php:91
+msgid "The import file is not valid."
+msgstr ""
+
+#: src/Tools/Importer.php:97
+msgid "This file uses an old pre-release export layout. Export it again with this version of WP Affiliate Disclosure."
+msgstr ""
+
+#. translators: %d: maximum number of rules
+#: src/Tools/Importer.php:115
+#, php-format
+msgid "The file has too many rules (the limit is %d)."
+msgstr ""
+
+#: src/Tools/Importer.php:122
+msgid "Custom templates are not supported in this version and were ignored."
+msgstr ""
+
+#: src/Tools/Importer.php:122
+msgid "Custom styling presets are not supported in this version and were ignored."
+msgstr ""
+
+#. translators: %s: validation error
+#: src/Tools/Importer.php:139
+#, php-format
+msgid "The import file is not valid: %s"
+msgstr ""
+
+#. translators: 1: rule number, 2: rule name, 3: reason
+#: src/Tools/Importer.php:163
+#, php-format
+msgid "Rule #%1$d \"%2$s\" skipped: %3$s"
+msgstr ""
+
+#: src/Tools/Importer.php:197
+msgid "The file has no valid rules. A Replace import would delete every rule, so it was refused."
+msgstr ""
+
+#: src/Tools/Importer.php:248
+msgid "Untitled rule"
+msgstr ""
+
+#. translators: 1: rule name, 2: meta key
+#: src/Tools/Importer.php:298
+#, php-format
+msgid "Rule \"%1$s\": extra_meta key \"%2$s\" duplicates a mapped field and was ignored."
+msgstr ""
+
+#. translators: 1: rule name, 2: source post ID, 3: post slug
+#: src/Tools/Importer.php:339
+#, php-format
+msgid "Rule \"%1$s\": post #%2$d (%3$s) was not found on this site and was removed from the rule."
+msgstr ""
+
+#: src/Tools/Importer.php:367
+msgid "The backup could not be saved, so nothing was changed."
+msgstr ""
+
+#: src/Tools/Importer.php:400
+msgid "The import failed, so the Replace import was undone and your previous rules were restored."
+msgstr ""
+
+#: src/Tools/Importer.php:410
+msgid "Some rules could not be imported, so the Replace import was undone and your previous rules were restored."
+msgstr ""
+
+#: src/Tools/Importer.php:466
+msgid "The rule could not be saved."
+msgstr ""
+
+#: src/Tools/ToolsController.php:137
+#: src/Tools/ToolsController.php:149
+msgid "No file uploaded."
+msgstr ""
+
+#. translators: %s: human-readable size limit
+#: src/Tools/ToolsController.php:142
+#, php-format
+msgid "File too large. The maximum size is %s."
+msgstr ""
+
+#: src/Tools/ToolsController.php:160
+#: src/Tools/ToolsController.php:189
+msgid "The file could not be uploaded. Try again."
+msgstr ""
+
+#: src/Tools/ToolsController.php:172
+msgid "Only .json files are accepted."
+msgstr ""
+
+#: src/Tools/ToolsController.php:199
+msgid "Could not read the uploaded file."
+msgstr ""
+
+#: src/Tools/ToolsController.php:222
+msgid "An import is already in progress. Please wait and try again."
+msgstr ""
+
+#: src/Tools/ToolsController.php:228
+msgid "This preview has expired. Run Preview again."
+msgstr ""
+
+#: src/Tools/ToolsController.php:233
+msgid "Confirm the Replace import to continue."
+msgstr ""
+
+#: src/Tools/ToolsController.php:238
+msgid "Rules changed since the preview. Run Preview again."
+msgstr ""
+
+#: src/Blocks/notice/edit.js:31
+msgid "Select a rule in the block settings panel."
+msgstr ""
+
+#: src/Blocks/notice/edit.js:46
+#: src/Blocks/notice/inspector.js:75
+msgid "Could not load rules."
+msgstr ""
+
+#: src/Blocks/notice/edit.js:47
+#: src/Blocks/notice/inspector.js:98
+msgid "Bound rule not found or not published."
+msgstr ""
+
+#: src/Blocks/notice/edit.js:60
+msgid "Appearance and full text come from the rule."
+msgstr ""
+
+#: src/Blocks/notice/edit.js:105
+msgid "Enter disclosure text in the block settings panel."
+msgstr ""
+
+#: src/Blocks/notice/index.js:26
+msgid "Disclosure in a bordered box."
+msgstr ""
+
+#: src/Blocks/notice/index.js:38
+msgid "Full-width banner disclosure."
+msgstr ""
+
+#: src/Blocks/notice/index.js:49
+msgid "Minimal inline disclosure text."
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:22
+msgid "None"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:32
+msgid "— Select a rule —"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:56
+msgid "Replace existing disclosure text with template text?"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:77
+#: src/Editor/sidebar/RulePreview.js:18
+msgid "Retry"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:87
+msgid "Select rule"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:111
+msgid "Content Source"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:116
+msgid "Bind to rule"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:125
+msgid "Disclosure text"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:139
+msgid "Use template"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:152
+msgid "Style"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:158
+msgid "Preset"
+msgstr ""
+
+#: src/Blocks/notice/inspector.js:165
+msgid "A bound block uses the rule's appearance."
+msgstr ""
+
+#: src/Editor/sidebar/DisclosurePanel.js:92
+msgid "This post contains an Affiliate Disclosure block. The block handles disclosure output directly."
+msgstr ""
+
+#: src/Editor/sidebar/OverrideControls.js:26
+msgid "Default (use rule)"
+msgstr ""
+
+#. translators: %s: the matched rule's placement or preset, e.g. "Boxed".
+#: src/Editor/sidebar/OverrideControls.js:30
+#, js-format
+msgid "Default (use rule): %s"
+msgstr ""
+
+#: src/Editor/sidebar/OverrideControls.js:78
+msgid "Disable disclosure for this post"
+msgstr ""
+
+#: src/Editor/sidebar/OverrideControls.js:89
+msgid "Override text"
+msgstr ""
+
+#: src/Editor/sidebar/OverrideControls.js:99
+msgid "Override placement"
+msgstr ""
+
+#: src/Editor/sidebar/OverrideControls.js:110
+msgid "Override preset"
+msgstr ""
+
+#: src/Editor/sidebar/OverrideControls.js:123
+msgid "Reset overrides"
+msgstr ""
+
+#: src/Editor/sidebar/RulePreview.js:13
+msgid "Could not check which rule applies."
+msgstr ""
+
+#: src/Editor/sidebar/RulePreview.js:27
+msgid "No disclosure rule matches this post."
+msgstr ""
+
+#: src/Editor/sidebar/RulePreview.js:42
+msgid "Active rule:"
+msgstr ""
+
+#: src/Tools/ui/ExportSection.js:29
+msgid "Export Configuration"
+msgstr ""
+
+#: src/Tools/ui/ExportSection.js:31
+msgid "Download all rules, templates, and settings as a JSON file."
+msgstr ""
+
+#: src/Tools/ui/ExportSection.js:42
+msgid "Download Configuration (.json)"
+msgstr ""
+
+#. translators: %d: number of existing rules
+#: src/Tools/ui/ImportSection.js:26
+#, js-format
+msgid "Replace mode: this will DELETE %d existing rule."
+msgid_plural "Replace mode: this will DELETE %d existing rules."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/ui/ImportSection.js:37
+msgid "Merge mode: existing rules and settings are kept."
+msgstr ""
+
+#. translators: %d: number of rules in the file
+#: src/Tools/ui/ImportSection.js:47
+#, js-format
+msgid "%d rule will be imported."
+msgid_plural "%d rules will be imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/ui/ImportSection.js:62
+msgid "Settings will be overwritten."
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:103
+msgid "Please select a file."
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:132
+msgid "Validation failed."
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:169
+msgid "Import failed."
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:198
+msgid "Import Configuration"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:200
+msgid "Upload a previously exported configuration file."
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:207
+msgid "Import mode"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:212
+msgid "Merge (keep existing rules)"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:219
+msgid "Replace (delete existing first)"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:251
+msgid "Preview"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:274
+msgid "Apply Import"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:281
+#: src/Tools/ui/ImportSection.js:374
+msgid "Cancel"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:293
+msgid "Import complete."
+msgstr ""
+
+#. translators: %d: number of rules added
+#: src/Tools/ui/ImportSection.js:296
+#, js-format
+msgid "%d rule added."
+msgid_plural "%d rules added."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/ui/ImportSection.js:308
+msgid "Download backup"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:319
+msgid "These rules could not be imported:"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:345
+msgid "Replace all rules?"
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:355
+msgid "A backup of the current rules and settings is created automatically first."
+msgstr ""
+
+#: src/Tools/ui/ImportSection.js:368
+msgid "Yes, replace"
+msgstr ""
+
+#: src/Tools/ui/index.js:11
+msgid "WP Affiliate Disclosure — Tools"
+msgstr ""
+
+#: src/Tools/ui/PreviewTable.js:29
+msgid "Rules to import"
+msgstr ""
+
+#: src/Tools/ui/PreviewTable.js:42
+msgid "Rules skipped"
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block title"
+msgid "Affiliate Disclosure"
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block description"
+msgid "Display an FTC-compliant affiliate disclosure statement."
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block keyword"
+msgid "affiliate"
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block keyword"
+msgid "disclosure"
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block keyword"
+msgid "ftc"
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block keyword"
+msgid "amazon"
+msgstr ""
+
+#: src/Blocks/notice/block.json
+msgctxt "block keyword"
+msgid "disclaimer"
+msgstr ""

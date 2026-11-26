@@ -57,7 +57,29 @@ class WPADC_Builder_Model {
 			),
 			'public'             => false,
 			'show_ui'            => false,
+			// Rules are admin-only on every core path (XML-RPC, edit.php bulk
+			// actions, current_user_can on a rule ID): every capability maps
+			// to manage_options, and map_meta_cap is off so the meta caps
+			// edit_post / read_post / delete_post resolve to it directly.
 			'capability_type'    => 'post',
+			'capabilities'       => array(
+				'edit_post'              => 'manage_options',
+				'read_post'              => 'manage_options',
+				'delete_post'            => 'manage_options',
+				'edit_posts'             => 'manage_options',
+				'edit_others_posts'      => 'manage_options',
+				'edit_private_posts'     => 'manage_options',
+				'edit_published_posts'   => 'manage_options',
+				'publish_posts'          => 'manage_options',
+				'read_private_posts'     => 'manage_options',
+				'delete_posts'           => 'manage_options',
+				'delete_others_posts'    => 'manage_options',
+				'delete_private_posts'   => 'manage_options',
+				'delete_published_posts' => 'manage_options',
+				'create_posts'           => 'manage_options',
+				'read'                   => 'manage_options',
+			),
+			'map_meta_cap'       => false,
 			'hierarchical' => false,
 			'rewrite' => false,
 			'supports' => array( 'title' ), 

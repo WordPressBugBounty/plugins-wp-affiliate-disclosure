@@ -81,6 +81,8 @@ class WPADC_Builder {
 		}
 
 		// add filter to the_content
+		// v1.5 (fix 03.1, D6) — always registered, on every WordPress version, at the
+		// v1.4 priorities. The v1.5 skip checks live in should_inject_disclosure().
 		add_filter( 'the_content', array(&$this, 'add_statement_before_post'), 5 );
 		add_filter( 'the_content', array(&$this, 'add_statement_after_post'), 8 );
 		// v1.4 — after-paragraph injection runs at priority 11 (one tick after wpautop priority 10).
@@ -139,6 +141,26 @@ class WPADC_Builder {
 			}
 		}
 
+		// v1.5 (fix 03.3) — per-post overrides fill in what the shortcode leaves
+		// open. Explicit text, template and style attributes always win, and so
+		// does an explicit rule="N": that shortcode shows rule N's own text and
+		// style. Only named presets apply here ('custom' has no class).
+		if ( 0 === $rule_id
+			&& class_exists( '\WPADC\Disclosure\PostOverrides' )
+			&& \WPADC\Disclosure\PostOverrides::is_registered()
+			&& \WPADC\Compat\VersionGate::is_supported() ) {
+			$current_post_id = (int) get_the_ID();
+			if ( $current_post_id ) {
+				$overrides = \WPADC\Disclosure\PostOverrides::get( $current_post_id );
+				if ( empty( $atts['text'] ) && empty( $atts['template'] ) && '' !== $overrides['text'] ) {
+					$override_text = $overrides['text'];
+				}
+				if ( empty( $atts['style'] ) && in_array( $overrides['preset'], $valid_styles, true ) ) {
+					$style_class = 'wpadc-preset-' . $overrides['preset'];
+				}
+			}
+		}
+
 		// 3. Legacy wrapper id — only honored on [wpadc].
 		$wrapper_id = '';
 		if ( 'wpadc' === $shortcode_tag && ! empty( $atts['id'] ) ) {
@@ -163,6 +185,10 @@ class WPADC_Builder {
 	 * leaking into widgets, REST output, excerpts, and featured-image
 	 * processing where the_content may run outside the loop.
 	 *
+	 * Called by each of the three callbacks (priorities 5, 8 and 11), so the
+	 * v1.5 checks, including the wpadc_skip_auto_insertion filter, may run
+	 * up to three times per the_content call.
+	 *
 	 * @access private
 	 * @return bool
 	 */
@@ -181,6 +207,20 @@ class WPADC_Builder {
 		}
 		if ( ! is_singular() ) {
 			return false;
+		}
+		// v1.5 (fix 03.2) — per-post disable, block presence and the
+		// wpadc_skip_auto_insertion filter. Runs only after the v1.4 checks
+		// above (never on archives, feeds or admin) and only at or above
+		// WPADC_MIN_WP: PostOverrides is registered by Plugin::register_v15_services(),
+		// and VersionGate is the explicit floor gate (fix 02.5). Below the floor
+		// this method is exactly the v1.4 guard.
+		if ( class_exists( '\WPADC\Disclosure\PostOverrides' )
+			&& \WPADC\Disclosure\PostOverrides::is_registered()
+			&& \WPADC\Compat\VersionGate::is_supported() ) {
+			$post_id = (int) get_the_ID();
+			if ( $post_id && \WPADC\Disclosure\PostOverrides::should_skip( $post_id ) ) {
+				return false;
+			}
 		}
 		return true;
 	}
@@ -226,6 +266,11 @@ class WPADC_Builder {
 	 * @return string
 	 */
 	public function insert_after_paragraph_filter( $content ) {
+		// v1.5 (fix 03.7) — a third party may call apply_filters( 'the_content', null ).
+		// preg_split() below would raise a PHP 8.1+ deprecation for null.
+		if ( ! is_string( $content ) ) {
+			return $content;
+		}
 		if ( ! $this->should_inject_disclosure() ) {
 			return $content;
 		}

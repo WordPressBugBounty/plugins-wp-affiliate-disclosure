@@ -208,12 +208,34 @@ class WPADC_Builder_Settings_Model {
 	 */
 	public function update_settings( $id = 0 , $values = array() ) {
 
+		// Only disclosure rules can be saved here.
+		if ( 'wpadc' !== get_post_type( $id ) ) {
+			return false;
+		}
+
 		$status = true;
 		$meta_prefix = wpadc()->plugin_meta_prefix();
 
 		// Sanitize v1.4 styling/template fields prior to persistence (server-side caps).
 		if ( function_exists( 'wpadcb_sanitize_meta_values' ) ) {
 			$values = wpadcb_sanitize_meta_values( $values );
+		}
+
+		// Rule text goes through kses like REST and import. The values are
+		// slashed (update_post_meta() unslashes them).
+		if ( isset( $values['disclosure_statement'] ) ) {
+			$values['disclosure_statement'] = $this->kses_statement( $values['disclosure_statement'] );
+		}
+
+		// Priority is an integer (lower runs first); an empty value is kept as is.
+		if ( isset( $values['priority'] ) && '' !== $values['priority'] ) {
+			$values['priority'] = intval( $values['priority'] );
+		}
+
+		// v1.5: a rule with no post type renders nothing, while the rule editor
+		// shows "Posts" selected. Store the default the editor shows instead.
+		if ( isset( $values['post_type'] ) && '' === trim( (string) $values['post_type'] ) ) {
+			$values['post_type'] = 'post';
 		}
 
 		// Get type
@@ -248,6 +270,22 @@ class WPADC_Builder_Settings_Model {
 		}
 
 		return apply_filters( $this->_hook_prefix . 'update_settings' , $status , $id , $values , $this );
+	}
+
+	/**
+	 * Run slashed rule text (as it comes from $_POST) through wp_kses_post(),
+	 * the same as the REST and import paths, and return it slashed again.
+	 * Non-strings become ''.
+	 *
+	 * @access public
+	 * @param mixed $value Slashed rule text.
+	 * @return string
+	 */
+	public function kses_statement( $value ) {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		return wp_slash( wp_kses_post( wp_unslash( $value ) ) );
 	}
 
 	/**

@@ -20,29 +20,29 @@
 
         <div class="wpadcb-form-control wpadcb-input-type-multioptselector">
             <div class="wpadcb-multioptselector-options">
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'before-content' ); ?>" data-multioptselector-value="before-content"><?php _e( 'Before Post Content' , WPADC_SLUG ); ?></button>
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after-content' ); ?>" data-multioptselector-value="after-content"><?php _e( 'After Post Content' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'before-content' ); ?>" data-multioptselector-value="before-content"><?php esc_html_e( 'Before Post Content' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after-content' ); ?>" data-multioptselector-value="after-content"><?php esc_html_e( 'After Post Content' , WPADC_SLUG ); ?></button>
             <?php
             if ( $wp_affiliate_disclosure_fs->is__premium_only() && $wp_affiliate_disclosure_fs->can_use_premium_code() ) {
                 ?>
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'shortcode' ); ?>" data-multioptselector-value="shortcode"><?php _e( 'Shortcode' , WPADC_SLUG ); ?></button>
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'widget' ); ?>" data-multioptselector-value="widget"><?php _e( 'Widget' , WPADC_SLUG ); ?></button>
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after_p1' ); ?>" data-multioptselector-value="after_p1"><?php _e( 'After Paragraph 1' , WPADC_SLUG ); ?></button>
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after_p2' ); ?>" data-multioptselector-value="after_p2"><?php _e( 'After Paragraph 2' , WPADC_SLUG ); ?></button>
-                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after_p3' ); ?>" data-multioptselector-value="after_p3"><?php _e( 'After Paragraph 3' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'shortcode' ); ?>" data-multioptselector-value="shortcode"><?php esc_html_e( 'Shortcode' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'widget' ); ?>" data-multioptselector-value="widget"><?php esc_html_e( 'Widget' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after_p1' ); ?>" data-multioptselector-value="after_p1"><?php esc_html_e( 'After Paragraph 1' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after_p2' ); ?>" data-multioptselector-value="after_p2"><?php esc_html_e( 'After Paragraph 2' , WPADC_SLUG ); ?></button>
+                <button class="wpadcb-multioptselector-btn<?php echo $this->multi_option_selected( $values, 'statement_position' , 'after_p3' ); ?>" data-multioptselector-value="after_p3"><?php esc_html_e( 'After Paragraph 3' , WPADC_SLUG ); ?></button>
                 <?php
             } else {
                 ?>
-                <div class="wpadcb-feature-disabled" data-powertip="<?php _e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php _e( 'Shortcode' , WPADC_SLUG ); ?></div>
-                <div class="wpadcb-feature-disabled" data-powertip="<?php _e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php _e( 'Widget' , WPADC_SLUG ); ?></div>
-                <div class="wpadcb-feature-disabled" data-powertip="<?php _e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php _e( 'After Paragraph 1' , WPADC_SLUG ); ?></div>
-                <div class="wpadcb-feature-disabled" data-powertip="<?php _e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php _e( 'After Paragraph 2' , WPADC_SLUG ); ?></div>
-                <div class="wpadcb-feature-disabled" data-powertip="<?php _e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php _e( 'After Paragraph 3' , WPADC_SLUG ); ?></div>
+                <div class="wpadcb-feature-disabled" data-powertip="<?php esc_attr_e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php esc_html_e( 'Shortcode' , WPADC_SLUG ); ?></div>
+                <div class="wpadcb-feature-disabled" data-powertip="<?php esc_attr_e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php esc_html_e( 'Widget' , WPADC_SLUG ); ?></div>
+                <div class="wpadcb-feature-disabled" data-powertip="<?php esc_attr_e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php esc_html_e( 'After Paragraph 1' , WPADC_SLUG ); ?></div>
+                <div class="wpadcb-feature-disabled" data-powertip="<?php esc_attr_e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php esc_html_e( 'After Paragraph 2' , WPADC_SLUG ); ?></div>
+                <div class="wpadcb-feature-disabled" data-powertip="<?php esc_attr_e( 'Only Available in Premium Version' , WPADC_SLUG ); ?>"><?php esc_html_e( 'After Paragraph 3' , WPADC_SLUG ); ?></div>
                 <?php
             }
             ?>
             </div>
-            <div class="wpadcb-form-desc"><em><?php _e( '*selection of multiple options is allowed' , WPADC_SLUG ); ?></em></div>
+            <div class="wpadcb-form-desc"><em><?php esc_html_e( '*selection of multiple options is allowed' , WPADC_SLUG ); ?></em></div>
             <input<?php echo $this->attributes( 'statement_position' ); ?> type="hidden" value="<?php echo $this->get_value( 'statement_position' , $values ); ?>" class="wpadcb-multioptselector-input" />
         </div><!-- .wpadcb-form-control -->
 

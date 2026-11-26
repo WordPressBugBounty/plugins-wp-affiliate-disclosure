@@ -1,16 +1,16 @@
 <?php /*
 Plugin Name: WP Affiliate Disclosure
-Version: 1.4.1
+Version: 1.5.0
 Plugin URI: https://www.mojofywp.com/wp-affiliate-disclosure
 Description: Automatically add a customizable, FTC-compliant disclosure statement across your WordPress website based on the rule(s) you define.
 Author: MojofyWP
 Author URI: https://www.mojofywp.com
 
-WordPress - 
-Requires at least: 5.8
-Tested up to: 7.1.3
+WordPress -
+Requires at least: 6.6
+Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 
 Text Domain: wp-affiliate-disclosure
 Domain Path: /langCopyright 2012 - 2026 Smashing Advantage Enterprise.
@@ -55,7 +55,7 @@ if(!defined('WPADC_SLUG')) define( 'WPADC_SLUG', 'wp-affiliate-disclosure' );
 /**
  * Plugin version
  **/
-if(!defined('WPADC_VERSION')) define( 'WPADC_VERSION', '1.4.1' );
+if(!defined('WPADC_VERSION')) define( 'WPADC_VERSION', '1.5.0' );
 
 /**
  * Plugin path

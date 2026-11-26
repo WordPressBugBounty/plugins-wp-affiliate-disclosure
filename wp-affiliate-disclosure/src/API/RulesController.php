@@ -38,22 +38,18 @@ final class RulesController extends WP_REST_Controller {
 	protected $rest_base = 'rules';
 
 	/**
-	 * Allowed placement values.
+	 * Allowed placement values (owned by Rule::PLACEMENTS, fix 04.2).
 	 *
 	 * @var string[]
 	 */
-	private $valid_placements = array(
-		'before-content', 'after-content',
-		'after_p1', 'after_p2', 'after_p3',
-		'shortcode', 'widget',
-	);
+	private $valid_placements = \WPADC\Disclosure\Rule::PLACEMENTS;
 
 	/**
-	 * Premium-only placement values.
+	 * Premium-only placement values (after-paragraph, shortcode, widget; owned by Tier).
 	 *
 	 * @var string[]
 	 */
-	private $premium_placements = array( 'shortcode', 'widget' );
+	private $premium_placements = \WPADC\Compat\Tier::PREMIUM_PLACEMENTS;
 
 	/**
 	 * Register routes.
@@ -247,8 +243,9 @@ final class RulesController extends WP_REST_Controller {
 			return new WP_Error( 'wpadc_create_failed', __( 'Failed to create rule.', 'wp-affiliate-disclosure' ), array( 'status' => 500 ) );
 		}
 
-		// Apply payload values via update_settings.
-		$values = $this->payload_to_meta_values( $body, array() );
+		// Apply payload values via update_settings, over the defaults create_new()
+		// just stored, so omitted fields keep their defaults instead of being blanked.
+		$values = $this->payload_to_meta_values( $body, $model->get_values( (int) $id ) );
 		$values['title'] = sanitize_text_field( $body['title'] );
 		$model->update_settings( (int) $id, $values );
 
@@ -257,7 +254,7 @@ final class RulesController extends WP_REST_Controller {
 			wp_update_post( array( 'ID' => (int) $id, 'post_status' => $body['status'] ) );
 		}
 
-		delete_transient( 'wpadc_custom_css' );
+		\WPADC\Styling\CssGenerator::flush();
 
 		$post = get_post( (int) $id );
 		return new WP_REST_Response( $this->prepare_rule( $post ), 201 );
@@ -309,7 +306,7 @@ final class RulesController extends WP_REST_Controller {
 			wp_update_post( array( 'ID' => $id, 'post_status' => $body['status'] ) );
 		}
 
-		delete_transient( 'wpadc_custom_css' );
+		\WPADC\Styling\CssGenerator::flush();
 
 		$post = get_post( $id );
 		return new WP_REST_Response( $this->prepare_rule( $post ), 200 );
@@ -332,7 +329,7 @@ final class RulesController extends WP_REST_Controller {
 			return new WP_Error( 'wpadc_delete_failed', __( 'Failed to delete rule.', 'wp-affiliate-disclosure' ), array( 'status' => 500 ) );
 		}
 
-		delete_transient( 'wpadc_custom_css' );
+		\WPADC\Styling\CssGenerator::flush();
 
 		return new WP_REST_Response( $payload, 200 );
 	}
@@ -352,6 +349,7 @@ final class RulesController extends WP_REST_Controller {
 		foreach ( $body['order'] as $idx => $entry ) {
 			if ( ! is_array( $entry ) || ! isset( $entry['id'], $entry['priority'] ) ) {
 				return $this->invalid_param_error( array(
+					/* translators: %d: zero-based index of the entry in the order array. */
 					'order' => sprintf( __( 'Entry at index %d must include id and priority.', 'wp-affiliate-disclosure' ), $idx ),
 				) );
 			}
@@ -363,6 +361,7 @@ final class RulesController extends WP_REST_Controller {
 			$post = get_post( $rid );
 			if ( ! $post instanceof WP_Post || 'wpadc' !== $post->post_type ) {
 				return $this->invalid_param_error( array(
+					/* translators: %d: post ID. */
 					'order' => sprintf( __( 'Post %d is not a disclosure rule.', 'wp-affiliate-disclosure' ), $rid ),
 				) );
 			}
@@ -376,7 +375,7 @@ final class RulesController extends WP_REST_Controller {
 			$updated_rules[] = array( 'id' => $entry['id'], 'priority' => $entry['priority'] );
 		}
 
-		delete_transient( 'wpadc_custom_css' );
+		\WPADC\Styling\CssGenerator::flush();
 
 		return new WP_REST_Response(
 			array(
@@ -408,6 +407,7 @@ final class RulesController extends WP_REST_Controller {
 				foreach ( $body['placement'] as $p ) {
 					if ( ! in_array( $p, $this->valid_placements, true ) ) {
 						$errors['placement'] = sprintf(
+							/* translators: %s: comma-separated list of valid placements. */
 							__( 'Invalid placement value. Must be one of: %s.', 'wp-affiliate-disclosure' ),
 							implode( ', ', $this->valid_placements )
 						);
@@ -420,6 +420,8 @@ final class RulesController extends WP_REST_Controller {
 		if ( isset( $body['post_types'] ) ) {
 			if ( ! is_array( $body['post_types'] ) ) {
 				$errors['post_types'] = __( 'post_types must be an array.', 'wp-affiliate-disclosure' );
+			} elseif ( empty( $body['post_types'] ) ) {
+				$errors['post_types'] = __( 'post_types must contain at least one post type.', 'wp-affiliate-disclosure' );
 			} else {
 				foreach ( $body['post_types'] as $pt ) {
 					if ( ! is_string( $pt ) || '' === $pt ) {
@@ -520,7 +522,7 @@ final class RulesController extends WP_REST_Controller {
 				if ( in_array( $p, $this->premium_placements, true ) ) {
 					return new WP_Error(
 						'wpadc_premium_required',
-						__( 'Shortcode and Widget placements require the premium version.', 'wp-affiliate-disclosure' ),
+						\WPADC\Compat\Tier::placement_message(),
 						array( 'status' => 403 )
 					);
 				}
@@ -715,6 +717,7 @@ final class RulesController extends WP_REST_Controller {
 	private function invalid_param_error( array $params ): WP_Error {
 		return new WP_Error(
 			'rest_invalid_param',
+			/* translators: %s: comma-separated list of parameter names. */
 			sprintf( __( 'Invalid parameter(s): %s', 'wp-affiliate-disclosure' ), implode( ', ', array_keys( $params ) ) ),
 			array(
 				'status' => 400,
@@ -756,11 +759,7 @@ final class RulesController extends WP_REST_Controller {
 	 * Whether the current installation can use premium code.
 	 */
 	private function user_can_use_premium(): bool {
-		global $wp_affiliate_disclosure_fs;
-		if ( is_object( $wp_affiliate_disclosure_fs ) && method_exists( $wp_affiliate_disclosure_fs, 'can_use_premium_code' ) ) {
-			return (bool) $wp_affiliate_disclosure_fs->can_use_premium_code();
-		}
-		return false;
+		return \WPADC\Compat\Tier::is_premium();
 	}
 
 	/**

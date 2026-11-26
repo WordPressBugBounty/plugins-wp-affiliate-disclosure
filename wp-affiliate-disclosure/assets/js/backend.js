@@ -469,6 +469,10 @@ var WPADC_Backend = new function() {
 
 		// add or remove active
 		if ( btn.hasClass("wpadcb-optselector-active") ) {
+			// A rule needs at least one post type: keep the last one selected.
+			if ( /\[post_type\]$/.test( input.attr("name") || '' ) && container.find(".wpadcb-multioptselector-options > button.wpadcb-optselector-active").length <= 1 ) {
+				return;
+			}
 			btn.removeClass("wpadcb-optselector-active");
 		} else {
 			btn.addClass("wpadcb-optselector-active");

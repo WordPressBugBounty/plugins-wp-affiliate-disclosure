@@ -18,3 +18,18 @@
   display: table;
   content: " ";
   clear: both; }
+
+/* Responsive: prevent horizontal overflow on narrow viewports (≤ 600px) */
+@media (max-width: 600px) {
+  .wpadc-disclosure {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: hidden;
+    word-wrap: break-word;
+  }
+  .wpadc-disclosure.wpadc-preset-boxed,
+  .wpadc-disclosure.wpadc-preset-banner {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

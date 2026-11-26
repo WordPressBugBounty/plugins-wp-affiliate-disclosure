@@ -147,6 +147,19 @@ class WPADC_Disclosure_Statement {
 			if ( ! empty( $args['override_text'] ) ) {
 				$rule['disclosure_statement'] = $args['override_text'];
 			}
+			/**
+			 * Filters one rule on the automatic-match path, before its positions are read.
+			 *
+			 * Used by \WPADC\Disclosure\PostOverrides (v1.5 per-post overrides). With no
+			 * callback attached this line is a no-op, so the v1.4 output is unchanged.
+			 *
+			 * @internal Not public API; the name and arguments may change.
+			 *
+			 * @param array  $rule     Rule data from the model.
+			 * @param string $selected Position being rendered.
+			 * @param int    $post_id  Current post ID (0 when there is no global post).
+			 */
+			$rule = apply_filters( $this->_hook_prefix . 'auto_rule', $rule, $selected, ( $post ? (int) $post->ID : 0 ) );
 			$statement_position = ( !empty( $rule[ 'statement_position' ] ) ? explode(',',$rule[ 'statement_position' ]) : array() );
 
 			// if position match

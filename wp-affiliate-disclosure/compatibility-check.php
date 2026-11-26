@@ -12,15 +12,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/*
+ * Single source of truth for the minimum PHP and WordPress versions.
+ *
+ * The plugin header ("Requires at least", "Requires PHP") and README.txt cannot
+ * read PHP constants, so they are kept equal by hand; VersionGateTest and
+ * `scripts/pack.sh --verify` fail when they drift.
+ *
+ * Below WPADC_MIN_PHP nothing else loads (see below). Below WPADC_MIN_WP the
+ * v1.4 core keeps running and only the v1.5 additions are skipped, which is
+ * handled by \WPADC\Compat\VersionGate, not here.
+ */
+if ( ! defined( 'WPADC_MIN_PHP' ) ) {
+	define( 'WPADC_MIN_PHP', '7.4' );
+}
+if ( ! defined( 'WPADC_MIN_WP' ) ) {
+	define( 'WPADC_MIN_WP', '6.6' );
+}
+
 if ( ! function_exists( 'wp_affiliate_disclosure_check_requirements' ) ) :
 /**
  * Check whether the current environment can run this plugin version.
  *
+ * Checks PHP only. A WordPress version below WPADC_MIN_WP is not a failure:
+ * the v1.4 core keeps running and VersionGate skips the v1.5 additions.
+ *
  * @return bool
  */
 function wp_affiliate_disclosure_check_requirements() {
-	$php_min     = '7.4';
-	$wp_min      = '5.8';
+	$php_min     = WPADC_MIN_PHP;
 	$plugin_name = 'WP Affiliate Disclosure';
 	$errors      = array();
 
@@ -30,17 +50,6 @@ function wp_affiliate_disclosure_check_requirements() {
 			$plugin_name,
 			$php_min,
 			PHP_VERSION
-		);
-	}
-
-	global $wp_version;
-
-	if ( version_compare( $wp_version, $wp_min, '<' ) ) {
-		$errors[] = sprintf(
-			'%1$s requires WordPress %2$s or higher. You are running WordPress %3$s.',
-			$plugin_name,
-			$wp_min,
-			$wp_version
 		);
 	}
 
@@ -85,7 +94,7 @@ function wp_affiliate_disclosure_compatibility_notice() {
 				<li><?php echo esc_html( $error ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p><?php esc_html_e( 'The plugin has been deactivated. Please update your environment and reactivate WP Affiliate Disclosure.', 'wp-affiliate-disclosure' ); ?></p>
+		<p><?php esc_html_e( 'The plugin has been deactivated. Your previous version\'s settings are kept. Please update your environment and reactivate WP Affiliate Disclosure.', 'wp-affiliate-disclosure' ); ?></p>
 	</div>
 	<?php
 }

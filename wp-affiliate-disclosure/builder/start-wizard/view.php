@@ -50,8 +50,12 @@ class WPADC_Start_Wizard_View {
 
 		global $wp_affiliate_disclosure_fs;
 
+		// Only steps 1..6 have a view file: above 6 shows 6, anything else shows 1.
+		$current_step = ( is_numeric( $current_step ) ? intval( $current_step ) : 1 );
 		if ( $current_step > 6 )
 			$current_step = 6;
+		if ( $current_step < 1 )
+			$current_step = 1;
 
 		ob_start();
 		?>
