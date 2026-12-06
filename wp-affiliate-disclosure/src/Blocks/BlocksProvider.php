@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace WPADC\Blocks;
 
+defined( 'ABSPATH' ) || exit;
+
 use WPADC\Compat\VersionGate;
 use WPADC\Styling\CssGenerator;
 
@@ -81,7 +83,7 @@ final class BlocksProvider {
         }
         wp_add_inline_script(
             $handle,
-            'window.wpAdcBlock = ' . wp_json_encode( EditorData::build() ) . ';',
+            'window.wpAdcBlock = ' . wp_json_encode( EditorData::build(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
             'before'
         );
     }

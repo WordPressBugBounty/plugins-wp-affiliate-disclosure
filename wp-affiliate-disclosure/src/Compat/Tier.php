@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace WPADC\Compat;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Free vs premium tier (1.5.0 free-tier gating, TC-D06 / TC-D13 / TC-D14).
  *

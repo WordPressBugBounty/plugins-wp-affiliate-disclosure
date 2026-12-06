@@ -103,9 +103,17 @@ endif;
 if ( ! function_exists( 'wp_affiliate_disclosure_compatibility_deactivate' ) ) :
 /**
  * Deactivate the plugin after a failed compatibility check.
+ *
+ * Only for a user who can deactivate plugins, on a normal admin page load:
+ * `admin_init` also fires for anonymous `admin-post.php` and `admin-ajax.php`
+ * requests, where nobody would see the notice explaining the deactivation.
  */
 function wp_affiliate_disclosure_compatibility_deactivate() {
 	if ( empty( $GLOBALS['wp_affiliate_disclosure_compatibility_errors'] ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'activate_plugins' ) || ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) ) {
 		return;
 	}
 

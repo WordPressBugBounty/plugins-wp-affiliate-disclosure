@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace WPADC\Editor;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Plain-text excerpts of disclosure HTML for the editor (fix 04.1, 04.8).
  */

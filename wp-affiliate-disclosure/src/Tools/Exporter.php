@@ -2,11 +2,16 @@
 declare(strict_types=1);
 namespace WPADC\Tools;
 
+defined( 'ABSPATH' ) || exit;
+
 use WP_Error;
 use WP_Post;
+use WPADC\Disclosure\Markup;
+use WPADC\Styling\SiteStyle;
+use WPADC\Styling\StyleResolver;
 
 /**
- * Builds the export document (format v1.0, fix 05.1 / 05.2).
+ * Builds the export document (format v1.1, TL-3; v1.0 was fix 05.1 / 05.2).
  */
 final class Exporter {
 
@@ -50,6 +55,12 @@ final class Exporter {
     ];
 
     /**
+     * 2.0 rule meta (ENG-11, ENG-12) exported as their own fields (`label`,
+     * `style.mode`) since 1.1, so they never travel in `extra_meta`.
+     */
+    const V2_KEYS = [ 'label', 'style_mode' ];
+
+    /**
      * Writable settings defaults. Mirrors SettingsController::get_defaults();
      * spec 05.2 wants a public static SettingsController::defaults() as the one
      * source, which is outside this module.
@@ -57,6 +68,8 @@ final class Exporter {
     public static function settings_defaults(): array {
         return [
             'default_position' => 'before-content',
+            // Legacy, for 1.x compatibility: exported and imported, but not
+            // read at render; the shortcodes always run (S12).
             'enable_shortcode' => true,
             'css_class_prefix' => 'wpadc',
         ];
@@ -64,8 +77,11 @@ final class Exporter {
 
     /**
      * The export document, after the `wpadc_export_payload` filter.
+     *
+     * @param bool $apply_filter False for a backup (BackupStore): a backup is
+     *                           the site's own state and must restore as is.
      */
-    public function build_payload(): array {
+    public function build_payload( bool $apply_filter = true ): array {
         $payload = [
             'format'         => Schema::FORMAT,
             'format_version' => Schema::FORMAT_VERSION,
@@ -80,21 +96,26 @@ final class Exporter {
             ],
         ];
 
+        if ( ! $apply_filter ) {
+            return $payload;
+        }
+
         /**
          * Filters the export document before it is validated and sent.
          *
          * The result must still validate against Schema::document_schema(),
          * otherwise the export fails with `wpadc_export_invalid`.
          *
-         * @param array $payload Export document (format v1.0).
+         * @param array $payload Export document (format v1.1).
          */
         $filtered = apply_filters( 'wpadc_export_payload', $payload );
         return is_array( $filtered ) ? $filtered : [];
     }
 
     /**
-     * The three writable keys of `wpadc_settings`, merged with defaults.
-     * Invalid stored values fall back to the default so the file validates.
+     * The three writable keys of `wpadc_settings`, merged with defaults, plus
+     * (1.1) `site_style` and `accessible_markup`. Invalid stored values fall
+     * back to the default so the file validates.
      */
     public function collect_settings(): array {
         $stored   = get_option( self::SETTINGS_OPTION, [] );
@@ -112,12 +133,21 @@ final class Exporter {
             }
             $out[ $key ] = $value;
         }
+
+        $site_style = SiteStyle::get();
+        if ( true !== Schema::validate( $site_style, Schema::site_style_schema(), 'site_style' ) ) {
+            $site_style = SiteStyle::defaults();
+        }
+        $out['site_style']        = $site_style;
+        $out['accessible_markup'] = Markup::is_accessible();
         return $out;
     }
 
     /**
-     * Rules in every RULE_STATUSES status, ordered by priority ASC then ID.
-     * Rules without a priority meta are kept (no meta_key in the query).
+     * Rules in every RULE_STATUSES status in ENG-4 order: priority ASC then
+     * ID, rules without a priority meta after the ranked ones by ID. A rule
+     * without a priority is exported with the next priority after the
+     * highest one, so the file keeps the order when it is imported.
      */
     public function collect_rules(): array {
         $posts = get_posts( [
@@ -142,16 +172,38 @@ final class Exporter {
             _prime_post_caches( array_values( array_unique( $ids ) ), false, false );
         }
 
-        $rules = [];
+        $ranked   = [];
+        $unranked = [];
         foreach ( $posts as $post ) {
-            $rules[] = $this->build_rule( $post, $metas[ $post->ID ] );
+            $rule = $this->build_rule( $post, $metas[ $post->ID ] );
+            if ( array_key_exists( 'priority', $metas[ $post->ID ] ) ) {
+                $ranked[] = $rule;
+            } else {
+                $unranked[] = $rule;
+            }
         }
 
-        usort( $rules, static function ( $a, $b ) {
+        usort( $ranked, static function ( $a, $b ) {
             return [ $a['priority'], $a['id'] ] <=> [ $b['priority'], $b['id'] ];
         } );
 
-        return $rules;
+        $next = 0;
+        foreach ( $ranked as $rule ) {
+            $next = max( $next, (int) $rule['priority'] );
+        }
+        foreach ( $unranked as $i => $rule ) {
+            $unranked[ $i ]['priority'] = $next + $i + 1;
+        }
+
+        return array_merge( $ranked, $unranked );
+    }
+
+    /**
+     * One rule post as an export rule object (also used by Importer to
+     * compare a stored rule with an incoming one).
+     */
+    public function export_rule( WP_Post $post ): array {
+        return $this->build_rule( $post, $this->read_meta( (int) $post->ID ) );
     }
 
     /**
@@ -207,11 +259,16 @@ final class Exporter {
             self::set_path( $rule, $path, $value );
         }
 
+        // 1.1: the 2.0 rule meta as their own fields.
+        $label         = $meta['label'] ?? '';
+        $rule['label'] = is_string( $label ) ? StyleResolver::sanitize_label( $label ) : '';
+        $rule['style'] = [ 'mode' => StyleResolver::MODE_SITE === ( $meta['style_mode'] ?? '' ) ? StyleResolver::MODE_SITE : StyleResolver::MODE_OWN ];
+
         // Every other `_wpadc_*` key travels in extra_meta so nothing is dropped silently.
         $extra = [];
         foreach ( $meta as $key => $value ) {
             $key = (string) $key;
-            if ( isset( self::FIELD_MAP[ $key ] ) || ! preg_match( '/' . Schema::EXTRA_META_PATTERN . '/', $key ) ) {
+            if ( isset( self::FIELD_MAP[ $key ] ) || in_array( $key, self::V2_KEYS, true ) || ! Schema::is_extra_meta_key( $key ) ) {
                 continue;
             }
             if ( ! is_scalar( $value ) ) {
@@ -224,7 +281,7 @@ final class Exporter {
             $extra[ $key ] = $value;
         }
         ksort( $extra );
-        $rule['extra_meta'] = $extra;
+        $rule['extra_meta'] = array_slice( $extra, 0, Schema::MAX_EXTRA_META, true ); // The import cap (S7).
 
         return $rule;
     }
@@ -252,7 +309,7 @@ final class Exporter {
                 $list = array_values( array_filter(
                     self::csv( is_scalar( $raw ) ? (string) $raw : '' ),
                     static function ( $type ) {
-                        return 1 === preg_match( '/' . Schema::POST_TYPE_PATTERN . '/', $type );
+                        return 1 === preg_match( '/' . Schema::POST_TYPE_PATTERN . '/D', $type );
                     }
                 ) );
                 return $list ?: [ 'post' ];
@@ -331,6 +388,39 @@ final class Exporter {
      * @return string|WP_Error
      */
     public function export_json() {
+        $payload = $this->export_document();
+        return is_wp_error( $payload ) ? $payload : self::encode( $payload );
+    }
+
+    /**
+     * Pretty-printed JSON; empty `extra_meta` maps are written as `{}`.
+     */
+    public static function encode( array $payload ): string {
+        return (string) wp_json_encode( self::with_objects( $payload ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+    }
+
+    /**
+     * The payload with every empty `extra_meta` map as an object, so any JSON
+     * encoder (the REST server too) writes `{}`.
+     */
+    public static function with_objects( array $payload ): array {
+        if ( isset( $payload['data']['rules'] ) && is_array( $payload['data']['rules'] ) ) {
+            foreach ( $payload['data']['rules'] as $i => $rule ) {
+                if ( is_array( $rule ) && isset( $rule['extra_meta'] ) && [] === $rule['extra_meta'] ) {
+                    $payload['data']['rules'][ $i ]['extra_meta'] = new \stdClass();
+                }
+            }
+        }
+        return $payload;
+    }
+
+    /**
+     * The validated export document, or WP_Error when the (filtered) payload
+     * breaks the schema.
+     *
+     * @return array|WP_Error
+     */
+    public function export_document() {
         $payload = $this->build_payload();
         $valid   = Schema::validate( $payload, Schema::document_schema(), 'export' );
         if ( true !== $valid ) {
@@ -344,21 +434,7 @@ final class Exporter {
                 [ 'status' => 500 ]
             );
         }
-        return self::encode( $payload );
-    }
-
-    /**
-     * Pretty-printed JSON; empty `extra_meta` maps are written as `{}`.
-     */
-    public static function encode( array $payload ): string {
-        if ( isset( $payload['data']['rules'] ) && is_array( $payload['data']['rules'] ) ) {
-            foreach ( $payload['data']['rules'] as $i => $rule ) {
-                if ( is_array( $rule ) && isset( $rule['extra_meta'] ) && [] === $rule['extra_meta'] ) {
-                    $payload['data']['rules'][ $i ]['extra_meta'] = new \stdClass();
-                }
-            }
-        }
-        return (string) wp_json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+        return $payload;
     }
 
     /**
@@ -367,32 +443,6 @@ final class Exporter {
     public static function filename( string $prefix = 'wpadc-config' ): string {
         $host = sanitize_title( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
         return $prefix . '-' . $host . '-' . gmdate( 'Y-m-d' ) . '.json';
-    }
-
-    /**
-     * Send the export as a file download and exit. Returns WP_Error instead
-     * when the payload is invalid (nothing is sent then).
-     *
-     * @return WP_Error|void
-     */
-    public function send_download() {
-        $json = $this->export_json();
-        if ( is_wp_error( $json ) ) {
-            return $json;
-        }
-        self::send_file( $json, self::filename() );
-    }
-
-    /**
-     * Emit no-cache and download headers plus the body, then exit.
-     */
-    public static function send_file( string $json, string $filename ): void {
-        nocache_headers();
-        header( 'Content-Type: application/json; charset=utf-8' );
-        header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-        header( 'Content-Length: ' . strlen( $json ) );
-        echo $json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON file download.
-        exit;
     }
 
     /* ---- shared helpers (also used by Importer) ---- */

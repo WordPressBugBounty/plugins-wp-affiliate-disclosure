@@ -1,15 +1,24 @@
 (function () {
 	'use strict';
 
+	// The server already inserts every disclosure after its paragraph. Only a
+	// disclosure that names its content wrapper (data-parent-selector) is
+	// moved: the 1.4 markup always names one, the accessible markup only for
+	// a wrapper other than .entry-content (FE-3).
 	function repositionAfterParagraph( el ) {
 		var index    = parseInt( el.getAttribute( 'data-paragraph-index' ), 10 );
-		var selector = el.getAttribute( 'data-parent-selector' ) || '.entry-content';
+		var selector = el.getAttribute( 'data-parent-selector' );
 
-		if ( ! index || index < 1 ) {
+		if ( ! selector || ! index || index < 1 ) {
 			return;
 		}
 
-		var container = document.querySelector( selector );
+		var container = null;
+		try {
+			container = document.querySelector( selector );
+		} catch ( e ) {
+			return; // Not a valid CSS selector.
+		}
 		if ( ! container ) {
 			return;
 		}
@@ -35,7 +44,7 @@
 	}
 
 	function init() {
-		var disclosures = document.querySelectorAll( '.wpadc-disclosure[data-paragraph-index]' );
+		var disclosures = document.querySelectorAll( '.wpadc-disclosure[data-paragraph-index][data-parent-selector]' );
 		for ( var i = 0; i < disclosures.length; i++ ) {
 			repositionAfterParagraph( disclosures[ i ] );
 		}

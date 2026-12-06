@@ -2,18 +2,18 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "affiliate-disclosure/notice",
-  "title": "Affiliate Disclosure",
+  "title": "WP Affiliate Disclosure",
   "category": "widgets",
-  "description": "Display an FTC-compliant affiliate disclosure statement.",
+  "description": "Shows your affiliate disclosure here. Replaces the automatic disclosure on this post once it has text. Two disclosure patterns are under Patterns.",
   "keywords": [
     "affiliate",
     "disclosure",
     "ftc",
     "amazon",
-    "disclaimer"
+    "notice"
   ],
   "textdomain": "wp-affiliate-disclosure",
-  "icon": "info-outline",
+  "icon": "shield-alt",
   "supports": {
     "html": false,
     "anchor": true,
@@ -30,7 +30,8 @@
   "attributes": {
     "text": {
       "type": "string",
-      "default": ""
+      "default": "",
+      "role": "content"
     },
     "preset": {
       "type": "string",

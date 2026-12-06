@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace WPADC\Editor;
 
+defined( 'ABSPATH' ) || exit;
+
 final class SidebarPanel {
 
     /**
@@ -30,7 +32,27 @@ final class SidebarPanel {
             // Free tier (TC-D14): premium override placements are shown disabled.
             'isPremium'         => \WPADC\Compat\Tier::is_premium(),
             'premiumPlacements' => \WPADC\Compat\Tier::PREMIUM_PLACEMENTS,
+            // "See what Premium adds" in the override form (ED-33, DS-34).
+            'pricingUrl'        => self::pricing_url(),
         ];
+    }
+
+    /**
+     * The Freemius pricing URL, or '' when the SDK is not ready.
+     *
+     * @return string
+     */
+    private static function pricing_url(): string {
+        global $wp_affiliate_disclosure_fs;
+        if ( ! is_object( $wp_affiliate_disclosure_fs ) || ! method_exists( $wp_affiliate_disclosure_fs, 'pricing_url' ) ) {
+            return '';
+        }
+        try {
+            $url = $wp_affiliate_disclosure_fs->pricing_url();
+        } catch ( \Throwable $e ) {
+            return '';
+        }
+        return is_string( $url ) ? $url : '';
     }
 
     public function register(): void {
@@ -40,14 +62,22 @@ final class SidebarPanel {
     public function enqueue(): void {
         global $post;
 
-        // Only enqueue on supported post types.
+        // Only for supported post types that have the editor and custom fields
+        // (the override meta travels through REST), and for users who can edit
+        // this post (ED-22).
         if ( ! $post || ! in_array( $post->post_type, PostMeta::supported_post_types(), true ) ) {
+            return;
+        }
+        if ( ! post_type_supports( $post->post_type, 'editor' ) || ! post_type_supports( $post->post_type, 'custom-fields' ) ) {
+            return;
+        }
+        if ( ! current_user_can( 'edit_post', $post->ID ) ) {
             return;
         }
 
         $asset_file = WPADC_PATH . 'build/editor/sidebar.asset.php';
         $asset      = file_exists( $asset_file ) ? require $asset_file : [
-            'dependencies' => [ 'wp-plugins', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-api-fetch', 'wp-i18n' ],
+            'dependencies' => [ 'wp-plugins', 'wp-editor', 'wp-preferences', 'wp-a11y', 'wp-core-data', 'wp-element', 'wp-components', 'wp-data', 'wp-api-fetch', 'wp-i18n' ],
             'version'      => WPADC_VERSION,
         ];
 

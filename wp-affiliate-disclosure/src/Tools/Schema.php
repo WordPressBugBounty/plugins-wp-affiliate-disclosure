@@ -2,8 +2,14 @@
 declare(strict_types=1);
 namespace WPADC\Tools;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
- * Export format v1.0 (fix 05.1): the JSON schema both Exporter and Importer use.
+ * Export format v1.1 (TL-3): the JSON schema both Exporter and Importer use.
+ * 1.1 is the 1.0 document plus `data.settings.site_style`,
+ * `data.settings.accessible_markup`, per rule `label` and `style.mode`, and
+ * the optional top-level `backup` flag of a backup file (TL-17). Every 1.1
+ * field is optional, so a 1.0 file still validates.
  *
  * Schemas use the subset of JSON Schema that rest_validate_value_from_schema()
  * understands (type, properties, additionalProperties, patternProperties,
@@ -15,10 +21,16 @@ final class Schema {
     const FORMAT = 'wpadc-config';
 
     /** Payload format version this code writes. Same-major files are accepted. */
-    const FORMAT_VERSION = '1.0';
+    const FORMAT_VERSION = '1.1';
 
     /** Most rules one document may hold (`wpadc_import_max_rules` filters the import cap). */
     const MAX_RULES = 500;
+
+    /** Most post or term refs in one rule list (include/exclude posts/terms, security review S7). */
+    const MAX_REFS = 1000;
+
+    /** Most `extra_meta` keys on one rule (security review S7). */
+    const MAX_EXTRA_META = 50;
 
     /**
      * Placement values the builder writes (form.php, start-wizard step 4,
@@ -31,6 +43,14 @@ final class Schema {
 
     const RULE_STATUSES    = \WPADC\Disclosure\Rule::STATUSES;
     const PRESETS          = [ ...\WPADC\Styling\Presets::SLUGS, \WPADC\Styling\Presets::CUSTOM, '' ];
+    /**
+     * Presets a rule may store (ENG-13): PRESETS plus `match`. PRESETS keeps
+     * the 1.5 list because the block and editor data read it.
+     */
+    const RULE_PRESETS     = [ ...\WPADC\Styling\Presets::SLUGS, \WPADC\Styling\Presets::MATCH, \WPADC\Styling\Presets::CUSTOM, '' ];
+    /** Site style presets (UI names, ENG-14); '' is No style on an upgraded site. */
+    const SITE_PRESETS     = [ 'soft', 'outline', 'banner', 'inline', 'match', '' ];
+    const STYLE_MODES      = [ 'own', 'site' ];
     const TEMPLATE_IDS     = [ ...\WPADC\Templates\TemplateLibrary::IDS, '' ];
     const TEMPLATE_VARS    = [ 'short', 'long', '' ];
     const MATCH_VALUES     = [ 'none', 'ids', 'taxonomy' ];
@@ -44,6 +64,16 @@ final class Schema {
     // No hash directly before a bracket here: pack.sh --verify reads that as a PHP 8 attribute.
     const COLOR_PATTERN       = '^(#([0-9a-fA-F]{3}){1,2}|transparent)?$';
     const HEX_PATTERN         = '^(#([0-9a-fA-F]{3}){1,2})?$';
+
+    /**
+     * Whether a string is a valid `extra_meta` key. EXTRA_META_PATTERN in the
+     * schema is matched by core without the `D` modifier, so its `$` also
+     * accepts a trailing newline (`label\n`); every PHP check of a key uses
+     * this instead (security review S8).
+     */
+    public static function is_extra_meta_key( string $key ): bool {
+        return 1 === preg_match( '/' . self::EXTRA_META_PATTERN . '/D', $key );
+    }
 
     /**
      * Validate a value against a JSON schema (WP REST-compatible).
@@ -71,6 +101,7 @@ final class Schema {
                 'plugin_version' => [ 'type' => 'string', 'maxLength' => 50 ],
                 'exported_at'    => [ 'type' => 'string', 'maxLength' => 50 ],
                 'site_url'       => [ 'type' => 'string', 'maxLength' => 2000 ],
+                'backup'         => [ 'type' => 'boolean' ],
                 'data'           => [
                     'type'                 => 'object',
                     'required'             => [ 'settings', 'rules', 'templates', 'styling_presets' ],
@@ -101,6 +132,32 @@ final class Schema {
                 'default_position' => [ 'type' => 'string', 'enum' => self::DEFAULT_POSITION ],
                 'enable_shortcode' => [ 'type' => 'boolean' ],
                 'css_class_prefix' => [ 'type' => 'string', 'minLength' => 1, 'maxLength' => 30, 'pattern' => self::CSS_PREFIX_PATTERN ],
+                'site_style'        => self::site_style_schema(),
+                'accessible_markup' => [ 'type' => 'boolean' ],
+            ],
+        ];
+    }
+
+    /**
+     * `data.settings.site_style` (1.1): the `wpadc_site_style` option.
+     */
+    public static function site_style_schema(): array {
+        $color = [ 'type' => 'string', 'pattern' => self::HEX_PATTERN ];
+        return [
+            'type'                 => 'object',
+            'additionalProperties' => false,
+            'properties'           => [
+                'preset' => [ 'type' => 'string', 'enum' => self::SITE_PRESETS ],
+                'colors' => [
+                    'type'                 => 'object',
+                    'additionalProperties' => false,
+                    'properties'           => [
+                        'bg'   => $color,
+                        'ink'  => $color,
+                        'line' => $color,
+                        'link' => $color,
+                    ],
+                ],
             ],
         ];
     }
@@ -128,12 +185,21 @@ final class Schema {
                 ],
                 'content_parent_selector' => [ 'type' => 'string', 'maxLength' => 200 ],
                 'conditions'              => self::conditions_schema(),
-                'preset'                  => [ 'type' => 'string', 'enum' => self::PRESETS ],
+                'label'                   => [ 'type' => 'string', 'maxLength' => 200 ],
+                'style'                   => [
+                    'type'                 => 'object',
+                    'additionalProperties' => false,
+                    'properties'           => [
+                        'mode' => [ 'type' => 'string', 'enum' => self::STYLE_MODES ],
+                    ],
+                ],
+                'preset'                  => [ 'type' => 'string', 'enum' => self::RULE_PRESETS ],
                 'template_id'             => [ 'type' => 'string', 'enum' => self::TEMPLATE_IDS ],
                 'template_variant'        => [ 'type' => 'string', 'enum' => self::TEMPLATE_VARS ],
                 'styling'                 => self::styling_schema(),
                 'extra_meta'              => [
                     'type'                 => 'object',
+                    'maxProperties'        => self::MAX_EXTRA_META,
                     'additionalProperties' => false,
                     'patternProperties'    => [
                         self::EXTRA_META_PATTERN => [ 'type' => 'string', 'maxLength' => 10000 ],
@@ -155,11 +221,11 @@ final class Schema {
                     'items'    => [ 'type' => 'string', 'pattern' => self::POST_TYPE_PATTERN ],
                 ],
                 'match'         => [ 'type' => 'string', 'enum' => self::MATCH_VALUES ],
-                'include_posts' => [ 'type' => 'array', 'items' => self::post_ref_schema() ],
-                'include_terms' => [ 'type' => 'array', 'items' => self::term_ref_schema() ],
+                'include_posts' => [ 'type' => 'array', 'maxItems' => self::MAX_REFS, 'items' => self::post_ref_schema() ],
+                'include_terms' => [ 'type' => 'array', 'maxItems' => self::MAX_REFS, 'items' => self::term_ref_schema() ],
                 'exclude'       => [ 'type' => 'string', 'enum' => self::EXCLUDE_VALUES ],
-                'exclude_posts' => [ 'type' => 'array', 'items' => self::post_ref_schema() ],
-                'exclude_terms' => [ 'type' => 'array', 'items' => self::term_ref_schema() ],
+                'exclude_posts' => [ 'type' => 'array', 'maxItems' => self::MAX_REFS, 'items' => self::post_ref_schema() ],
+                'exclude_terms' => [ 'type' => 'array', 'maxItems' => self::MAX_REFS, 'items' => self::term_ref_schema() ],
             ],
         ];
     }
@@ -241,7 +307,7 @@ final class Schema {
                 }
                 $matched = false;
                 foreach ( $patterns as $pattern ) {
-                    if ( preg_match( '/' . str_replace( '/', '\/', (string) $pattern ) . '/', $key ) ) {
+                    if ( preg_match( '/' . str_replace( '/', '\/', (string) $pattern ) . '/D', $key ) ) {
                         $matched = true;
                         break;
                     }

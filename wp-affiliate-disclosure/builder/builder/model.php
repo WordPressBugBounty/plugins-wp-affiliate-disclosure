@@ -7,6 +7,8 @@
  * 
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( !class_exists('WPADC_Builder_Model') ) :
 
 class WPADC_Builder_Model {
@@ -40,20 +42,20 @@ class WPADC_Builder_Model {
 
 		register_post_type( 'wpadc' , apply_filters( wpadc()->plugin_hook() . 'register_wpadc', array(
 			'labels'             => array(
-				'name'               => __( 'Affiliate Disclosure', WPADC_SLUG ),
-				'singular_name'      => __( 'Affiliate Disclosure', WPADC_SLUG ),
-				'menu_name'          => __( 'Affiliate Disclosure', WPADC_SLUG ),
-				'all_items'          => __( 'Affiliate Disclosure', WPADC_SLUG ),
-				'add_new'            => __( 'Add New Affiliate Disclosure', WPADC_SLUG ),
-				'add_new_item'       => __( 'Add New Affiliate Disclosure', WPADC_SLUG ),
-				'edit_item'          => __( 'Edit Affiliate Disclosure', WPADC_SLUG ),
-				'edit'               => __( 'Edit', WPADC_SLUG ),
-				'new_item'           => __( 'New Affiliate Disclosure', WPADC_SLUG ),
-				'view_item'          => __( 'View Affiliate Disclosure', WPADC_SLUG ),
-				'search_items'       => __( 'Search Affiliate Disclosure', WPADC_SLUG ),
-				'not_found'          => __( 'No Affiliate Disclosure Found', WPADC_SLUG ),
-				'not_found_in_trash' => __( 'No Affiliate Disclosure found in Trash', WPADC_SLUG ),
-				'view'               => __( 'View Affiliate Disclosure', WPADC_SLUG )
+				'name'               => __( 'Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'singular_name'      => __( 'Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'menu_name'          => __( 'Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'all_items'          => __( 'Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'add_new'            => __( 'Add New Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'add_new_item'       => __( 'Add New Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'edit_item'          => __( 'Edit Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'edit'               => __( 'Edit', 'wp-affiliate-disclosure' ),
+				'new_item'           => __( 'New Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'view_item'          => __( 'View Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'search_items'       => __( 'Search Affiliate Disclosure', 'wp-affiliate-disclosure' ),
+				'not_found'          => __( 'No Affiliate Disclosure Found', 'wp-affiliate-disclosure' ),
+				'not_found_in_trash' => __( 'No Affiliate Disclosure found in Trash', 'wp-affiliate-disclosure' ),
+				'view'               => __( 'View Affiliate Disclosure', 'wp-affiliate-disclosure' )
 			),
 			'public'             => false,
 			'show_ui'            => false,

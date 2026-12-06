@@ -7,6 +7,8 @@
  * 
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( !class_exists('WPADC_Disclosure_Statement_View') ) :
 
 class WPADC_Disclosure_Statement_View {
@@ -95,7 +97,9 @@ class WPADC_Disclosure_Statement_View {
 			$legacy_id_emitted = true;
 		}
 
-		$body = ! empty( $instance['disclosure_statement'] ) ? wpautop( $instance['disclosure_statement'] ) : '';
+		// kses at output too (defence in depth): rule text written outside the
+		// plugin's writers (WXR import, 1.4.x data) is never trusted raw.
+		$body = ! empty( $instance['disclosure_statement'] ) ? wpautop( wp_kses_post( (string) $instance['disclosure_statement'] ) ) : '';
 
 		// For after-paragraph positions, attach data attributes so JS can reposition
 		// using the configured parent selector (handles non-standard themes).

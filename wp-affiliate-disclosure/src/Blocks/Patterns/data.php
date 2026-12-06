@@ -1,17 +1,23 @@
 <?php
 declare(strict_types=1);
 
+defined( 'ABSPATH' ) || exit;
+
 use WPADC\Templates\TemplateLibrary;
 
 if ( ! function_exists( 'wpadc_get_block_patterns' ) ) {
     /**
-     * Returns all affiliate-disclosure block pattern definitions (fix 04.7).
+     * Returns the affiliate-disclosure block pattern definitions (fix 04.7, ED-18):
+     * "FTC disclosure" and "Amazon Associates disclosure". The 1.5 patterns
+     * "Sponsored Post Header" and "Minimal Inline" are no longer registered;
+     * blocks inserted from them keep rendering (ED-20).
      * Called from PatternRegistrar::register_patterns() so text resolves in the
      * current locale on each load.
      *
-     * The two template patterns store only the template id (D8), so inserted
-     * blocks follow the library text. When `wpadc_block_pattern_text` changes a
-     * pattern's text, the pattern stores that literal text instead (detached).
+     * Both patterns store only the template id (D8), so inserted blocks follow
+     * the library text, and start on the site style (`preset: ""`, ED-4). When
+     * `wpadc_block_pattern_text` changes a pattern's text, the pattern stores
+     * that literal text instead (detached).
      *
      * @return array[]
      */
@@ -19,39 +25,19 @@ if ( ! function_exists( 'wpadc_get_block_patterns' ) ) {
         $definitions = [
             [
                 'name'        => 'affiliate-disclosure/standard-ftc',
-                'title'       => __( 'Standard FTC Disclosure', 'wp-affiliate-disclosure' ),
-                'description' => __( 'General-purpose FTC affiliate disclosure with bordered notice styling.', 'wp-affiliate-disclosure' ),
-                'keywords'    => [ 'disclosure', 'ftc', 'affiliate' ],
-                'preset'      => 'boxed',
+                'title'       => __( 'FTC disclosure', 'wp-affiliate-disclosure' ),
+                'description' => __( 'A general affiliate disclosure for any programme.', 'wp-affiliate-disclosure' ),
+                'keywords'    => [ 'affiliate', 'disclosure', 'ftc', 'notice' ],
                 'template'    => 'ftc',
                 'text'        => TemplateLibrary::get_text( 'ftc', 'short' ),
             ],
             [
                 'name'        => 'affiliate-disclosure/amazon-affiliate',
-                'title'       => __( 'Amazon Affiliate Notice', 'wp-affiliate-disclosure' ),
-                'description' => __( 'Amazon Associates Operating Agreement compliant disclosure.', 'wp-affiliate-disclosure' ),
-                'keywords'    => [ 'amazon', 'associates', 'disclosure' ],
-                'preset'      => 'boxed',
+                'title'       => __( 'Amazon Associates disclosure', 'wp-affiliate-disclosure' ),
+                'description' => __( 'The sentence the Amazon Associates agreement asks for.', 'wp-affiliate-disclosure' ),
+                'keywords'    => [ 'affiliate', 'disclosure', 'amazon', 'associates', 'notice' ],
                 'template'    => 'amazon',
                 'text'        => TemplateLibrary::get_text( 'amazon', 'short' ),
-            ],
-            [
-                'name'        => 'affiliate-disclosure/sponsored-header',
-                'title'       => __( 'Sponsored Post Header', 'wp-affiliate-disclosure' ),
-                'description' => __( 'High-visibility banner marking sponsored content. Place at the top of sponsored posts.', 'wp-affiliate-disclosure' ),
-                'keywords'    => [ 'sponsored', 'ad', 'banner', 'disclosure' ],
-                'preset'      => 'banner',
-                'template'    => '',
-                'text'        => __( 'This post is sponsored. The opinions expressed are my own and reflect my honest review of the product.', 'wp-affiliate-disclosure' ),
-            ],
-            [
-                'name'        => 'affiliate-disclosure/minimal-inline',
-                'title'       => __( 'Minimal Inline', 'wp-affiliate-disclosure' ),
-                'description' => __( 'Subtle inline disclosure for less-emphatic placements.', 'wp-affiliate-disclosure' ),
-                'keywords'    => [ 'inline', 'minimal', 'disclosure' ],
-                'preset'      => 'inline',
-                'template'    => '',
-                'text'        => __( '(Affiliate links — I may earn a commission at no cost to you.)', 'wp-affiliate-disclosure' ),
             ],
         ];
 
@@ -71,8 +57,8 @@ if ( ! function_exists( 'wpadc_get_block_patterns' ) ) {
              */
             $text = (string) apply_filters( 'wpadc_block_pattern_text', $default_text, $def['name'] );
 
-            $attrs = [ 'preset' => $def['preset'] ];
-            if ( '' !== $def['template'] && $text === $default_text ) {
+            $attrs = [ 'preset' => '' ];
+            if ( $text === $default_text ) {
                 $attrs['template'] = $def['template'];
             } else {
                 $attrs['text'] = $text;
@@ -83,7 +69,10 @@ if ( ! function_exists( 'wpadc_get_block_patterns' ) ) {
                 'title'       => $def['title'],
                 'description' => $def['description'],
                 'categories'  => [ 'affiliate-disclosure' ],
+                'blockTypes'  => [ 'affiliate-disclosure/notice' ],
                 'keywords'    => $def['keywords'],
+                // A narrow preview keeps the one-paragraph box readable in the inserter.
+                'viewportWidth' => 640,
                 // serialize_block() escapes `--`, `<` and `>` inside the comment JSON.
                 'content'     => serialize_block( [
                     'blockName'    => 'affiliate-disclosure/notice',

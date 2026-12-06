@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Server-side render callback for affiliate-disclosure/notice block.
  *

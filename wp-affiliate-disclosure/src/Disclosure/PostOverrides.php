@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace WPADC\Disclosure;
 
+defined( 'ABSPATH' ) || exit;
+
 use WPADC\Compat\VersionGate;
 use WPADC\Editor\PostMeta;
 
@@ -34,8 +36,28 @@ final class PostOverrides {
     /** Positions the automatic path renders. Overrides never touch shortcode or widget output here. */
     const AUTO_POSITIONS = array( 'before-content', 'after-content', 'after_p1', 'after_p2', 'after_p3' );
 
+    /** Skip reason: the per-post "Disable" toggle. */
+    const SKIP_DISABLED = 'disabled';
+
+    /** Skip reason: a disclosure block replaces the automatic disclosure. */
+    const SKIP_BLOCK = 'block';
+
+    /** Skip reason: the `wpadc_skip_auto_insertion` filter. */
+    const SKIP_FILTER = 'filter';
+
+    /** The four override meta keys. */
+    const META_KEYS = array( self::META_DISABLE, self::META_TEXT, self::META_PLACEMENT, self::META_PRESET );
+
     /** @var bool */
     private static $registered = false;
+
+    /**
+     * Unsaved override values in effect for this request only, by post ID
+     * then meta key (see with_unsaved()). Empty on every render.
+     *
+     * @var array<int,array<string,mixed>>
+     */
+    private static $unsaved = array();
 
     /**
      * Attach the render-path filter. Called once from Plugin::register_v15_services().
@@ -83,12 +105,27 @@ final class PostOverrides {
      * @param int $post_id Post ID.
      */
     public static function should_skip( int $post_id ): bool {
-        if ( self::is_active( $post_id ) && get_post_meta( $post_id, self::META_DISABLE, true ) ) {
-            return true;
+        return '' !== self::skip_reason( $post_id );
+    }
+
+    /**
+     * The one skip order (render path and Resolver alike): the per-post
+     * toggle, then a disclosure block that renders ("block wins"), then the
+     * `wpadc_skip_auto_insertion` filter. The first that applies is returned.
+     *
+     * @param int       $post_id Post ID.
+     * @param bool|null $block   Whether a disclosure block shows, when the caller
+     *                           already knows (Resolver); null asks block_present(),
+     *                           only once the toggle is known to be off.
+     * @return string '' or a SKIP_* reason.
+     */
+    public static function skip_reason( int $post_id, ?bool $block = null ): string {
+        if ( self::is_disabled( $post_id ) ) {
+            return self::SKIP_DISABLED;
         }
 
-        if ( self::block_present( $post_id ) ) {
-            return true;
+        if ( null === $block ? self::block_present( $post_id ) : $block ) {
+            return self::SKIP_BLOCK;
         }
 
         /**
@@ -100,7 +137,95 @@ final class PostOverrides {
          * @param bool $skip    Default false.
          * @param int  $post_id Post ID.
          */
-        return (bool) apply_filters( 'wpadc_skip_auto_insertion', false, $post_id );
+        if ( apply_filters( 'wpadc_skip_auto_insertion', false, $post_id ) ) {
+            return self::SKIP_FILTER;
+        }
+        return '';
+    }
+
+    /**
+     * Whether the per-post "Disable" toggle is on and honoured for a post.
+     *
+     * @param int $post_id Post ID.
+     */
+    public static function is_disabled( int $post_id ): bool {
+        return self::is_active( $post_id ) && (bool) self::meta( $post_id, self::META_DISABLE );
+    }
+
+    /**
+     * Run a callback with unsaved override values in place of the stored
+     * ones for one post (the editor's unsaved state, POST /rules/resolve).
+     * Nothing is written; the previous values are back when it returns or
+     * throws. Keys other than the four override keys are ignored; a key not
+     * given keeps the stored value. Values are sanitized as on save.
+     *
+     * @param int      $post_id Post ID.
+     * @param array    $values  Meta key => unsaved value.
+     * @param callable $fn      Callback; its return value is returned.
+     * @return mixed
+     */
+    public static function with_unsaved( int $post_id, array $values, callable $fn ) {
+        $clean = array();
+        foreach ( self::META_KEYS as $key ) {
+            if ( array_key_exists( $key, $values ) ) {
+                $clean[ $key ] = self::sanitize_unsaved( $key, $values[ $key ] );
+            }
+        }
+        if ( array() === $clean || $post_id <= 0 ) {
+            return $fn();
+        }
+
+        $had      = array_key_exists( $post_id, self::$unsaved );
+        $previous = $had ? self::$unsaved[ $post_id ] : array();
+
+        self::$unsaved[ $post_id ] = array_merge( $previous, $clean );
+        try {
+            return $fn();
+        } finally {
+            if ( $had ) {
+                self::$unsaved[ $post_id ] = $previous;
+            } else {
+                unset( self::$unsaved[ $post_id ] );
+            }
+        }
+    }
+
+    /**
+     * One override value: the unsaved one when with_unsaved() set it, else
+     * the stored meta.
+     *
+     * @param int    $post_id Post ID.
+     * @param string $key     Meta key.
+     * @return mixed
+     */
+    private static function meta( int $post_id, string $key ) {
+        if ( isset( self::$unsaved[ $post_id ] ) && array_key_exists( $key, self::$unsaved[ $post_id ] ) ) {
+            return self::$unsaved[ $post_id ][ $key ];
+        }
+        return get_post_meta( $post_id, $key, true );
+    }
+
+    /**
+     * Sanitize one unsaved value the way the registered meta stores it.
+     *
+     * @param string $key   Meta key.
+     * @param mixed  $value Raw value.
+     * @return mixed
+     */
+    private static function sanitize_unsaved( string $key, $value ) {
+        if ( self::META_DISABLE === $key ) {
+            return rest_sanitize_boolean( $value ) ? '1' : '';
+        }
+        if ( ! is_scalar( $value ) ) {
+            return '';
+        }
+        if ( self::META_TEXT === $key ) {
+            return wp_kses_post( (string) $value );
+        }
+        if ( self::META_PLACEMENT === $key ) {
+            return PostMeta::normalize_placement( (string) $value );
+        }
+        return (string) $value;
     }
 
     /**
@@ -135,9 +260,12 @@ final class PostOverrides {
             return $empty;
         }
 
-        $text      = (string) get_post_meta( $post_id, self::META_TEXT, true );
-        $placement = PostMeta::normalize_placement( (string) get_post_meta( $post_id, self::META_PLACEMENT, true ) );
-        $preset    = (string) get_post_meta( $post_id, self::META_PRESET, true );
+        // kses at read as well as at save (PostMeta sanitize_callback): meta
+        // written while the key was not registered for the post type (WXR
+        // import, below the floor) never reaches the page raw.
+        $text      = wp_kses_post( (string) self::meta( $post_id, self::META_TEXT ) );
+        $placement = PostMeta::normalize_placement( (string) self::meta( $post_id, self::META_PLACEMENT ) );
+        $preset    = (string) self::meta( $post_id, self::META_PRESET );
         if ( ! in_array( $preset, PostMeta::VALID_PRESETS, true ) ) {
             $preset = '';
         }
@@ -173,7 +301,7 @@ final class PostOverrides {
         $overrides = self::get( (int) $post_id );
 
         if ( '' !== $overrides['text'] ) {
-            // Already wp_kses_post at save (PostMeta sanitize_callback).
+            // kses'd in get(), whatever wrote the meta.
             $rule['disclosure_statement'] = $overrides['text'];
         }
 

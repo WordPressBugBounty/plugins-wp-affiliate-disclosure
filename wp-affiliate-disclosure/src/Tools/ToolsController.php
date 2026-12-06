@@ -2,20 +2,25 @@
 declare(strict_types=1);
 namespace WPADC\Tools;
 
+defined( 'ABSPATH' ) || exit;
+
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 
 /**
- * REST endpoints for import/export (fix 05.5–05.7).
+ * REST endpoints for import/export (fix 05.5–05.7; 2.0 TL-22–TL-26).
  *
- *   GET  /wpadc/v1/export            download the export file
- *   POST /wpadc/v1/import/validate   multipart file + mode → { token, expires_in, mode, summary }
- *   POST /wpadc/v1/import/commit     { token, confirm_replace? } → ImportResult
- *   GET  /wpadc/v1/import/backup     download the last Replace backup
+ *   GET  /wpadc/v1/export            the 1.1 export document (sent as a .json download)
+ *   POST /wpadc/v1/import/validate   { file, mode, name? } (or a multipart `file`) or { token, mode }
+ *                                    → { token, expires_at, expires_in, mode, plan }
+ *   POST /wpadc/v1/import/commit     { token } → { imported, backup, message, … }
+ *   GET  /wpadc/v1/import/backup     the backup as a 1.1 file; `meta=1` → { exists, created_at, created_at_label, rule_count, names, premium_settings }
+ *   POST /wpadc/v1/import/restore    swap the backup in → { restored, backup, message, restored_from }
  *
- * Every failure is a WP_Error with an HTTP status.
+ * Every failure is a WP_Error with an HTTP status. Every route needs
+ * `manage_options`; the REST nonce comes from core (cookie auth).
  */
 final class ToolsController {
 
@@ -30,6 +35,9 @@ final class ToolsController {
     /** Plan lifetime in seconds (15 minutes). */
     const PLAN_TTL = 900;
 
+    /** Token shape. */
+    const TOKEN_PATTERN = '^[A-Za-z0-9]{32}$';
+
     public function register_routes(): void {
         register_rest_route( self::NAMESPACE, '/export', [
             'methods'             => WP_REST_Server::READABLE,
@@ -42,11 +50,20 @@ final class ToolsController {
             'callback'            => [ $this, 'import_validate' ],
             'permission_callback' => [ $this, 'admin_permission' ],
             'args'                => [
-                'mode' => [
+                'mode'  => [
                     'type'     => 'string',
                     'enum'     => [ 'merge', 'replace' ],
                     'required' => true,
                 ],
+                'token' => [
+                    'type'    => 'string',
+                    'pattern' => self::TOKEN_PATTERN,
+                ],
+                'name'  => [
+                    'type'      => 'string',
+                    'maxLength' => 255,
+                ],
+                // `file`: the export as a JSON string or an object (checked in the callback).
             ],
         ] );
 
@@ -57,9 +74,10 @@ final class ToolsController {
             'args'                => [
                 'token'           => [
                     'type'     => 'string',
-                    'pattern'  => '^[A-Za-z0-9]{32}$',
+                    'pattern'  => self::TOKEN_PATTERN,
                     'required' => true,
                 ],
+                // Sent by the 1.5 Tools screen; no longer required (CF-7 is the confirmation).
                 'confirm_replace' => [
                     'type'    => 'boolean',
                     'default' => false,
@@ -71,6 +89,19 @@ final class ToolsController {
             'methods'             => WP_REST_Server::READABLE,
             'callback'            => [ $this, 'download_backup' ],
             'permission_callback' => [ $this, 'admin_permission' ],
+            'args'                => [
+                'meta' => [
+                    'type'    => 'boolean',
+                    'default' => false,
+                ],
+            ],
+        ] );
+
+        // TL-26. Registered with the other Tools routes, at or above the floor only (FLR-9).
+        register_rest_route( self::NAMESPACE, '/import/restore', [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [ $this, 'import_restore' ],
+            'permission_callback' => [ $this, 'admin_permission' ],
         ] );
     }
 
@@ -79,39 +110,94 @@ final class ToolsController {
     }
 
     /**
-     * Sends the file and exits; returns a WP_Error only when the payload is invalid.
+     * The export document, sent as a .json download (TL-22).
      *
-     * @return WP_Error|void
+     * @return WP_REST_Response|WP_Error
      */
     public function export( WP_REST_Request $request ) {
-        return ( new Exporter() )->send_download();
+        $payload = ( new Exporter() )->export_document();
+        if ( is_wp_error( $payload ) ) {
+            return $payload;
+        }
+        return self::file_response( $payload, Exporter::filename() );
     }
 
     /**
+     * Validate a file, or re-run a stored one in another mode (TL-23).
+     *
      * @return WP_REST_Response|WP_Error
      */
     public function import_validate( WP_REST_Request $request ) {
-        $json = $this->read_upload( $request->get_file_params() );
-        if ( is_wp_error( $json ) ) {
-            return $json;
+        $user_id  = get_current_user_id();
+        $mode     = (string) $request['mode'];
+        $token    = (string) ( $request['token'] ?? '' );
+        $importer = new Importer();
+
+        $parsed = null;
+        if ( '' !== $token ) {
+            $item = get_transient( self::plan_key( $user_id, $token ) );
+            if ( ! is_array( $item ) || (int) ( $item['user_id'] ?? 0 ) !== $user_id || ! isset( $item['parsed'] ) || ! is_array( $item['parsed'] ) ) {
+                return self::expired_error();
+            }
+            $parsed    = $item['parsed'];
+            $file_name = (string) ( $item['file_name'] ?? '' );
+        } else {
+            $files = $request->get_file_params();
+            if ( isset( $files['file'] ) ) {
+                $json = $this->read_upload( $files );
+                if ( is_wp_error( $json ) ) {
+                    return $json;
+                }
+                $file_name = (string) ( $files['file']['name'] ?? '' );
+            } elseif ( $request->has_param( 'file' ) ) {
+                $json = $request->get_param( 'file' );
+                if ( ! is_string( $json ) && ! is_array( $json ) ) {
+                    return new WP_Error( 'wpadc_import_invalid_json', __( 'This file isn\'t a WP Affiliate Disclosure export (it isn\'t valid JSON). Your rules weren\'t changed.', 'wp-affiliate-disclosure' ), [ 'status' => 400 ] );
+                }
+                // The size limit applies to a JSON object `file` too, measured
+                // as its JSON text (security review S7).
+                $limit = (int) apply_filters( 'wpadc_import_size_limit', self::DEFAULT_SIZE_LIMIT );
+                $size  = is_string( $json ) ? strlen( $json ) : strlen( (string) wp_json_encode( $json ) );
+                if ( $size > $limit ) {
+                    /* translators: %s: human-readable size limit */
+                    return new WP_Error( 'wpadc_import_too_large', sprintf( __( 'File too large. The maximum size is %s.', 'wp-affiliate-disclosure' ), size_format( $limit ) ), [ 'status' => 413 ] );
+                }
+                $file_name = (string) ( $request['name'] ?? '' );
+            } else {
+                return new WP_Error( 'wpadc_import_no_file', __( 'No file uploaded.', 'wp-affiliate-disclosure' ), [ 'status' => 400 ] );
+            }
+
+            try {
+                $document = is_array( $json ) ? $json : Importer::decode( $json );
+            } catch ( ImportException $e ) {
+                return $e->to_wp_error();
+            }
+            $token = wp_generate_password( 32, false, false );
         }
 
-        $mode = (string) $request['mode'];
+        $file_name = self::clean_name( $file_name );
         try {
-            $plan = ( new Importer() )->validate( $json, $mode );
+            if ( null === $parsed ) {
+                $parsed = $importer->parse( $document, true );
+            }
+            $plan = $importer->plan_from_parsed( $parsed, $mode, $file_name );
         } catch ( ImportException $e ) {
             return $e->to_wp_error();
         }
 
-        $user_id = get_current_user_id();
-        $token   = wp_generate_password( 32, false, false );
+        $expires = time() + self::PLAN_TTL;
         set_transient(
             self::plan_key( $user_id, $token ),
             [
                 'user_id'     => $user_id,
                 'mode'        => $plan->mode,
                 'plan'        => $plan->to_array(),
-                'fingerprint' => ( new Importer() )->fingerprint(),
+                // The validated file (Importer::parse()), not the raw document:
+                // what a re-run in the other mode needs, without the rules the
+                // schema refused or unknown fields (security review S7).
+                'parsed'      => $parsed,
+                'file_name'   => $file_name,
+                'fingerprint' => $importer->fingerprint(),
                 'created'     => time(),
             ],
             self::PLAN_TTL
@@ -119,10 +205,36 @@ final class ToolsController {
 
         return new WP_REST_Response( [
             'token'      => $token,
+            'expires_at' => gmdate( 'Y-m-d\TH:i:s\Z', $expires ),
             'expires_in' => self::PLAN_TTL,
             'mode'       => $plan->mode,
-            'summary'    => $plan->to_summary(),
+            'plan'       => $plan->to_review( Importer::settings_rows( $plan ) ),
         ], 200 );
+    }
+
+    /**
+     * A file name for the review header: base name, plain text, 200 characters.
+     */
+    private static function clean_name( string $name ): string {
+        $name = sanitize_text_field( wp_basename( str_replace( '\\', '/', $name ) ) );
+        return function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 200 ) : substr( $name, 0, 200 );
+    }
+
+    /**
+     * 404 for an expired or unknown review token.
+     */
+    private static function expired_error(): WP_Error {
+        return new WP_Error( 'wpadc_import_token_invalid', __( 'This review has expired. Choose the file again.', 'wp-affiliate-disclosure' ), [ 'status' => 404 ] );
+    }
+
+    /**
+     * A JSON document sent as a file download.
+     */
+    private static function file_response( array $document, string $filename ): WP_REST_Response {
+        $response = new WP_REST_Response( Exporter::with_objects( $document ), 200 );
+        $response->header( 'Content-Disposition', 'attachment; filename="' . $filename . '"' );
+        $response->header( 'Cache-Control', 'no-cache, must-revalidate, max-age=0, no-store, private' );
+        return $response;
     }
 
     /**
@@ -202,14 +314,15 @@ final class ToolsController {
     }
 
     /**
-     * Commit a stored plan. Only `token` and `confirm_replace` are read.
+     * Commit a stored plan (TL-24). Only `token` is read.
      *
      * The commit lock is taken before the plan is read, and the token is
      * deleted (single use, D11) while still holding it and before any write,
      * so two concurrent commits of one token cannot both run: the second one
      * waits for the lock and then finds no plan (404). A locked commit (409
-     * `wpadc_import_locked`) and a missing confirmation (400) keep the token;
-     * a stale plan (409 `wpadc_import_plan_stale`) deletes it.
+     * `wpadc_import_locked`) and a stale plan (409 `wpadc_import_plan_stale`,
+     * the rules changed since validate) keep the token, so the review can be
+     * re-run with `{ token, mode }`.
      *
      * @return WP_REST_Response|WP_Error
      */
@@ -219,23 +332,19 @@ final class ToolsController {
         $importer = new Importer();
 
         if ( ! $importer->acquire_lock() ) {
-            return new WP_Error( 'wpadc_import_locked', __( 'An import is already in progress. Please wait and try again.', 'wp-affiliate-disclosure' ), [ 'status' => 409 ] );
+            return self::locked_error();
         }
 
         try {
             $item = get_transient( $key );
             if ( ! is_array( $item ) || (int) ( $item['user_id'] ?? 0 ) !== $user_id || ! isset( $item['plan'] ) || ! is_array( $item['plan'] ) ) {
-                return new WP_Error( 'wpadc_import_token_invalid', __( 'This preview has expired. Run Preview again.', 'wp-affiliate-disclosure' ), [ 'status' => 404 ] );
+                return self::expired_error();
             }
 
             $plan = ImportPlan::from_array( $item['plan'] );
-            if ( 'replace' === $plan->mode && true !== $request['confirm_replace'] ) {
-                return new WP_Error( 'wpadc_import_confirm_required', __( 'Confirm the Replace import to continue.', 'wp-affiliate-disclosure' ), [ 'status' => 400 ] );
-            }
 
             if ( ! hash_equals( (string) ( $item['fingerprint'] ?? '' ), $importer->fingerprint() ) ) {
-                delete_transient( $key );
-                return new WP_Error( 'wpadc_import_plan_stale', __( 'Rules changed since the preview. Run Preview again.', 'wp-affiliate-disclosure' ), [ 'status' => 409 ] );
+                return new WP_Error( 'wpadc_import_plan_stale', __( 'Your rules changed after this review. Review the import again.', 'wp-affiliate-disclosure' ), [ 'status' => 409 ] );
             }
 
             delete_transient( $key ); // Single use, before any write.
@@ -260,12 +369,53 @@ final class ToolsController {
     }
 
     /**
-     * Sends the backup and exits, or returns a 404 WP_Error.
+     * Swap the backup in (TL-18, TL-26), under the import lock.
      *
-     * @return WP_Error|void
+     * @return WP_REST_Response|WP_Error
+     */
+    public function import_restore( WP_REST_Request $request ) {
+        $importer = new Importer();
+        if ( ! $importer->acquire_lock() ) {
+            return self::locked_error();
+        }
+        try {
+            $result = $importer->restore();
+        } finally {
+            $importer->release_lock();
+        }
+        if ( is_wp_error( $result ) ) {
+            return $result;
+        }
+
+        /**
+         * Fires after the backup was restored.
+         *
+         * @param array $result { restored, backup, message, restored_from }.
+         */
+        do_action( 'wpadc_after_restore', $result );
+
+        return new WP_REST_Response( $result, 200 );
+    }
+
+    /**
+     * The backup as a 1.1 file download, or its metadata with `meta=1` (TL-25).
+     *
+     * @return WP_REST_Response|WP_Error
      */
     public function download_backup( WP_REST_Request $request ) {
-        return ( new BackupStore() )->download_backup();
+        $store = new BackupStore();
+        if ( rest_sanitize_boolean( $request['meta'] ) ) {
+            return new WP_REST_Response( $store->meta(), 200 );
+        }
+        $document = $store->document();
+        if ( is_wp_error( $document ) ) {
+            return $document;
+        }
+        return self::file_response( $document, Exporter::filename( 'wpadc-backup' ) );
+    }
+
+    private static function locked_error(): WP_Error {
+        return new WP_Error( 'wpadc_import_locked', __( 'An import is already in progress. Please wait and try again.', 'wp-affiliate-disclosure' ), [ 'status' => 409 ] );
     }
 
     public static function plan_key( int $user_id, string $token ): string {

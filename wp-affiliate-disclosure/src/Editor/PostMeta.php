@@ -2,9 +2,13 @@
 declare(strict_types=1);
 namespace WPADC\Editor;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Registers post meta keys for per-post disclosure overrides.
- * All four keys are show_in_rest=true so the block editor can read/write them.
+ * All four keys are show_in_rest=true so the block editor can read/write them,
+ * returned in the `edit` context only (hide_in_view_context()). Who may write
+ * them: user_can_override() (filter `wpadc_override_capability`).
  *
  * Placement values use the hyphen form of the v1.4 rule positions
  * (`before-content`, `after-content`), because PostOverrides copies the value
@@ -21,7 +25,7 @@ final class PostMeta {
     const PLACEMENT_ALIASES = \WPADC\Disclosure\Rule::PLACEMENT_ALIASES;
 
     /** Valid preset values (empty string = use rule default). Owned by Presets (fix 04.2). */
-    const VALID_PRESETS = [ ...\WPADC\Styling\Presets::SLUGS, \WPADC\Styling\Presets::CUSTOM ];
+    const VALID_PRESETS = [ ...\WPADC\Styling\Presets::SLUGS, \WPADC\Styling\Presets::MATCH, \WPADC\Styling\Presets::CUSTOM ];
 
     /** Option caching the post types named by rules (fix 03.6). Not autoloaded. */
     const RULE_TYPES_OPTION = 'wpadc_rule_post_types';
@@ -42,6 +46,185 @@ final class PostMeta {
             }
             $this->register_for_post_type( $post_type );
         }
+        self::register_write_gate();
+    }
+
+    /**
+     * Free tier: refuse a new premium `_wpadc_override_placement` on every
+     * write path that is not the REST one (XML-RPC `custom_fields`, direct
+     * add/update by a signed-in user). Same rule as gate_premium_placement():
+     * a value equal to the one stored is kept. Writes with no signed-in user
+     * (cron, WP-CLI without --user, site code) are not gated. Idempotent.
+     */
+    public static function register_write_gate(): void {
+        add_filter( 'add_post_metadata', [ self::class, 'gate_add_placement' ], 10, 4 );
+        add_filter( 'update_post_metadata', [ self::class, 'gate_update_placement' ], 10, 4 );
+        add_filter( 'update_post_metadata_by_mid', [ self::class, 'gate_update_placement_by_mid' ], 10, 4 );
+    }
+
+    /**
+     * `add_post_metadata` short-circuit (see register_write_gate()).
+     *
+     * @param mixed      $check      Null, or another filter's result.
+     * @param int|string $object_id  Post ID.
+     * @param string     $meta_key   Meta key.
+     * @param mixed      $meta_value Value, already through sanitize_meta().
+     * @return mixed False to refuse, else $check.
+     */
+    public static function gate_add_placement( $check, $object_id, $meta_key, $meta_value ) {
+        return self::refuses_placement( (int) $object_id, (string) $meta_key, $meta_value ) ? false : $check;
+    }
+
+    /**
+     * `update_post_metadata` short-circuit (see register_write_gate()).
+     *
+     * @param mixed      $check      Null, or another filter's result.
+     * @param int|string $object_id  Post ID.
+     * @param string     $meta_key   Meta key.
+     * @param mixed      $meta_value Value, already through sanitize_meta().
+     * @return mixed False to refuse, else $check.
+     */
+    public static function gate_update_placement( $check, $object_id, $meta_key, $meta_value ) {
+        return self::refuses_placement( (int) $object_id, (string) $meta_key, $meta_value ) ? false : $check;
+    }
+
+    /**
+     * `update_post_metadata_by_mid` short-circuit (XML-RPC updates an existing
+     * row by its meta ID). Runs before sanitize_meta(), so the value is
+     * normalized here.
+     *
+     * @param mixed        $check      Null, or another filter's result.
+     * @param int|string   $meta_id    Meta ID.
+     * @param mixed        $meta_value Raw value.
+     * @param string|false $meta_key   New key, or false to keep the row's key.
+     * @return mixed False to refuse, else $check.
+     */
+    public static function gate_update_placement_by_mid( $check, $meta_id, $meta_value, $meta_key = false ) {
+        $row = get_metadata_by_mid( 'post', (int) $meta_id );
+        if ( ! $row || ! isset( $row->post_id ) ) {
+            return $check;
+        }
+        $key = is_string( $meta_key ) ? $meta_key : (string) $row->meta_key;
+        return self::refuses_placement( (int) $row->post_id, $key, $meta_value ) ? false : $check;
+    }
+
+    /**
+     * Whether a write of `$value` to `$meta_key` on a post must be refused:
+     * the placement key, the free tier, a signed-in user, a premium placement
+     * that differs from the stored one.
+     *
+     * @param int    $post_id  Post ID.
+     * @param string $meta_key Meta key.
+     * @param mixed  $value    Value.
+     */
+    private static function refuses_placement( int $post_id, string $meta_key, $value ): bool {
+        if ( \WPADC\Disclosure\PostOverrides::META_PLACEMENT !== $meta_key || get_current_user_id() <= 0 ) {
+            return false;
+        }
+        $value = self::normalize_placement( $value );
+        if ( ! \WPADC\Compat\Tier::is_premium_placement( $value ) || \WPADC\Compat\Tier::is_premium() ) {
+            return false;
+        }
+        return $value !== self::normalize_placement( get_post_meta( $post_id, $meta_key, true ) );
+    }
+
+    /**
+     * `auth_callback` of the four override keys: the user holds the override
+     * capability on the post.
+     *
+     * @param bool       $allowed   Core's default (false for protected keys).
+     * @param string     $meta_key  Meta key.
+     * @param int|string $object_id Post ID.
+     * @param int|string $user_id   User being checked (the current user in practice).
+     */
+    public static function auth_override( $allowed, $meta_key, $object_id, $user_id = 0 ): bool {
+        $user_id = (int) $user_id > 0 ? (int) $user_id : get_current_user_id();
+        return self::user_can_override( $user_id, (int) $object_id, (string) $meta_key );
+    }
+
+    /**
+     * Whether a user may remove or change a post's automatic disclosure:
+     * write the override meta, or (through a synced pattern they wrote, see
+     * State) put a disclosure block on it.
+     *
+     * Filters:
+     * - `wpadc_override_capability` (below) picks the capability, checked as
+     *   `user_can( $user_id, $cap, $post_id )`. Default `edit_post`; return
+     *   e.g. `edit_others_posts` or `manage_options` so only editors or admins
+     *   may write the four override meta keys (turn the disclosure off for
+     *   the post, or change its text, placement or style) or replace it
+     *   through a notice block in a synced pattern.
+     * - Scope: it does not cover a notice block written into the post content
+     *   itself. Anyone who can edit the post can add one, and a notice block
+     *   that renders replaces the automatic disclosure (State). Restrict who
+     *   may insert the `affiliate-disclosure/notice` block (for example with
+     *   core's `allowed_block_types_all` filter), or return `false` from
+     *   `wpadc_post_has_disclosure_block`, to keep the automatic disclosure.
+     * - `wpadc_post_has_disclosure_block` (State) still decides, last, whether
+     *   a block on the post replaces the automatic disclosure.
+     *
+     * @param int    $user_id User ID.
+     * @param int    $post_id Post the disclosure belongs to.
+     * @param string $context The override meta key, or `synced_pattern`.
+     */
+    public static function user_can_override( int $user_id, int $post_id, string $context ): bool {
+        if ( $user_id <= 0 || $post_id <= 0 ) {
+            return false;
+        }
+        /**
+         * Filters the capability a user needs on a post to override its
+         * automatic disclosure (write `_wpadc_disable_for_post`,
+         * `_wpadc_override_text`, `_wpadc_override_placement` or
+         * `_wpadc_override_preset`), and that the author of a synced pattern
+         * needs on the host post for a disclosure block in the pattern to
+         * replace the automatic disclosure. It does not cover a disclosure
+         * block written into the post content itself: anyone who can edit
+         * the post can add one, and it replaces the automatic disclosure.
+         *
+         * @param string $cap     Capability, checked with the post ID. Default 'edit_post'.
+         * @param int    $post_id Post ID.
+         * @param string $context The meta key, or 'synced_pattern'.
+         * @param int    $user_id User ID.
+         */
+        $cap = apply_filters( 'wpadc_override_capability', 'edit_post', $post_id, $context, $user_id );
+        if ( ! is_string( $cap ) || '' === $cap ) {
+            $cap = 'edit_post';
+        }
+        return user_can( $user_id, $cap, $post_id );
+    }
+
+    /**
+     * `sanitize_callback` of `_wpadc_disable_for_post`: '1' or ''.
+     *
+     * @param mixed $value Raw value.
+     */
+    public static function sanitize_disable( $value ): string {
+        return ( is_scalar( $value ) && rest_sanitize_boolean( $value ) ) ? '1' : '';
+    }
+
+    /**
+     * `rest_prepare_{$post_type}`: drop the four override keys from `meta`
+     * unless the request is in the `edit` context (the block editor and the
+     * sidebar read in it). Anonymous and view reads never see them.
+     *
+     * @param mixed $response Response.
+     * @param mixed $post     Post.
+     * @param mixed $request  Request.
+     * @return mixed
+     */
+    public static function hide_in_view_context( $response, $post, $request ) {
+        if ( ! $response instanceof \WP_REST_Response || ( $request instanceof \WP_REST_Request && 'edit' === $request['context'] ) ) {
+            return $response;
+        }
+        $data = $response->get_data();
+        if ( ! is_array( $data ) || ! isset( $data['meta'] ) || ! is_array( $data['meta'] ) ) {
+            return $response;
+        }
+        foreach ( \WPADC\Disclosure\PostOverrides::META_KEYS as $key ) {
+            unset( $data['meta'][ $key ] );
+        }
+        $response->set_data( $data );
+        return $response;
     }
 
     /**
@@ -234,9 +417,9 @@ final class PostMeta {
             'single'            => true,
             'type'              => 'boolean',
             'default'           => false,
-            'auth_callback'     => function( $allowed, $meta_key, $object_id ) {
-                return current_user_can( 'edit_post', $object_id );
-            },
+            // A clean '1' / '' whatever the writer (XML-RPC custom_fields sent any string).
+            'sanitize_callback' => [ self::class, 'sanitize_disable' ],
+            'auth_callback'     => [ self::class, 'auth_override' ],
         ] );
 
         // Override disclosure text.
@@ -246,9 +429,7 @@ final class PostMeta {
             'type'              => 'string',
             'default'           => '',
             'sanitize_callback' => 'wp_kses_post',
-            'auth_callback'     => function( $allowed, $meta_key, $object_id ) {
-                return current_user_can( 'edit_post', $object_id );
-            },
+            'auth_callback'     => [ self::class, 'auth_override' ],
         ] );
 
         // Override disclosure placement. Invalid values are rejected by the REST
@@ -264,13 +445,14 @@ final class PostMeta {
             'type'              => 'string',
             'default'           => '',
             'sanitize_callback' => [ self::class, 'normalize_placement' ],
-            'auth_callback'     => function( $allowed, $meta_key, $object_id ) {
-                return current_user_can( 'edit_post', $object_id );
-            },
+            'auth_callback'     => [ self::class, 'auth_override' ],
         ] );
 
         // Free tier (TC-D14): premium placements are refused before the post is saved.
         add_filter( 'rest_pre_insert_' . $post_type, [ self::class, 'gate_premium_placement' ], 10, 2 );
+
+        // The override keys are editor data: only the `edit` context shows them.
+        add_filter( 'rest_prepare_' . $post_type, [ self::class, 'hide_in_view_context' ], 10, 3 );
 
         // Override disclosure preset.
         register_post_meta( $post_type, '_wpadc_override_preset', [
@@ -286,9 +468,7 @@ final class PostMeta {
             'sanitize_callback' => function( $value ) {
                 return in_array( $value, self::VALID_PRESETS, true ) ? $value : '';
             },
-            'auth_callback'     => function( $allowed, $meta_key, $object_id ) {
-                return current_user_can( 'edit_post', $object_id );
-            },
+            'auth_callback'     => [ self::class, 'auth_override' ],
         ] );
     }
 }

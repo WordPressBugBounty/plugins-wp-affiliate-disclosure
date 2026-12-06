@@ -2,11 +2,13 @@
 declare(strict_types=1);
 namespace WPADC\Blocks\Patterns;
 
+defined( 'ABSPATH' ) || exit;
+
 use WPADC\Blocks\NoticeRenderer;
 use WPADC\Compat\VersionGate;
 
 /**
- * Registers the affiliate-disclosure block pattern category and 4 patterns.
+ * Registers the affiliate-disclosure block pattern category and its 2 patterns.
  */
 final class PatternRegistrar {
 
@@ -27,7 +29,7 @@ final class PatternRegistrar {
     public function register_category(): void {
         register_block_pattern_category(
             'affiliate-disclosure',
-            [ 'label' => __( 'Affiliate Disclosure', 'wp-affiliate-disclosure' ) ]
+            [ 'label' => __( 'WP Affiliate Disclosure', 'wp-affiliate-disclosure' ) ]
         );
     }
 
@@ -38,7 +40,7 @@ final class PatternRegistrar {
         /**
          * Filters the block patterns before they are registered.
          *
-         * @param array[] $patterns Pattern definitions (name, title, description, categories, keywords, content).
+         * @param array[] $patterns Pattern definitions (name, title, description, categories, blockTypes, keywords, content).
          */
         $patterns = (array) apply_filters( 'wpadc_block_patterns', wpadc_get_block_patterns() );
 

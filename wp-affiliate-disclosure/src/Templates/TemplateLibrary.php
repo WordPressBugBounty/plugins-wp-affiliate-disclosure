@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace WPADC\Templates;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Pre-built disclosure templates (Amazon, FTC).
  */

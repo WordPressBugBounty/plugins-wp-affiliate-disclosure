@@ -1,6 +1,6 @@
 <?php /*
 Plugin Name: WP Affiliate Disclosure
-Version: 1.5.0
+Version: 2.0.0
 Plugin URI: https://www.mojofywp.com/wp-affiliate-disclosure
 Description: Automatically add a customizable, FTC-compliant disclosure statement across your WordPress website based on the rule(s) you define.
 Author: MojofyWP
@@ -8,9 +8,9 @@ Author URI: https://www.mojofywp.com
 
 WordPress -
 Requires at least: 6.6
-Tested up to: 7.1.5
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 2.0.0
 
 Text Domain: wp-affiliate-disclosure
 Domain Path: /langCopyright 2012 - 2026 Smashing Advantage Enterprise.
@@ -55,7 +55,7 @@ if(!defined('WPADC_SLUG')) define( 'WPADC_SLUG', 'wp-affiliate-disclosure' );
 /**
  * Plugin version
  **/
-if(!defined('WPADC_VERSION')) define( 'WPADC_VERSION', '1.5.0' );
+if(!defined('WPADC_VERSION')) define( 'WPADC_VERSION', '2.0.0' );
 
 /**
  * Plugin path
@@ -66,6 +66,35 @@ if(!defined('WPADC_PATH')) define( 'WPADC_PATH', plugin_dir_path( __FILE__ ) );
  * Plugin url
  **/
 if(!defined('WPADC_URL')) define( 'WPADC_URL', plugin_dir_url( __FILE__ ) );
+
+if ( ! function_exists( 'wp_affiliate_disclosure_autoload_namespaced' ) ) :
+/**
+ * Load WPADC namespaced classes when Composer's autoloader is unavailable.
+ * Defined in every case (tests call it); registered only without Composer.
+ *
+ * @param string $class Class name.
+ */
+function wp_affiliate_disclosure_autoload_namespaced( $class ) {
+	$prefix = 'WPADC\\';
+
+	if ( 0 !== strpos( $class, $prefix ) ) {
+		return;
+	}
+
+	$relative_class = substr( $class, strlen( $prefix ) );
+
+	// Class-name characters only: never a path (no `.`, `/` or NUL).
+	if ( ! preg_match( '/^[A-Za-z0-9_\\\\]+$/D', $relative_class ) ) {
+		return;
+	}
+
+	$file           = WPADC_PATH . 'src/' . str_replace( '\\', '/', $relative_class ) . '.php';
+
+	if ( file_exists( $file ) ) {
+		require_once $file;
+	}
+}
+endif;
 
 /**
  * Composer autoloader. Falls back to a small PSR-4 loader for source/zip installs.
@@ -94,28 +123,6 @@ if ( file_exists( $wp_affiliate_disclosure_autoloader ) ) {
 	if ( ! defined( 'WPADC_AUTOLOADER_LOADED' ) ) define( 'WPADC_AUTOLOADER_LOADED', ! $wp_affiliate_disclosure_autoloader_failed );
 } else {
 	if ( ! defined( 'WPADC_COMPOSER_AUTOLOADER_LOADED' ) ) define( 'WPADC_COMPOSER_AUTOLOADER_LOADED', false );
-
-	if ( ! function_exists( 'wp_affiliate_disclosure_autoload_namespaced' ) ) :
-	/**
-	 * Load WPADC namespaced classes when Composer's autoloader is unavailable.
-	 *
-	 * @param string $class Class name.
-	 */
-	function wp_affiliate_disclosure_autoload_namespaced( $class ) {
-		$prefix = 'WPADC\\';
-
-		if ( 0 !== strpos( $class, $prefix ) ) {
-			return;
-		}
-
-		$relative_class = substr( $class, strlen( $prefix ) );
-		$file           = WPADC_PATH . 'src/' . str_replace( '\\', '/', $relative_class ) . '.php';
-
-		if ( file_exists( $file ) ) {
-			require_once $file;
-		}
-	}
-	endif;
 
 	spl_autoload_register( 'wp_affiliate_disclosure_autoload_namespaced' );
 

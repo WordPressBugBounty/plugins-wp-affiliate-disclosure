@@ -1,35 +1,137 @@
-#wpadc-wrapper *, #wpadc-wrapper *:before, #wpadc-wrapper *:after,
+#wpadc-wrapper,
+.wpadc-modal,
+#wpadc-builder {
+  box-sizing: border-box;
+}
+#wpadc-wrapper *,
+#wpadc-wrapper *:before,
+#wpadc-wrapper *:after,
 .wpadc-modal *,
 .wpadc-modal *:before,
 .wpadc-modal *:after,
 #wpadc-builder *,
 #wpadc-builder *:before,
 #wpadc-builder *:after {
-  box-sizing: border-box; }
+  box-sizing: inherit;
+}
 
 .wpadc-wrapper-class.wpadc-selected-before-content {
-  margin-bottom: 15px; }
-
+  margin-bottom: 15px;
+}
 .wpadc-wrapper-class.wpadc-selected-after-content {
-  margin-top: 15px; }
+  margin-top: 15px;
+}
 
 /* MISC */
 .wpadc-clear {
   display: table;
   content: " ";
-  clear: both; }
+  clear: both;
+}
 
-/* Responsive: prevent horizontal overflow on narrow viewports (≤ 600px) */
-@media (max-width: 600px) {
-  .wpadc-disclosure {
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow-x: hidden;
-    word-wrap: break-word;
+/*
+ * Accessible markup presets (2.0, FE-9 to FE-14).
+ *
+ * Only for disclosures that carry data-wpadc-source (the 2.0 markup, every
+ * path). Selectors go through :where(), so they add no specificity: a theme
+ * recolours a preset without !important. Site and rule colours arrive as
+ * --wpadc-* custom properties in the inline CSS block (CssGenerator, FE-10),
+ * which win over the preset tokens below. Token values mirror
+ * Presets::accessible_tokens() (PresetContrastTest keeps them in step and
+ * gates the WCAG 1.4.11 / 1.4.3 ratios). No colour-scheme switching: one token
+ * set per preset passes on light and dark pages (FE-14, OPEN-4).
+ */
+:where(.wpadc-disclosure[data-wpadc-source]) {
+  box-sizing: border-box;
+  background: var(--wpadc-bg);
+  color: var(--wpadc-ink);
+  border: 1px solid var(--wpadc-line);
+  border-radius: var(--wpadc-radius, 0.375rem);
+  padding: var(--wpadc-pad, 0.85em 1.1em);
+  margin-block: 1.5em;
+  font-size: inherit;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+:where(.wpadc-disclosure[data-wpadc-source] > :first-child) {
+  margin-top: 0;
+}
+
+:where(.wpadc-disclosure[data-wpadc-source] > :last-child) {
+  margin-bottom: 0;
+}
+
+:where(.wpadc-disclosure[data-wpadc-source] a) {
+  color: var(--wpadc-link, inherit);
+  text-decoration: underline;
+}
+
+:where(.wpadc-disclosure[data-wpadc-source] .wpadc-label) {
+  font-weight: 600;
+}
+
+:where(.wpadc-disclosure.wpadc-preset-soft[data-wpadc-source]) {
+  --wpadc-bg: #eef3fc;
+  --wpadc-ink: #17213a;
+  --wpadc-line: #7b8fbf;
+}
+
+:where(.wpadc-disclosure.wpadc-preset-outline[data-wpadc-source]) {
+  --wpadc-line: #858e9e;
+}
+
+:where(.wpadc-disclosure.wpadc-preset-banner[data-wpadc-source]) {
+  --wpadc-bg: #2c5fd6;
+  --wpadc-ink: #ffffff;
+  --wpadc-line: transparent;
+}
+
+/*
+ * A filled preset sets its own ink, so its links follow it (a theme's link colour
+ * is made for the page, not for this fill: Twenty Twenty-Four's dark link on
+ * Banner measured 3.1:1). Ordinary specificity, because a theme's link rule
+ * outranks a :where() one. A site link colour still wins through the token.
+ */
+.wpadc-disclosure[data-wpadc-source].wpadc-preset-soft a,
+.wpadc-disclosure[data-wpadc-source].wpadc-preset-banner a {
+  color: var(--wpadc-link, inherit);
+}
+
+/* Inline: full body size, upright, the bold label separates; no boundary (OPEN-5). */
+:where(.wpadc-disclosure.wpadc-preset-inline[data-wpadc-source]) {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-block: 1em;
+}
+
+/* Match theme: plain fallbacks first, color-mix() where the browser has it. */
+:where(.wpadc-disclosure.wpadc-preset-match[data-wpadc-source]) {
+  --wpadc-bg: transparent;
+  --wpadc-line: currentColor;
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  :where(.wpadc-disclosure.wpadc-preset-match[data-wpadc-source]) {
+    --wpadc-bg: color-mix(in srgb, currentColor 6%, transparent);
+    --wpadc-line: color-mix(in srgb, currentColor 50%, transparent);
   }
-  .wpadc-disclosure.wpadc-preset-boxed,
-  .wpadc-disclosure.wpadc-preset-banner {
-    padding-left: 12px;
-    padding-right: 12px;
+}
+/*
+ * Match theme in the 1.5 markup (FE-13): the one legacy rule that is new. The
+ * legacy preset rules themselves are printed by CssGenerator and stay as in
+ * 1.5. Same look as the accessible Match theme; the plain border first.
+ */
+.wpadc-disclosure.wpadc-preset-match:not([data-wpadc-source]) {
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  padding: 0.85em 1.1em;
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .wpadc-disclosure.wpadc-preset-match:not([data-wpadc-source]) {
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    border-color: color-mix(in srgb, currentColor 50%, transparent);
   }
 }

@@ -7,6 +7,8 @@
  *
  */
 
+defined( 'ABSPATH' ) || exit;
+
 /* ------------------------------------------------------------------------------- */
 
 if ( ! function_exists('wpadcb_sample_func') ) :
@@ -32,7 +34,7 @@ if ( ! function_exists('wpadcb_default_meta') ) :
 function wpadcb_default_meta() {
 
 	$values = array(
-		'disclosure_statement' => esc_html__( 'This post contains affiliate links.', WPADC_SLUG ),
+		'disclosure_statement' => esc_html__( 'This post contains affiliate links.', 'wp-affiliate-disclosure' ),
 		'statement_position' => 'before-content,after-content',
 		'post_type' => 'post',
 		'condition' => 'none',
@@ -68,6 +70,29 @@ endif;
 
 /* ------------------------------------------------------------------------------- */
 
+if ( ! function_exists('wpadcb_default_meta_v2') ) :
+/**
+ * Read defaults for the 2.0 rule meta (ENG-11, ENG-12): `label` and
+ * `style_mode`. Kept apart from wpadcb_default_meta() on purpose: that list is
+ * what the legacy builder saves, the export maps and the importer writes, and
+ * a rule without these two rows must stay a rule without them (a missing
+ * `_wpadc_style_mode` is `own`; a missing label reads as the default).
+ *
+ * @return array
+ */
+function wpadcb_default_meta_v2() {
+
+	$values = array(
+		'label'      => esc_html__( 'Affiliate disclosure', 'wp-affiliate-disclosure' ),
+		'style_mode' => 'own',
+	);
+
+	return apply_filters( 'wpadcb_default_meta_v2' , $values );
+}
+endif;
+
+/* ------------------------------------------------------------------------------- */
+
 if ( ! function_exists('wpadcb_sanitize_meta_values') ) :
 /**
  * Sanitize an array of rule meta values (v1.4 styling + template fields).
@@ -83,7 +108,7 @@ function wpadcb_sanitize_meta_values( $values ) {
 		return $values;
 	}
 
-	$presets        = array( 'minimal', 'boxed', 'banner', 'inline', 'custom', '' );
+	$presets        = array( 'minimal', 'boxed', 'banner', 'inline', 'match', 'custom', '' );
 	$border_styles  = array( 'solid', 'dashed', 'dotted', 'none', '' );
 	$template_ids   = array( 'amazon', 'ftc', '' );
 	$template_vars  = array( 'short', 'long', '' );
@@ -95,12 +120,14 @@ function wpadcb_sanitize_meta_values( $values ) {
 	if ( isset( $values['style_bg_color'] ) ) {
 		$values['style_bg_color'] = wpadc_sanitize_color( $values['style_bg_color'] );
 	}
+	// Trimmed first: sanitize_hex_color() ends its pattern with `$`, which
+	// accepts a trailing newline, so `#fff\n` would be stored as is (security review S8).
 	if ( isset( $values['style_text_color'] ) ) {
-		$hex = sanitize_hex_color( $values['style_text_color'] );
+		$hex = is_string( $values['style_text_color'] ) ? sanitize_hex_color( trim( $values['style_text_color'] ) ) : null;
 		$values['style_text_color'] = is_string( $hex ) ? $hex : '';
 	}
 	if ( isset( $values['style_border_color'] ) ) {
-		$hex = sanitize_hex_color( $values['style_border_color'] );
+		$hex = is_string( $values['style_border_color'] ) ? sanitize_hex_color( trim( $values['style_border_color'] ) ) : null;
 		$values['style_border_color'] = is_string( $hex ) ? $hex : '';
 	}
 	if ( isset( $values['style_border_style'] ) ) {
@@ -193,40 +220,6 @@ endif;
 
 /* ------------------------------------------------------------------------------- */
 
-if ( ! function_exists('wpadcb_options_page_url') ) :
-/**
- * get option page url
- *
- * @return string
- */
-function wpadcb_options_page_url( $args = array() ) {
-	
-	$defaults = array(
-		'page' => 'wpadc-builder', 
-		'view' => 'overview',
-	);
-
-	$instance = wp_parse_args( $args, $defaults );
-	extract( $instance );
-
-	$url 	= admin_url( 'admin.php' );
-	$count	= 1;
-	
-	if ( !empty( $instance ) && is_array( $instance ) ) {
-		foreach ( $instance as $key => $value ) {
-			if ( !empty( $value ) ) {
-				$url .= ( $count == 1 ? '?' : '&' ) . $key . '=' . $value;
-				$count++;
-			}				
-		}
-	}
-
-	return apply_filters( 'wpadcb_options_page_url' , esc_url( $url ) , $instance );
-}
-endif;
-
-/* ------------------------------------------------------------------------------- */
-
 if ( ! function_exists('wpadcb_get_meta') ) :
 /**
  * Get meta value
@@ -252,7 +245,12 @@ function wpadcb_get_meta( $args = array() ) {
 	);
 
 	$instance = wp_parse_args( $args, $defaults );
-	extract( $instance );
+	$id       = $instance['id'];
+	$key      = $instance['key'];
+	$default  = $instance['default'];
+	$single   = $instance['single'];
+	$prefix   = $instance['prefix'];
+	$esc      = $instance['esc'];
 
 	if ( is_null( $id ) || is_null( $key ) )
 		return;
@@ -277,37 +275,6 @@ endif;
 
 /* ------------------------------------------------------------------------------- */
 
-if ( ! function_exists('wpadcb_run_start_wizard') ) :
-/**
- * check whether to run start wizard
- *
- * @return string
- */
-function wpadcb_run_start_wizard() {
-
-	$run = true;
-	$items = get_posts( array(
-		'post_type' => 'wpadc',
-		'post_status' => 'publish',
-		'paged' => 1,
-		'posts_per_page' => 1,
-	) ); // get rules
-	$total_rules = ( $items && !empty( $items ) ? count( $items ) : 0 ); // get total rules in the system
-	$wizard_status = get_option( wpadc()->plugin_hook() . 'start_wizard', array() );
-
-	if ( $total_rules > 0 || 
-		( !empty( $wizard_status ) && 
-			( is_array( $wizard_status ) && isset( $wizard_status['wizard_status'] ) && ( $wizard_status['wizard_status'] == 'skipped' || $wizard_status['wizard_status'] == 'completed' ) ) 
-		) ) {
-		$run = false;
-	}
-	
-	return apply_filters( 'wpadcb_run_start_wizard' , $run );
-}
-endif;
-
-/* ------------------------------------------------------------------------------- */
-
 if ( ! function_exists('wpadcb_start_wizard_default_data') ) :
 /**
  * Get start wizard default data
@@ -318,8 +285,8 @@ function wpadcb_start_wizard_default_data() {
 	return apply_filters( 'wpadcb_start_wizard_default_data' , array(
 		'current_step' => 1,
 		'wizard_status' => 'start',
-		'rule_name' => esc_html__( 'Affiliate Disclosure Statement', WPADC_SLUG ),
-		'disclosure_statement' => esc_html__( 'This post contains affiliate links.', WPADC_SLUG ),
+		'rule_name' => esc_html__( 'Affiliate Disclosure Statement', 'wp-affiliate-disclosure' ),
+		'disclosure_statement' => esc_html__( 'This post contains affiliate links.', 'wp-affiliate-disclosure' ),
 		'statement_position' => 'before-content',
 		'post_type' => 'post',
 		'condition' => 'none',
@@ -332,33 +299,3 @@ function wpadcb_start_wizard_default_data() {
 endif;
 	
 /* ------------------------------------------------------------------------------- */
-
-if ( ! function_exists('wpadcb_get_start_wizard_data') ) :
-/**
- * Get start wizard data
- *
- * @return string
- */
-function wpadcb_get_start_wizard_data() {
-	$default_data = wpadcb_start_wizard_default_data();
-	$wizard_data = get_option( wpadc()->plugin_hook() . 'start_wizard', array() );
-
-	if ( !isset( $wizard_data ) || empty( $wizard_data ) || !is_array( $wizard_data ) )
-		$wizard_data = array();
-
-	return apply_filters( 'wpadcb_get_start_wizard_data' , wp_parse_args( $wizard_data, $default_data ) );
-}
-endif;
-
-/* ------------------------------------------------------------------------------- */
-
-if ( ! function_exists('wpadcb_reset_start_wizard_data') ) :
-/**
- * Reset start wizard data
- *
- * @return string
- */
-function wpadcb_reset_start_wizard_data() {
-	update_option( wpadc()->plugin_hook() . 'start_wizard', wpadcb_start_wizard_default_data() );
-}
-endif;

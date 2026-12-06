@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace WPADC\Styling;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Returns shipped style preset definitions.
  */
@@ -23,6 +25,26 @@ final class Presets {
 
 	/** Pseudo-preset: "use the rule's own custom style" (not a built-in). */
 	const CUSTOM = 'custom';
+
+	/**
+	 * Match theme (ENG-13): stored slug of the preset that prints its class
+	 * and leaves every visual to the theme. Not in SLUGS: SLUGS feeds the
+	 * PostMeta enum, Schema and the editor data (the enum change is ED-34).
+	 */
+	const MATCH = 'match';
+
+	/**
+	 * UI names (the `wpadc_site_style` option, ENG-14) to the stored slugs
+	 * (rule meta, ENG-13): Soft -> boxed, Outline -> minimal, Banner,
+	 * Inline, Match theme -> match.
+	 */
+	const UI_TO_SLUG = array(
+		'soft'    => 'boxed',
+		'outline' => 'minimal',
+		'banner'  => 'banner',
+		'inline'  => 'inline',
+		'match'   => 'match',
+	);
 
 	/**
 	 * All shipped presets keyed by slug.
@@ -90,6 +112,61 @@ final class Presets {
 	}
 
 	/**
+	 * The look of each preset in the accessible markup (03 preset table),
+	 * keyed by the accessible class slug (`wpadc-preset-<key>`): `soft`,
+	 * `outline`, `banner`, `inline`, `match`. The shared CSS in
+	 * assets/sass/core.scss prints these as `--wpadc-*` custom properties;
+	 * PresetContrastTest keeps the two in step and gates the ratios (FE-12).
+	 *
+	 * `boundary` says what draws the 1.4.11 boundary: `line` (the border),
+	 * `fill` (the fill, Banner), `mix` (the ink mixed into the page,
+	 * `mix` percent, Match theme) or `none` (Inline, OPEN-5). `inherit` and
+	 * `transparent` are values, not colours: the CSS leaves `inherit` unset.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	public static function accessible_tokens(): array {
+		return array(
+			'soft'    => array(
+				'bg'       => '#eef3fc',
+				'ink'      => '#17213a',
+				'line'     => '#7b8fbf',
+				'link'     => 'inherit',
+				'boundary' => 'line',
+			),
+			'outline' => array(
+				'bg'       => 'transparent',
+				'ink'      => 'inherit',
+				'line'     => '#858e9e',
+				'link'     => 'inherit',
+				'boundary' => 'line',
+			),
+			'banner'  => array(
+				'bg'       => '#2c5fd6',
+				'ink'      => '#ffffff',
+				'line'     => 'transparent',
+				'link'     => 'inherit',
+				'boundary' => 'fill',
+			),
+			'inline'  => array(
+				'bg'       => 'transparent',
+				'ink'      => 'inherit',
+				'line'     => 'none',
+				'link'     => 'inherit',
+				'boundary' => 'none',
+			),
+			'match'   => array(
+				'bg'       => 'color-mix(in srgb, currentColor 6%, transparent)',
+				'ink'      => 'inherit',
+				'line'     => 'color-mix(in srgb, currentColor 50%, transparent)',
+				'link'     => 'inherit',
+				'boundary' => 'mix',
+				'mix'      => 50,
+			),
+		);
+	}
+
+	/**
 	 * Get a preset by slug.
 	 *
 	 * @param string $slug Preset slug.
@@ -98,5 +175,30 @@ final class Presets {
 	public static function get( string $slug ): ?array {
 		$all = self::get_all();
 		return $all[ $slug ] ?? null;
+	}
+
+	/**
+	 * The stored slug for a UI name, or null for an unknown name.
+	 *
+	 * @param string $ui UI name (`soft`, `outline`, `banner`, `inline`, `match`).
+	 * @return string|null
+	 */
+	public static function slug_for_ui( string $ui ): ?string {
+		return self::UI_TO_SLUG[ $ui ] ?? null;
+	}
+
+	/**
+	 * The legacy-markup wrapper class for a stored slug (ENG-15):
+	 * `wpadc-preset-<slug>` for the four built-ins and `match`; '' for No
+	 * style, `custom` (rendered from the rule's own CSS) and unknown values.
+	 *
+	 * @param string $slug Stored slug.
+	 * @return string
+	 */
+	public static function legacy_class( string $slug ): string {
+		if ( in_array( $slug, self::SLUGS, true ) || self::MATCH === $slug ) {
+			return 'wpadc-preset-' . $slug;
+		}
+		return '';
 	}
 }

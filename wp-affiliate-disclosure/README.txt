@@ -3,8 +3,8 @@
 Contributors: mojofywp
 Requires at least: 6.6
 Requires PHP: 7.4
-Tested up to: 7.1.5
-Stable tag: 1.5.0
+Tested up to: 7.1
+Stable tag: 2.0.0
 Tags: affiliate, disclosure, affiliate disclosure, affiliate disclosure statement, disclosure statement, FTC-compliant disclosure, affiliate disclaimer, affiliate disclaimer statement, FTC, FTC disclosure statement
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -72,7 +72,7 @@ Yes. You can.
 
 = Can I add links into the statement? =
 
-Yes. You can.
+Yes. In the rule editor, use the Add link button under the disclosure text to link to a page or post on your site, or to any https:// address, for example your full affiliate disclosure page. In the disclosure block, select the words and use the block's link button; basic HTML such as links and bold also works in the text.
 
 = Can I add images into the statement? =
 
@@ -98,6 +98,18 @@ WP Affiliate Disclosure is compatible with most of the themes that follow wordpr
 
 Oxygen Builder renders post content through its own template pipeline and does not call WordPress's standard `the_content` filter. This means automatic filter-based disclosure insertion will not work for pages built with Oxygen. To add a disclosure on Oxygen-built pages, use the **Affiliate Disclosure block** directly inside your Oxygen template, or insert the `[affiliate_disclosure]` shortcode in a Code Block element within your Oxygen layout.
 
+= What changed for rules that were published before 2.0? =
+
+Every published rule that showed a disclosure is Live and keeps its place: on update the order is saved as 1, 2, 3... so each position keeps the rule it showed. A published rule that never showed (it had no priority) becomes Draft and a notice tells you. Rules you made with Premium keep showing if Premium ends.
+
+= Where did the rule settings and the getting-started wizard go? =
+
+Rules open on their own page under WP Affiliate Disclosure > Disclosure rules, and setup is a step on that page. The old `wpadc-start-wizard` address redirects there.
+
+= Does the plugin still load Font Awesome? =
+
+No. If your theme relied on the plugin to load Font Awesome, load it from your theme.
+
 = Does version 1.5 change anything for the Classic Editor? =
 
 No. Automatic disclosures, the `[wpadc]` and `[affiliate_disclosure]` shortcodes and your rules work exactly as before. The block, sidebar and patterns only appear in the Block Editor.
@@ -120,7 +132,7 @@ In the editor sidebar you can disable the disclosure for a post or override its 
 
 = I put the disclosure block in a header or footer template part =
 
-Block themes can place the block in a template part. Header: the block's disclosure is shown and the automatic one is skipped. Footer: both may show (a duplicate, never a missing disclosure). To stop the duplicate, add `add_filter( 'wpadc_post_has_disclosure_block', '__return_true' );` for the affected post types, turn on "Disable for this post", or use a rule whose position is shortcode only.
+Block themes can place the block in a template part. Header: the block's disclosure is shown and the automatic one is skipped. Footer: both may show (a duplicate, never a missing disclosure). The same holds for a block placed directly in the template: before the Post Content block it replaces the automatic disclosure, after it both show. In the Site Editor, the status line under the block says which. To stop the duplicate, add `add_filter( 'wpadc_post_has_disclosure_block', '__return_true' );` for the affected post types, turn on "Disable for this post", or use a rule whose position is shortcode only.
 
 = I hid the disclosure block (or the group it is in) =
 
@@ -134,11 +146,35 @@ The block also saves a plain-text copy of its disclosure in the post. While the 
 
 If a `wpadc_block_render` filter returns an empty string for a disclosure block in the post content, the plugin still treats the post as having a block and skips the automatic disclosure, so the post shows none. When your filter empties a block, also return `false` from `wpadc_post_has_disclosure_block` for that post so the automatic disclosure is shown.
 
+= What is removed when I delete the plugin? =
+
+Deleting the plugin from the Plugins screen removes its data from the site: your disclosure rules, the site style and other settings, and the backup kept by the last Replace import. Deactivating the plugin keeps everything, so you can turn it back on later. If you delete one edition (free or premium) while the other edition is still installed, active or not, the data is kept for the other edition. To keep a copy of your rules before deleting, use Export under Tools.
+
 = Is the plugin translation ready? =
 
 Yes, absolutely! The plugin comes with a PO file that you can use to translate WP Affiliate Disclosure to any desired language.
 
 == Changelog ==
+
+= 2.0.0 =
+* New: A rebuilt admin: Disclosure rules, a full-page rule editor, Style, Tools and Help. Rules are Live or Draft, with a live preview and the number of posts each rule shows on.
+* New: Accessible markup. New sites use it; upgraded sites can turn it on in Style. Each disclosure becomes a labelled note for screen readers.
+* New: A site style with a contrast check, and a "Why this disclosure?" check in Help.
+* Fixed: an exception on one rule no longer hides the disclosure of another rule. Some posts that showed no disclosure now show one.
+* Fixed: on WordPress below 6.6, a post with a disclosure block no longer also shows the automatic disclosure.
+* New: An Add link button in the rule editor and the post sidebar links to a page, a post or an address without typing HTML.
+* New: Plugins > Delete now removes the plugin's data (rules, settings, per-post overrides), except while the other edition (free or premium) is installed.
+* Security: hardening across rendering, the REST API, import and uninstall.
+* Fixed: the widget title is escaped when printed.
+* Fixed: "Why this disclosure?" says when a site filter skips the disclosure, instead of saying the post is turned off.
+* Changed: if Premium ends, every rule you made with it keeps showing, including its exceptions.
+* Changed: on update, the rule order is saved as 1, 2, 3... so every placement keeps the rule it showed. Published rules that never showed become Draft.
+* Changed: new widget placements are no longer offered. Existing widgets keep working.
+* Changed (REST API): `GET /rules` returns every status by default (`status=any`); `POST /rules` creates a Draft unless `status: publish` is sent; the free rule limit counts Drafts; `PUT /rules/reorder` is Premium only and free writes ignore `priority`; validation errors carry a field map.
+* Removed: Font Awesome is no longer loaded by the plugin.
+* Removed: the Sponsored Post Header block pattern. Posts that already use it keep their text.
+* Removed: the admin-ajax actions `wpadcb-*` and the `wpadc-start-wizard` screen (it redirects).
+* Updated: Rule editing needs WordPress 6.6. On older WordPress your rules, shortcodes and automatic disclosures keep working and the admin shows one update page.
 
 = 1.5.0 =
 * New: Affiliate Disclosure block with Boxed, Banner and Inline style variations.
@@ -180,6 +216,9 @@ Yes, absolutely! The plugin comes with a PO file that you can use to translate W
 * Compatibility: `id="wpadc-wrapper"` is now emitted on the **first** disclosure wrapper per page only — preserving backward-compatible CSS for sites with a single disclosure per page. Pages with multiple disclosures (e.g. both before- and after-content placements active) will only see the id on the first wrapper; use `.wpadc-wrapper-class` or `.wpadc-disclosure` to target all wrappers. Advanced users can remove the id entirely by returning `false` from the `wpadc_emit_legacy_wrapper_id` filter.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+2.0.0 rebuilds the admin. Your rules, their order and the look of your disclosures stay the same. Two things can change what visitors see: an exception on one rule no longer hides another rule's disclosure, so some posts gain a disclosure; and published rules that never showed become Draft. If you use the REST API, `GET /rules` now returns every status and `POST /rules` creates a Draft. Back up with Tools > Export before updating if you manage many rules.
 
 = 1.5.0 =
 1.5.0 adds the Affiliate Disclosure block, an editor sidebar and import/export. The block editor features need WordPress 6.6; on older versions your existing disclosures keep working and you will see an update notice. 1.5.0 also includes security fixes, so updating is recommended. No settings change is needed. Back up with WP Affiliate Disclosure > Tools > Export before upgrading if you manage many rules.

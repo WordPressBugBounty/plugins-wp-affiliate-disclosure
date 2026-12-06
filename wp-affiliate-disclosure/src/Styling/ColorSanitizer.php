@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace WPADC\Styling;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Sanitizes color values that may be hex or the literal token "transparent".
  */

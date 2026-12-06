@@ -2,42 +2,114 @@
 # This file is distributed under the same license as the WP Affiliate Disclosure plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Affiliate Disclosure 1.5.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-affiliate-disclosure\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T02:23:45+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-06T01:52:14+00:00\n"
+"Project-Id-Version: WP Affiliate Disclosure 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-affiliate-disclosure\n"
 "X-Domain: wp-affiliate-disclosure\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: functions.php
-#: src/Admin/HelpPage.php:46
+#: functions.php:2
+#: includes/class-wp-affiliate-disclosure.php:145
+#: includes/widgets/widget.php:20
+#: src/Admin/App.php:93
+#: src/Admin/FloorPage.php:60
+#: src/Admin/FloorPage.php:83
+#: src/Admin/HelpPage.php:60
+#: src/Blocks/Patterns/PatternRegistrar.php:32
+#: build/Blocks/notice/index.js:9
+#: build/editor/sidebar.js:7
+#: src/Blocks/notice/index.js:31
+#: src/Editor/sidebar/index.js:71
 msgid "WP Affiliate Disclosure"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: functions.php
+#: functions.php:4
 msgid "https://www.mojofywp.com/wp-affiliate-disclosure"
 msgstr ""
 
 #. Description of the plugin
-#: functions.php
+#: functions.php:5
 msgid "Automatically add a customizable, FTC-compliant disclosure statement across your WordPress website based on the rule(s) you define."
 msgstr ""
 
 #. Author of the plugin
-#: functions.php
+#: functions.php:6
 msgid "MojofyWP"
 msgstr ""
 
 #. Author URI of the plugin
-#: functions.php
+#: functions.php:7
 msgid "https://www.mojofywp.com"
+msgstr ""
+
+#: builder/builder-helpers.php:37
+#: builder/builder-helpers.php:289
+msgid "This post contains affiliate links."
+msgstr ""
+
+#: builder/builder-helpers.php:86
+#: src/Styling/StyleResolver.php:110
+msgid "Affiliate disclosure"
+msgstr ""
+
+#: builder/builder-helpers.php:288
+msgid "Affiliate Disclosure Statement"
+msgstr ""
+
+#: builder/builder/model.php:45
+#: builder/builder/model.php:46
+#: builder/builder/model.php:47
+#: builder/builder/model.php:48
+msgid "Affiliate Disclosure"
+msgstr ""
+
+#: builder/builder/model.php:49
+#: builder/builder/model.php:50
+msgid "Add New Affiliate Disclosure"
+msgstr ""
+
+#: builder/builder/model.php:51
+msgid "Edit Affiliate Disclosure"
+msgstr ""
+
+#: builder/builder/model.php:52
+#: build/admin/index.js:43
+#: build/admin/index.js:71
+#: build/admin/index.js:94
+#: src/Admin/app/screens/editor/EditorScreen.js:192
+#: src/Admin/app/screens/editor/EditorScreen.js:353
+#: src/Admin/app/screens/rules/RowActions.js:597
+#: src/Admin/app/screens/rules/RulesScreen.js:269
+msgid "Edit"
+msgstr ""
+
+#: builder/builder/model.php:53
+msgid "New Affiliate Disclosure"
+msgstr ""
+
+#: builder/builder/model.php:54
+#: builder/builder/model.php:58
+msgid "View Affiliate Disclosure"
+msgstr ""
+
+#: builder/builder/model.php:55
+msgid "Search Affiliate Disclosure"
+msgstr ""
+
+#: builder/builder/model.php:56
+msgid "No Affiliate Disclosure Found"
+msgstr ""
+
+#: builder/builder/model.php:57
+msgid "No Affiliate Disclosure found in Trash"
 msgstr ""
 
 #: compatibility-check.php:91
@@ -49,799 +121,5357 @@ msgid "The plugin has been deactivated. Your previous version's settings are kep
 msgstr ""
 
 #. translators: %s: error message
-#: functions.php:91
+#: functions.php:120
 #, php-format
 msgid "WP Affiliate Disclosure: Autoloader error — %s. Please deactivate and reinstall the plugin."
 msgstr ""
 
-#: src/Admin/ConfigurationNotices.php:53
-msgid "WP Affiliate Disclosure: No active disclosure rules found. Create a rule to start displaying disclosures."
+#: includes/widgets/widget.php:21
+msgid "Display FTC-compliant disclosure statement based on the rule(s) defined."
 msgstr ""
 
-#. translators: %s: rule name
-#: src/Admin/ConfigurationNotices.php:68
-#, php-format
-msgid "WP Affiliate Disclosure: Rule \"%s\" has no targeting conditions and won't display on any posts."
+#: includes/widgets/widget.php:56
+#: src/Editor/PostsColumn.php:82
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/inspector.js:79
+msgid "Disclosure"
 msgstr ""
 
-#: src/Admin/HelpPage.php:32
-msgid "Getting Started"
+#: includes/widgets/widget.php:59
+msgid "Title:"
 msgstr ""
 
-#: src/Admin/HelpPage.php:33
-msgid "Create a disclosure rule, choose where it should appear, then preview a matching post to confirm the disclosure displays."
+#: src/Admin/App.php:109
+#: src/Admin/HelpPage.php:107
+#: build/admin/index.js:71
+#: build/admin/index.js:102
+#: build/admin/index.js:125
+#: src/Admin/app/App.js:44
+#: src/Admin/app/screens/editor/EditorScreen.js:184
+#: src/Admin/app/screens/editor/EditorScreen.js:347
+#: src/Admin/app/screens/rules/RulesScreen.js:511
+msgid "Disclosure rules"
 msgstr ""
 
-#: src/Admin/HelpPage.php:40
-msgid "Troubleshooting"
+#: src/Admin/App.php:110
+#: src/Admin/HelpPage.php:113
+#: src/Tools/Importer.php:1310
+#: build/admin/index.js:61
+#: build/admin/index.js:109
+#: build/admin/index.js:125
+#: build/Blocks/notice/index.js:3
+#: build/Blocks/notice/index.js:9
+#: build/editor/sidebar.js:7
+#: src/Admin/app/App.js:47
+#: src/Admin/app/screens/editor/StyleRow.js:243
+#: src/Admin/app/screens/editor/StyleRow.js:250
+#: src/Admin/app/screens/style/StyleScreen.js:640
+#: src/Blocks/notice/inspector.js:91
+#: src/Blocks/notice/inspector.js:102
+#: src/Blocks/notice/toolbar.js:100
+#: src/Editor/sidebar/OverrideControls.js:360
+msgid "Style"
 msgstr ""
 
-#: src/Admin/HelpPage.php:41
-msgid "If a disclosure does not appear, check the rule status, display position, post type, conditions, and any page cache before testing theme or plugin conflicts."
-msgstr ""
-
-#: src/Admin/HelpPage.php:47
-msgid "Open Help & FAQ"
-msgstr ""
-
-#: src/Admin/ToolsPage.php:18
-msgid "Tools — WP Affiliate Disclosure"
-msgstr ""
-
-#: src/Admin/ToolsPage.php:19
+#: src/Admin/App.php:111
+#: src/Admin/HelpPage.php:119
+#: build/admin/index.js:125
+#: src/Admin/app/App.js:48
+#: src/Admin/app/screens/tools/ToolsScreen.js:47
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/ToolsPage.php:28
-msgid "You do not have permission to access this page."
+#: src/Admin/App.php:112
+#: src/Admin/HelpPage.php:125
+#: build/admin/index.js:80
+#: build/admin/index.js:125
+#: src/Admin/app/App.js:49
+#: src/Admin/app/screens/help/HelpScreen.js:95
+msgid "Help"
 msgstr ""
 
-#: src/API/RulesController.php:99
+#: src/Admin/App.php:137
+#: src/Admin/FloorPage.php:77
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/App.php:150
+msgid "WP Affiliate Disclosure needs JavaScript to manage rules. Your disclosures still show on the site."
+msgstr ""
+
+#. translators: %s: minimum WordPress version
+#: src/Admin/FloorPage.php:88
+#, php-format
+msgid "Update WordPress to %s to manage disclosure rules"
+msgstr ""
+
+#. translators: 1: minimum WordPress version, 2: running WordPress version
+#: src/Admin/FloorPage.php:95
+#, php-format
+msgid "Your disclosures still show on your site. To add or change disclosure rules, and to use the disclosure block, the post sidebar and Tools, update WordPress to %1$s or later. This site runs WordPress %2$s."
+msgstr ""
+
+#: src/Admin/FloorPage.php:101
+#: src/Compat/VersionGate.php:129
+msgid "Update WordPress"
+msgstr ""
+
+#: src/Admin/FloorPage.php:103
+msgid "Ask your site administrator to update WordPress."
+msgstr ""
+
+#. translators: %d: number of Live disclosure rules
+#: src/Admin/FloorPage.php:109
+#, php-format
+msgid "%d disclosure rule is Live."
+msgid_plural "%d disclosure rules are Live."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/HelpPage.php:52
+msgid "Troubleshooting"
+msgstr ""
+
+#: src/Admin/HelpPage.php:53
+msgid "If a disclosure doesn't show on a post, the checker lists every reason and a link to fix each one. Pick the post and it shows what the plugin checked."
+msgstr ""
+
+#: src/Admin/HelpPage.php:54
+msgid "Open the checker: Why isn't it showing?"
+msgstr ""
+
+#: src/Admin/HelpPage.php:61
+msgid "Open the FAQ"
+msgstr ""
+
+#: src/Admin/HelpPage.php:108
+msgid "Disclosure rules decide which disclosure shows on which posts, and where. A new rule starts as a Draft and shows nowhere until you turn it on."
+msgstr ""
+
+#: src/Admin/HelpPage.php:110
+#: src/Admin/HelpPage.php:128
+msgid "Read the guide: Add your first disclosure"
+msgstr ""
+
+#: src/Admin/HelpPage.php:114
+msgid "Style sets how every disclosure looks on your site. The contrast check warns when the text is hard to read."
+msgstr ""
+
+#: src/Admin/HelpPage.php:116
+msgid "Read the guide: Choose the look"
+msgstr ""
+
+#: src/Admin/HelpPage.php:120
+msgid "Tools copies your rules and style to another site. An import shows what it would change before anything changes, and Replace keeps a backup you can restore."
+msgstr ""
+
+#: src/Admin/HelpPage.php:122
+msgid "Read the guide: Copy your setup to another site"
+msgstr ""
+
+#: src/Admin/HelpPage.php:126
+msgid "Help has short guides, a checker that says why a disclosure does or doesn't show on a post, and answers to common questions. Start with the guide that matches what you want to do."
+msgstr ""
+
+#: src/API/HelpController.php:99
+msgid "You must be logged in to use the checker."
+msgstr ""
+
+#: src/API/HelpController.php:102
+msgid "You do not have permission to use the checker."
+msgstr ""
+
+#: src/API/HelpController.php:131
+msgid "Enter a post title or address."
+msgstr ""
+
+#: src/API/HelpController.php:309
+msgid "Missing parameter(s): post_id"
+msgstr ""
+
+#: src/API/HelpController.php:313
+msgid "Invalid post ID."
+msgstr ""
+
+#: src/API/HelpController.php:326
+msgid "Nothing shows: the post is in the Trash."
+msgstr ""
+
+#. translators: %s: what shows, one or more lines joined by "; ", for example "Automatic disclosure, before the content, Soft style".
+#: src/API/HelpController.php:329
+#, php-format
+msgid "Shows: %s."
+msgstr ""
+
+#. translators: %s: why nothing shows, for example "No Live rule matches this post.".
+#: src/API/HelpController.php:332
+#, php-format
+msgid "Nothing shows on this post. %s"
+msgstr ""
+
+#. translators: %s: style name, for example "Soft".
+#: src/API/HelpController.php:368
+#: src/Disclosure/Resolver.php:1167
+#: build/editor/sidebar.js:2
+#: src/Editor/sidebar/StatusCard.js:20
+#, js-format,php-format
+msgid "%s style"
+msgstr ""
+
+#: src/API/HelpController.php:370
+#: src/Disclosure/Resolver.php:1164
+#: build/editor/sidebar.js:2
+#: src/Editor/sidebar/StatusCard.js:23
+msgid "no style"
+msgstr ""
+
+#. translators: 1: where it shows, for example "before the content". 2: style, for example "Soft style".
+#: src/API/HelpController.php:374
+#: build/editor/sidebar.js:3
+#: src/Editor/sidebar/StatusCard.js:27
+#, js-format,php-format
+msgid "Automatic disclosure, %1$s, %2$s"
+msgstr ""
+
+#. translators: 1: where it is, for example "after paragraph 1". 2: style, for example "Soft style".
+#: src/API/HelpController.php:377
+#: build/editor/sidebar.js:4
+#: src/Editor/sidebar/StatusCard.js:34
+#, js-format,php-format
+msgid "Disclosure block, %1$s, %2$s"
+msgstr ""
+
+#: src/API/HelpController.php:389
+msgid "This post is a draft. Visitors don't see drafts, so nothing shows on the live site yet. Below is what it will show once published."
+msgstr ""
+
+#: src/API/HelpController.php:391
+msgid "This post is private. Only logged-in users who can read private posts see it, with the disclosures below."
+msgstr ""
+
+#: src/API/HelpController.php:393
+msgid "This post is in the Trash, so it isn't on the site at all."
+msgstr ""
+
+#: src/API/HelpController.php:454
+msgid "It would match this post."
+msgstr ""
+
+#. translators: %s: rule name.
+#: src/API/HelpController.php:456
+#, php-format
+msgid "Turn on \"%s\""
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: src/API/HelpController.php:460
+#: build/admin/index.js:43
+#: src/Admin/app/screens/rules/RowActions.js:593
+#, js-format,php-format
+msgid "Edit \"%s\""
+msgstr ""
+
+#: src/API/HelpController.php:463
+msgid "Turn it back on in the post's sidebar"
+msgstr ""
+
+#: src/API/HelpController.php:466
+msgid "Fix the block in the editor"
+msgstr ""
+
+#: src/API/HelpController.php:469
+msgid "Change the rule order"
+msgstr ""
+
+#. translators: 1: the rule's position in the order, 2: rule name, 3: what the plugin found.
+#: src/API/HelpController.php:474
+#, php-format
+msgid "Rule %1$d \"%2$s\": %3$s"
+msgstr ""
+
+#: src/API/HelpController.php:484
+msgid "Open the post in the editor"
+msgstr ""
+
+#: src/API/HelpController.php:490
+msgid "Add a disclosure rule"
+msgstr ""
+
+#. translators: %d: post ID.
+#: src/API/HelpController.php:535
+#: build/admin/index.js:72
+#: src/Admin/app/screens/help/Checker.js:297
+#, js-format,php-format
+msgid "(no title) #%d"
+msgstr ""
+
+#. translators: %d: post ID.
+#: src/API/InfoController.php:234
+#: src/API/RulesSummaryController.php:655
+#: src/Disclosure/RuleSummary.php:207
+#, php-format
+msgid "Untitled (%d)"
+msgstr ""
+
+#: src/API/NoticesController.php:225
+msgid "Unknown notice."
+msgstr ""
+
+#: src/API/OptinController.php:109
+msgid "Invalid parameter(s): answer"
+msgstr ""
+
+#: src/API/OptinController.php:112
+msgid "answer must be one of: allow, dismiss."
+msgstr ""
+
+#: src/API/OptinController.php:120
+msgid "The usage data connection could not be set up. Try again later."
+msgstr ""
+
+#: src/API/RulesController.php:115
 msgid "Disclosure rule ID."
 msgstr ""
 
-#: src/API/RulesController.php:132
+#: src/API/RulesController.php:163
+#: src/API/RulesSummaryController.php:100
 msgid "You must be logged in to manage disclosure rules."
 msgstr ""
 
-#: src/API/RulesController.php:139
+#: src/API/RulesController.php:170
+#: src/API/RulesSummaryController.php:103
 msgid "You do not have permission to manage disclosure rules."
 msgstr ""
 
-#: src/API/RulesController.php:217
+#: src/API/RulesController.php:331
 msgid "Title is required."
 msgstr ""
 
-#: src/API/RulesController.php:237
-#: src/API/RulesController.php:286
-msgid "Rule storage is unavailable."
-msgstr ""
-
-#: src/API/RulesController.php:243
+#: src/API/RulesController.php:358
+#: src/API/RulesController.php:513
+#: src/Disclosure/RuleStore.php:74
 msgid "Failed to create rule."
 msgstr ""
 
-#: src/API/RulesController.php:328
+#: src/API/RulesController.php:395
+msgid "Failed to update rule."
+msgstr ""
+
+#: src/API/RulesController.php:487
+msgid "(copy)"
+msgstr ""
+
+#. translators: %d: copy number, from 2.
+#: src/API/RulesController.php:490
+#, php-format
+msgid "(copy %d)"
+msgstr ""
+
+#: src/API/RulesController.php:535
 msgid "Failed to delete rule."
 msgstr ""
 
-#: src/API/RulesController.php:343
+#: src/API/RulesController.php:551
+msgid "Changing the rule order is a Premium feature."
+msgstr ""
+
+#: src/API/RulesController.php:559
 msgid "Missing or invalid order array."
 msgstr ""
 
-#: src/API/RulesController.php:351
+#. translators: %d: zero-based index of the entry in the order array.
+#: src/API/RulesController.php:568
 #, php-format
 msgid "Entry at index %d must include id and priority."
 msgstr ""
 
-#: src/API/RulesController.php:357
+#: src/API/RulesController.php:574
 msgid "Invalid id in order array."
 msgstr ""
 
-#: src/API/RulesController.php:362
+#. translators: %d: post ID.
+#: src/API/RulesController.php:580
 #, php-format
 msgid "Post %d is not a disclosure rule."
 msgstr ""
 
-#: src/API/RulesController.php:402
+#: src/API/RulesController.php:683
+msgid "Free version is limited to 1 disclosure rule. Upgrade to Pro for unlimited rules."
+msgstr ""
+
+#: src/API/RulesController.php:717
+msgid "statement must be a string."
+msgstr ""
+
+#: src/API/RulesController.php:720
+msgid "title must be a string."
+msgstr ""
+
+#: src/API/RulesController.php:725
 msgid "placement must be an array of strings."
 msgstr ""
 
-#: src/API/RulesController.php:407
+#. translators: %s: comma-separated list of valid placements.
+#: src/API/RulesController.php:731
 #, php-format
 msgid "Invalid placement value. Must be one of: %s."
 msgstr ""
 
-#: src/API/RulesController.php:418
+#: src/API/RulesController.php:742
 msgid "post_types must be an array."
 msgstr ""
 
-#: src/API/RulesController.php:422
+#: src/API/RulesController.php:744
+msgid "post_types must contain at least one post type."
+msgstr ""
+
+#: src/API/RulesController.php:748
 msgid "Invalid post type value."
 msgstr ""
 
-#: src/API/RulesController.php:430
+#: src/API/RulesController.php:756
+#: src/Disclosure/RuleValidator.php:103
 msgid "condition must be one of: none, ids, taxonomy."
 msgstr ""
 
-#: src/API/RulesController.php:434
+#: src/API/RulesController.php:760
+#: src/Disclosure/RuleValidator.php:113
 msgid "advanced_filter must be one of: none, exclude_ids, exclude_taxonomy."
 msgstr ""
 
-#: src/API/RulesController.php:438
+#: src/API/RulesController.php:764
+#: src/Disclosure/RuleValidator.php:331
 msgid "priority must be a positive integer."
 msgstr ""
 
-#: src/API/RulesController.php:442
+#: src/API/RulesController.php:768
+#: src/Disclosure/RuleValidator.php:334
 msgid "status must be \"publish\" or \"draft\"."
 msgstr ""
 
-#: src/API/RulesController.php:446
+#: src/API/RulesController.php:772
+#: src/Disclosure/RuleValidator.php:337
 msgid "template_id must be one of: amazon, ftc."
 msgstr ""
 
-#: src/API/RulesController.php:450
+#: src/API/RulesController.php:776
+#: src/Disclosure/RuleValidator.php:340
 msgid "template_variant must be one of: short, long."
 msgstr ""
 
-#: src/API/RulesController.php:456
+#: src/API/RulesController.php:780
+#: src/Disclosure/RuleValidator.php:343
+msgid "label must be a string."
+msgstr ""
+
+#: src/API/RulesController.php:784
+#: src/Disclosure/RuleValidator.php:346
+msgid "content_parent_selector must be a string of at most 200 characters."
+msgstr ""
+
+#: src/API/RulesController.php:789
 msgid "style must be an object."
 msgstr ""
 
-#: src/API/RulesController.php:460
+#: src/API/RulesController.php:793
 msgid "Invalid preset value."
 msgstr ""
 
-#: src/API/RulesController.php:465
+#: src/API/RulesController.php:796
+msgid "style.mode must be one of: site, own."
+msgstr ""
+
+#: src/API/RulesController.php:799
+#: src/Disclosure/RuleValidator.php:307
 msgid "Invalid color. Expected hex color (e.g., #ff0000) or the literal token 'transparent'."
 msgstr ""
 
-#: src/API/RulesController.php:472
+#: src/API/RulesController.php:804
+#: src/Disclosure/RuleValidator.php:311
 msgid "Invalid hex color."
 msgstr ""
 
-#: src/API/RulesController.php:477
+#: src/API/RulesController.php:808
+#: src/Disclosure/RuleValidator.php:315
 msgid "Invalid border style."
 msgstr ""
 
-#: src/API/RulesController.php:506
-msgid "Free version is limited to 1 disclosure rule. Upgrade to Pro for unlimited rules."
-msgstr ""
-
-#: src/API/RulesController.php:519
-msgid "Shortcode and Widget placements require the premium version."
-msgstr ""
-
-#: src/API/RulesController.php:530
+#: src/API/RulesController.php:853
 msgid "Targeting multiple post types requires the premium version."
 msgstr ""
 
-#: src/API/RulesController.php:539
+#: src/API/RulesController.php:861
 msgid "Advanced filtering requires the premium version."
 msgstr ""
 
-#: src/API/RulesController.php:714
+#. translators: %s: number of pages, formatted.
+#: src/API/RulesController.php:1153
+#: build/admin/index.js:3
+#: build/admin/index.js:12
+#: build/admin/index.js:90
+#: src/Admin/app/format.js:83
+#: src/Admin/app/screens/rules/notices.js:434
+#: src/Admin/app/screens/rules/Setup.js:79
+#, js-format,php-format
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts, formatted.
+#: src/API/RulesController.php:1156
+#: build/admin/index.js:4
+#: build/admin/index.js:13
+#: build/admin/index.js:91
+#: src/Admin/app/format.js:94
+#: src/Admin/app/screens/rules/notices.js:444
+#: src/Admin/app/screens/rules/Setup.js:85
+#, js-format,php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated list of parameter names.
+#: src/API/RulesController.php:1223
+#: src/Styling/SiteStyle.php:164
 #, php-format
 msgid "Invalid parameter(s): %s"
 msgstr ""
 
-#: src/API/RulesController.php:728
+#: src/API/RulesController.php:1237
 msgid "No disclosure rule found with that ID."
 msgstr ""
 
-#: src/API/RulesController.php:768
-msgid "Rule post status."
+#: src/API/RulesController.php:1256
+msgid "Rule post status. Defaults to any."
 msgstr ""
 
-#: src/API/RulesController.php:776
+#: src/API/RulesController.php:1263
 msgid "Maximum number of rules to return."
 msgstr ""
 
-#: src/API/RulesController.php:785
+#: src/API/RulesController.php:1272
 msgid "Current page of results."
 msgstr ""
 
-#: src/API/SettingsController.php:109
+#. translators: %s: formatted number of posts.
+#: src/API/RulesSummaryController.php:213
+#, php-format
+msgid "On %s post"
+msgid_plural "On %s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "On 18 posts", 2: rule numbers, for example "1 and 2", 3: placement, for example "Before the content", 4: the winning rule number.
+#: src/API/RulesSummaryController.php:217
+#, php-format
+msgid "%1$s, rules %2$s both match %3$s. Rule %4$s is used there."
+msgstr ""
+
+#. translators: 1: "On 18 posts", 2: rule numbers, for example "1, 2 and 3", 3: placement, for example "Before the content", 4: the winning rule number.
+#: src/API/RulesSummaryController.php:220
+#, php-format
+msgid "%1$s, rules %2$s all match %3$s. Rule %4$s is used there."
+msgstr ""
+
+#: src/API/RulesSummaryController.php:241
+msgid "Invalid parameter(s): rule"
+msgstr ""
+
+#: src/API/RulesSummaryController.php:244
+msgid "rule must be an object."
+msgstr ""
+
+#: src/API/SettingsController.php:176
 msgid "No valid settings fields provided."
 msgstr ""
 
-#: src/API/SettingsController.php:120
+#: src/API/SettingsController.php:205
 msgid "Settings could not be saved."
 msgstr ""
 
-#: src/API/SettingsController.php:136
+#: src/API/SettingsController.php:235
 msgid "Default disclosure position for new rules."
 msgstr ""
 
-#: src/API/SettingsController.php:143
+#: src/API/SettingsController.php:245
 msgid "Whether the disclosure shortcode is enabled."
 msgstr ""
 
-#: src/API/SettingsController.php:149
+#: src/API/SettingsController.php:251
+msgid "Site default style: a preset and four optional colours."
+msgstr ""
+
+#: src/API/SettingsController.php:255
+msgid "Whether disclosures use the accessible markup."
+msgstr ""
+
+#: src/API/SettingsController.php:261
+msgid "First-run setup state."
+msgstr ""
+
+#: src/API/SettingsController.php:267
 msgid "CSS class prefix for disclosure wrappers."
 msgstr ""
 
-#: src/Blocks/EditorData.php:51
+#: src/Blocks/EditorData.php:70
 msgid "Custom (rule's custom style)"
 msgstr ""
 
-#: src/Blocks/Patterns/data.php:22
-msgid "Standard FTC Disclosure"
+#: src/Blocks/Patterns/data.php:28
+msgid "FTC disclosure"
 msgstr ""
 
-#: src/Blocks/Patterns/data.php:23
-msgid "General-purpose FTC affiliate disclosure with bordered notice styling."
+#: src/Blocks/Patterns/data.php:29
+msgid "A general affiliate disclosure for any programme."
 msgstr ""
 
-#: src/Blocks/Patterns/data.php:31
-msgid "Amazon Affiliate Notice"
+#: src/Blocks/Patterns/data.php:36
+msgid "Amazon Associates disclosure"
 msgstr ""
 
-#: src/Blocks/Patterns/data.php:32
-msgid "Amazon Associates Operating Agreement compliant disclosure."
+#: src/Blocks/Patterns/data.php:37
+msgid "The sentence the Amazon Associates agreement asks for."
 msgstr ""
 
-#: src/Blocks/Patterns/data.php:40
-msgid "Sponsored Post Header"
+#: src/Compat/Tier.php:53
+msgid "After-paragraph, Shortcode and Widget placements require the premium version."
 msgstr ""
 
-#: src/Blocks/Patterns/data.php:41
-msgid "High-visibility banner marking sponsored content. Place at the top of sponsored posts."
-msgstr ""
-
-#: src/Blocks/Patterns/data.php:45
-msgid "This post is sponsored. The opinions expressed are my own and reflect my honest review of the product."
-msgstr ""
-
-#: src/Blocks/Patterns/data.php:49
-msgid "Minimal Inline"
-msgstr ""
-
-#: src/Blocks/Patterns/data.php:50
-msgid "Subtle inline disclosure for less-emphatic placements."
-msgstr ""
-
-#: src/Blocks/Patterns/data.php:54
-msgid "(Affiliate links — I may earn a commission at no cost to you.)"
-msgstr ""
-
-#: src/Blocks/Patterns/PatternRegistrar.php:30
-#: src/Editor/sidebar/index.js:11
-msgid "Affiliate Disclosure"
-msgstr ""
-
-#. translators: 1: update URL, 2: minimum WordPress version
-#: src/Compat/VersionGate.php:100
+#. translators: %s: minimum WordPress version
+#: src/Compat/VersionGate.php:120
 #, php-format
-msgid "<a href=\"%1$s\">Update WordPress</a> to %2$s to use the block editor features."
+msgid "Your disclosures still show. Update WordPress to %s to manage disclosure rules and to use the disclosure block, the post sidebar and Tools."
 msgstr ""
 
-#: src/Editor/PostMeta.php:73
-msgid "Before content"
+#. translators: %s: the largest number shown exactly, formatted.
+#: src/Disclosure/MatchCounter.php:165
+#: build/admin/index.js:2
+#: build/admin/index.js:26
+#: src/Admin/app/format.js:50
+#: src/Admin/app/screens/editor/PreviewPanel.js:368
+#, js-format,php-format
+msgid "%s+"
 msgstr ""
 
-#: src/Editor/PostMeta.php:74
-msgid "After content"
+#. translators: 1: where the block is, for example "after paragraph 1"; 2: why it does not count.
+#: src/Disclosure/Resolver.php:301
+#, php-format
+msgid "Block %1$s: %2$s"
 msgstr ""
 
-#: src/Editor/PostMeta.php:75
-msgid "After paragraph 1"
+#: src/Disclosure/Resolver.php:305
+msgid "WordPress is below 6.6: the 1.4 disclosure path runs on its own. Disclosure blocks, turning it off for a post and per-post overrides are not applied."
 msgstr ""
 
-#: src/Editor/PostMeta.php:76
-msgid "After paragraph 2"
+#: src/Disclosure/Resolver.php:313
+msgid "Turned off for this post: automatic disclosures skipped. A disclosure block in the post still shows."
 msgstr ""
 
-#: src/Editor/PostMeta.php:77
-msgid "After paragraph 3"
+#: src/Disclosure/Resolver.php:318
+msgid "Block in post: automatic disclosures skipped"
 msgstr ""
 
-#: src/Editor/PostMeta.php:78
-msgid "Shortcode only"
+#: src/Disclosure/Resolver.php:323
+msgid "Skipped by a site filter: a theme or plugin turns off automatic disclosures for this post (wpadc_skip_auto_insertion). A disclosure block in the post still shows."
 msgstr ""
 
-#: src/Editor/PostMeta.php:79
-msgid "Widget"
+#: src/Disclosure/Resolver.php:330
+msgid "The post also has a disclosure block, which shows (turning it off does not remove the block)."
 msgstr ""
 
-#: src/Editor/RulePickerController.php:40
-msgid "You must be logged in to list disclosure rules."
+#: src/Disclosure/Resolver.php:382
+msgid "Draft: not turned on, so it never shows."
 msgstr ""
 
-#: src/Editor/RulePickerController.php:47
-msgid "You do not have permission to list disclosure rules."
+#. translators: 1: post type, for example "post"; 2: what the rule targets, for example "Posts in Reviews".
+#: src/Disclosure/Resolver.php:399
+#, php-format
+msgid "Matches this %1$s (%2$s)."
 msgstr ""
 
-#: src/Styling/Presets.php:37
-msgid "Minimal"
+#. translators: %s: placement, for example "After paragraph 2".
+#: src/Disclosure/Resolver.php:413
+#, php-format
+msgid "Placement overridden for this post: %s (replaces the rule's placements)."
 msgstr ""
 
-#: src/Styling/Presets.php:50
-#: src/Blocks/notice/index.js:25
-msgid "Boxed"
+#: src/Disclosure/Resolver.php:416
+msgid "Shortcode only: shows only where [affiliate_disclosure] is typed."
 msgstr ""
 
-#: src/Styling/Presets.php:63
-#: src/Blocks/notice/index.js:37
+#: src/Disclosure/Resolver.php:419
+msgid "Widget: shows in the sidebar widget, not in the post."
+msgstr ""
+
+#. translators: %s: placement, for example "Before the content".
+#: src/Disclosure/Resolver.php:432
+#, php-format
+msgid "Skipped at %s: the post has a disclosure block."
+msgstr ""
+
+#. translators: %s: placement, for example "Before the content".
+#: src/Disclosure/Resolver.php:435
+#, php-format
+msgid "Skipped at %s: a site filter turns off automatic disclosures for this post."
+msgstr ""
+
+#. translators: %s: placement, for example "Before the content".
+#: src/Disclosure/Resolver.php:438
+#, php-format
+msgid "Skipped at %s: automatic disclosures are turned off for this post."
+msgstr ""
+
+#. translators: 1: placement, for example "Before the content"; 2: style, for example "Soft style".
+#: src/Disclosure/Resolver.php:460
+#, php-format
+msgid "Used for %1$s, with this post's override text, %2$s."
+msgstr ""
+
+#. translators: 1: placement, for example "Before the content"; 2: style, for example "Soft style".
+#: src/Disclosure/Resolver.php:463
+#, php-format
+msgid "Used for %1$s, %2$s."
+msgstr ""
+
+#. translators: 1: placement; 2: the winning rule's position in the order; 3: the winning rule's name.
+#: src/Disclosure/Resolver.php:468
+#, php-format
+msgid "Matches %1$s, but rule %2$d \"%3$s\" comes first and is used there."
+msgstr ""
+
+#. translators: %s: rule names, for example "A · Reviews disclosure".
+#: src/Disclosure/Resolver.php:498
+#, php-format
+msgid "The post has a disclosure block with text, so the automatic disclosure from %s is skipped."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:500
+msgid "The post has a disclosure block with text, so the automatic disclosure is skipped."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:504
+msgid "Automatic disclosures are turned off for this post. The disclosure block still shows."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:505
+msgid "Automatic disclosures are turned off for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:507
+msgid "Automatic disclosures are turned off for this post by a site filter."
+msgstr ""
+
+#. translators: %s: rule names, for example "B · Main affiliate disclosure".
+#: src/Disclosure/Resolver.php:510
+#, php-format
+msgid "From rule %s."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:515
+msgid "Only the block's saved plain-text copy shows: the block type is not registered."
+msgstr ""
+
+#. translators: %s: rule names.
+#: src/Disclosure/Resolver.php:518
+#, php-format
+msgid "Rule %s matches this post but adds nothing automatically (shortcode or widget only)."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:520
+msgid "There are no disclosure rules yet."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:522
+msgid "No Live rule matches this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:529
+msgid "Skipped (block present)"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:534
+msgid "Off (site filter)"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:539
+#: src/Editor/PostsColumn.php:164
+msgid "Off for this post"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:544
+msgid "Shows"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:549
+msgid "None here (shortcode only)"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:554
+msgid "No rule matches this post"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:560
+#: src/Tools/Importer.php:1291
+#: build/admin/index.js:104
+#: build/Blocks/notice/index.js:3
+#: src/Admin/app/screens/style/ColoursSection.js:33
+#: src/Blocks/notice/inspector.js:110
+msgid "Text"
+msgstr ""
+
+#. translators: %s: placement, for example "After paragraph 2".
+#: src/Disclosure/Resolver.php:564
+#, php-format
+msgid "Placement: %s"
+msgstr ""
+
+#. translators: %s: current style, such as Site or Soft.
+#: src/Disclosure/Resolver.php:568
+#: build/Blocks/notice/index.js:6
+#: build/Blocks/notice/index.js:7
+#: src/Blocks/notice/editorData.js:122
+#: src/Blocks/notice/editorData.js:127
+#, js-format,php-format
+msgid "Style: %s"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:574
+msgid "No rule matches this post, so there is nothing to override."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:576
+msgid "The block replaces the automatic disclosure, so these settings have no effect while it is in the post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:578
+msgid "The automatic disclosure is turned off for this post, so these settings have no effect."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:595
+#: src/Editor/PostsColumn.php:163
+#: src/Tools/Importer.php:1393
+#: src/Tools/Importer.php:1466
+#: src/Tools/Importer.php:1483
+#: build/admin/index.js:23
+#: build/editor/sidebar.js:5
+#: src/Admin/app/screens/editor/ExceptionsRow.js:71
+#: src/Editor/sidebar/StatusCard.js:208
+msgid "None"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:600
+msgid "Already skipped because of the block. This setting doesn't remove the block."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:601
+msgid "Only the automatic disclosure. A disclosure block in the post still shows."
+msgstr ""
+
+#. translators: %d: rule ID.
+#: src/Disclosure/Resolver.php:771
+#, php-format
+msgid "Rule %d"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:826
+msgid "WordPress is below 6.6, so the block type is not registered: WordPress prints the block's saved plain-text copy and the automatic disclosure is not skipped."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:834
+msgid "it is linked to a rule that is missing, a Draft or has no text, so it shows nothing."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:835
+msgid "it has no text, so it is ignored and the automatic disclosure shows."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:837
+msgid "it is hidden, so it counts as absent and the automatic disclosure shows."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:843
+msgid "it is hidden on some screen sizes, so it counts as absent and the automatic disclosure also shows."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:845
+msgid "it comes from a synced pattern made by someone who cannot change this post's disclosure, so the automatic disclosure also shows."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:988
+msgid "Use the rule's placement"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1016
+msgid "Use the rule's style"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1046
+msgid "Text is overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1048
+msgid "Placement is overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1050
+msgid "Text and placement are overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1052
+msgid "Style is overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1054
+msgid "Text and style are overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1056
+msgid "Placement and style are overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1058
+msgid "Text, placement and style are overridden for this post."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1074
+msgid "Has no disclosure text, so it shows nothing."
+msgstr ""
+
+#. translators: %s: post type, for example "page".
+#: src/Disclosure/Resolver.php:1077
+#, php-format
+msgid "Shows on other post types, not on this %s."
+msgstr ""
+
+#. translators: 1: post type, for example "post"; 2: what the rule targets, for example "Posts in Reviews".
+#: src/Disclosure/Resolver.php:1080
+#, php-format
+msgid "Does not target this %1$s (%2$s)."
+msgstr ""
+
+#. translators: %s: post type, for example "post".
+#: src/Disclosure/Resolver.php:1083
+#, php-format
+msgid "Skips this %s: the rule's exceptions leave it out."
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1121
+msgid "in the post"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1124
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:151
+msgid "before the content"
+msgstr ""
+
+#. translators: %d: paragraph number.
+#: src/Disclosure/Resolver.php:1127
+#, php-format
+msgid "after paragraph %d"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1139
+#: src/Tools/Importer.php:1520
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:1
+#: src/Admin/app/screens/editor/StyleRow.js:37
+#: src/Admin/app/screens/editor/StyleRow.js:38
+#: src/Blocks/notice/editorData.js:62
+msgid "Soft"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1141
+#: src/Tools/Importer.php:1521
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:1
+#: src/Admin/app/screens/editor/StyleRow.js:39
+#: src/Admin/app/screens/editor/StyleRow.js:40
+#: src/Blocks/notice/editorData.js:63
+msgid "Outline"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1143
+#: src/Styling/Presets.php:85
+#: src/Tools/Importer.php:1522
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:1
+#: build/Blocks/notice/index.js:9
+#: src/Admin/app/screens/editor/StyleRow.js:41
+#: src/Blocks/notice/editorData.js:64
+#: src/Blocks/notice/index.js:48
 msgid "Banner"
 msgstr ""
 
-#: src/Styling/Presets.php:76
-#: src/Blocks/notice/index.js:48
+#: src/Disclosure/Resolver.php:1145
+#: src/Styling/Presets.php:98
+#: src/Tools/Importer.php:1523
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:1
+#: build/Blocks/notice/index.js:9
+#: src/Admin/app/screens/editor/StyleRow.js:42
+#: src/Blocks/notice/editorData.js:65
+#: src/Blocks/notice/index.js:55
 msgid "Inline"
 msgstr ""
 
-#: src/Templates/TemplateLibrary.php:29
-msgid "Amazon Associates"
+#: src/Disclosure/Resolver.php:1147
+#: src/Tools/Importer.php:1524
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:1
+#: src/Admin/app/screens/editor/StyleRow.js:43
+#: src/Blocks/notice/editorData.js:66
+msgid "Match theme"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1149
+#: src/Tools/Importer.php:1525
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:2
+#: src/Admin/app/screens/editor/StyleRow.js:44
+#: src/Blocks/notice/editorData.js:86
+msgid "Custom (as set in 1.x)"
+msgstr ""
+
+#: src/Disclosure/Resolver.php:1151
+#: src/Tools/Importer.php:1510
+#: src/Tools/Importer.php:1526
+#: build/admin/index.js:57
+#: build/Blocks/notice/index.js:1
+#: src/Admin/app/screens/editor/StyleRow.js:47
+#: src/Blocks/notice/editorData.js:70
+msgid "No style"
+msgstr ""
+
+#: src/Disclosure/RuleSummary.php:41
+msgid "Specific posts: none picked yet"
+msgstr ""
+
+#. translators: %s: quoted post titles, comma-separated.
+#: src/Disclosure/RuleSummary.php:44
+#, php-format
+msgid "Specific posts: %s"
+msgstr ""
+
+#. translators: %s: post types, for example "Posts".
+#: src/Disclosure/RuleSummary.php:50
+#, php-format
+msgid "%s in categories: none picked yet"
+msgstr ""
+
+#. translators: 1: post types, for example "Posts"; 2: term names, for example "Reviews and Buying guides".
+#: src/Disclosure/RuleSummary.php:53
+#, php-format
+msgid "%1$s in %2$s"
+msgstr ""
+
+#. translators: %s: post types, for example "posts".
+#: src/Disclosure/RuleSummary.php:59
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: 1: comma-separated items, 2: the last item.
+#: src/Disclosure/RuleSummary.php:79
+#: src/Disclosure/RuleValidator.php:412
+#: build/Blocks/notice/index.js:4
+#: src/Blocks/notice/StatusChip.js:47
+#, js-format,php-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: %s: quoted post titles, comma-separated.
+#: src/Disclosure/RuleSummary.php:96
+#, php-format
+msgid ", except %s"
+msgstr ""
+
+#. translators: %s: term names, for example "Guides".
+#: src/Disclosure/RuleSummary.php:102
+#, php-format
+msgid ", except posts in %s"
+msgstr ""
+
+#: src/Disclosure/RuleSummary.php:141
+#: build/admin/index.js:28
+#: build/admin/index.js:85
+#: src/Admin/app/screens/editor/PreviewPanel.js:448
+#: src/Admin/app/screens/rules/Setup.js:318
+msgid "posts"
+msgstr ""
+
+#: src/Disclosure/RuleSummary.php:143
+#: build/admin/index.js:28
+#: build/admin/index.js:85
+#: src/Admin/app/screens/editor/PreviewPanel.js:447
+#: src/Admin/app/screens/rules/Setup.js:317
+msgid "pages"
+msgstr ""
+
+#. translators: %d: post ID.
+#: src/Disclosure/RuleSummary.php:201
+#: build/admin/index.js:22
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/targets.js:213
+#: src/Admin/app/screens/editor/targets.js:277
+#, js-format,php-format
+msgid "Post %d"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:69
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:97
+msgid "Enter a rule name."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:75
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:101
+msgid "Enter the disclosure text readers will see."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:98
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:128
+msgid "Pick a post type."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:106
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:138
+msgid "Pick at least one post, or choose All posts."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:108
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:146
+msgid "Pick at least one category or tag, or choose All posts."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:116
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:156
+msgid "Pick the posts to skip, or remove the exception."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:118
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:164
+msgid "Pick the categories or tags to skip, or remove the exception."
+msgstr ""
+
+#. translators: %s: a placement name, for example "After paragraph 2".
+#: src/Disclosure/RuleValidator.php:155
+#: build/admin/index.js:63
+#: src/Admin/app/screens/editor/useRuleDraft.js:309
+#, js-format,php-format
+msgid "%s is a Premium placement. Choose Before or After the content to save on the free plan."
+msgid_plural "%s are Premium placements. Choose Before or After the content to save on the free plan."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Disclosure/RuleValidator.php:167
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:216
+#: src/Admin/app/screens/editor/ShowsOnSection.js:340
+msgid "Free plan: one post type per rule."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:171
+#: build/admin/index.js:64
+#: src/Admin/app/screens/editor/useRuleDraft.js:325
+msgid "Exceptions: skipping posts, categories or tags is a Premium setting. Remove the exception to save on the free plan."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:245
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:111
+msgid "Pick at least one placement. A rule with no placement can't be saved."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:252
+#: build/admin/index.js:32
+#: src/Admin/app/validate.js:117
+msgid "Pick placements from the list."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:255
+msgid "Widget is no longer a placement. Add the disclosure block to a widget area instead."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:274
+#: build/admin/index.js:64
+#: src/Admin/app/screens/editor/useRuleDraft.js:350
+msgid "Pick a style, or use the site style."
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:388
+#: build/admin/index.js:5
+#: build/admin/index.js:92
+#: src/Admin/app/format.js:132
+#: src/Admin/app/screens/rules/Setup.js:670
+msgid "Before the content"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:389
+#: build/admin/index.js:5
+#: build/admin/index.js:92
+#: src/Admin/app/format.js:133
+#: src/Admin/app/screens/rules/Setup.js:679
+msgid "After the content"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:390
+#: src/Editor/PostMeta.php:258
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:134
+msgid "After paragraph 1"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:391
+#: src/Editor/PostMeta.php:259
+#: build/admin/index.js:5
+#: build/admin/index.js:92
+#: src/Admin/app/format.js:135
+#: src/Admin/app/screens/rules/Setup.js:687
+msgid "After paragraph 2"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:392
+#: src/Editor/PostMeta.php:260
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:136
+msgid "After paragraph 3"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:393
+#: src/Editor/PostMeta.php:261
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:137
+msgid "Shortcode only"
+msgstr ""
+
+#: src/Disclosure/RuleValidator.php:394
+#: src/Editor/PostMeta.php:262
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:138
+msgid "Widget"
+msgstr ""
+
+#: src/Editor/PostMeta.php:256
+msgid "Before content"
+msgstr ""
+
+#: src/Editor/PostMeta.php:257
+msgid "After content"
+msgstr ""
+
+#: src/Editor/PostMeta.php:408
+msgid "After-paragraph and Shortcode override placements require the premium version."
+msgstr ""
+
+#: src/Editor/PostsColumn.php:172
+msgid "Block"
+msgstr ""
+
+#. translators: %s: rule name, for example "A · Reviews disclosure".
+#: src/Editor/PostsColumn.php:177
+#, php-format
+msgid "Automatic (%s)"
+msgstr ""
+
+#. translators: %d: number of further rules.
+#: src/Editor/PostsColumn.php:180
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#. translators: %s: post title.
+#: src/Editor/PostsColumn.php:213
+#, php-format
+msgid "Why this disclosure? %s"
+msgstr ""
+
+#: src/Editor/PostsColumn.php:215
+msgid "Why this disclosure?"
+msgstr ""
+
+#: src/Editor/RulePickerController.php:49
+msgid "You must be logged in to list disclosure rules."
+msgstr ""
+
+#: src/Editor/RulePickerController.php:56
+msgid "You do not have permission to list disclosure rules."
+msgstr ""
+
+#: src/Styling/Presets.php:59
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/PresetTiles.js:78
+msgid "Minimal"
+msgstr ""
+
+#: src/Styling/Presets.php:72
+#: build/admin/index.js:105
+#: build/Blocks/notice/index.js:9
+#: src/Admin/app/screens/style/PresetTiles.js:77
+#: src/Blocks/notice/index.js:41
+msgid "Boxed"
+msgstr ""
+
+#: src/Styling/SiteStyle.php:90
+#: src/Styling/SiteStyle.php:99
+msgid "Pick one of the styles."
+msgstr ""
+
+#: src/Styling/SiteStyle.php:105
+#: src/Styling/SiteStyle.php:117
+#: build/admin/index.js:64
+#: build/admin/index.js:102
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/useRuleDraft.js:363
+#: src/Admin/app/screens/style/ColoursSection.js:57
+#: src/Admin/app/screens/style/StyleScreen.js:397
+msgid "Use a colour like #1f4fb8."
 msgstr ""
 
 #: src/Templates/TemplateLibrary.php:31
+#: build/admin/index.js:61
+#: build/admin/index.js:92
+#: build/Blocks/notice/index.js:3
+#: src/Admin/app/screens/editor/TextSection.js:42
+#: src/Admin/app/screens/rules/Setup.js:768
+#: src/Blocks/notice/editorData.js:216
+msgid "Amazon Associates"
+msgstr ""
+
+#: src/Templates/TemplateLibrary.php:33
 msgid "Required disclosure for Amazon affiliate links"
 msgstr ""
 
 #. translators: Amazon Associates disclosure. Keep the phrases "Amazon Associate" and "earn from qualifying purchases"; the Amazon Operating Agreement requires them.
-#: src/Templates/TemplateLibrary.php:33
+#: src/Templates/TemplateLibrary.php:35
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/Setup.js:60
 msgid "As an Amazon Associate I earn from qualifying purchases."
 msgstr ""
 
 #. translators: Amazon Associates disclosure, long form. Keep the phrases "Amazon Associate" and "earn from qualifying purchases"; the Amazon Operating Agreement requires them.
-#: src/Templates/TemplateLibrary.php:35
+#: src/Templates/TemplateLibrary.php:37
 msgid "This post contains affiliate links. As an Amazon Associate I earn from qualifying purchases. If you click a link and make a purchase, I may receive a small commission at no extra cost to you."
 msgstr ""
 
-#: src/Templates/TemplateLibrary.php:43
+#: src/Templates/TemplateLibrary.php:45
 msgid "General FTC Compliance"
 msgstr ""
 
-#: src/Templates/TemplateLibrary.php:45
+#: src/Templates/TemplateLibrary.php:47
 msgid "Standard FTC-compliant affiliate disclosure"
 msgstr ""
 
 #. translators: General FTC affiliate disclosure. Must clearly say the post has affiliate links and the author may earn a commission.
-#: src/Templates/TemplateLibrary.php:47
+#: src/Templates/TemplateLibrary.php:49
 msgid "This post contains affiliate links. I may earn a commission if you make a purchase through these links, at no additional cost to you."
 msgstr ""
 
 #. translators: General FTC affiliate disclosure, long form. Must clearly say the post has affiliate links and the author may earn a commission.
-#: src/Templates/TemplateLibrary.php:49
+#: src/Templates/TemplateLibrary.php:51
 msgid "Disclosure: Some of the links in this post are affiliate links. This means if you click on the link and purchase an item, I will receive an affiliate commission at no extra cost to you. All opinions remain my own. I only recommend products or services I believe will add value to my readers."
 msgstr ""
 
-#: src/Tools/BackupStore.php:57
-msgid "No backup found."
+#: src/Tools/BackupStore.php:198
+msgid "There is no backup to restore."
 msgstr ""
 
 #. translators: %d: rule ID
-#: src/Tools/Exporter.php:189
+#: src/Tools/Exporter.php:241
 #, php-format
 msgid "Untitled rule #%d"
 msgstr ""
 
 #. translators: %s: validation error
-#: src/Tools/Exporter.php:341
+#: src/Tools/Exporter.php:431
 #, php-format
 msgid "The export could not be created: %s"
 msgstr ""
 
-#: src/Tools/Importer.php:31
-msgid "Invalid JSON — could not parse file."
+#: src/Tools/Importer.php:79
+#: src/Tools/ToolsController.php:155
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:48
+msgid "This file isn't a WP Affiliate Disclosure export (it isn't valid JSON). Your rules weren't changed."
 msgstr ""
 
-#: src/Tools/Importer.php:45
+#: src/Tools/Importer.php:114
 msgid "The import plan was changed into an invalid value."
 msgstr ""
 
-#: src/Tools/Importer.php:63
-msgid "Not a WP Affiliate Disclosure config file (missing or wrong \"format\" key)."
+#: src/Tools/Importer.php:123
+#: src/Tools/Importer.php:702
+msgid "The file has no rule this site can import. A Replace import would delete every rule, so it was refused."
 msgstr ""
 
-#: src/Tools/Importer.php:68
-msgid "Missing or malformed \"format_version\" key."
+#. translators: %d: number of rules the free plan allows
+#: src/Tools/Importer.php:177
+#, php-format
+msgid "the free plan is limited to %d disclosure rule."
+msgid_plural "the free plan is limited to %d disclosure rules."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: placement slugs, e.g. "after_p1, shortcode"
+#: src/Tools/Importer.php:199
+#, php-format
+msgid "its placements (%s) require the premium version."
 msgstr ""
 
-#: src/Tools/Importer.php:74
+#. translators: 1: rule name, 2: placement slugs
+#: src/Tools/Importer.php:208
+#, php-format
+msgid "Rule \"%1$s\": the %2$s placement requires the premium version and was removed."
+msgstr ""
+
+#. translators: %s: placement name, e.g. "After paragraph 2" (TL-8 "Changed by plan" row).
+#: src/Tools/Importer.php:215
+#, php-format
+msgid "%s removed (Premium)"
+msgstr ""
+
+#. translators: 1: rule name, 2: the post type kept
+#: src/Tools/Importer.php:228
+#, php-format
+msgid "Rule \"%1$s\": targeting more than one post type requires the premium version; only \"%2$s\" was kept."
+msgstr ""
+
+#. translators: %s: post type name, e.g. "Page" (TL-8 "Changed by plan" row).
+#: src/Tools/Importer.php:235
+#, php-format
+msgid "Post type %s removed (Premium)"
+msgstr ""
+
+#. translators: %s: rule name
+#: src/Tools/Importer.php:249
+#, php-format
+msgid "Rule \"%s\": the exclusion filter requires the premium version and was removed."
+msgstr ""
+
+#: src/Tools/Importer.php:252
+msgid "Exceptions removed (Premium)"
+msgstr ""
+
+#. translators: 1: rule name, 2: reason
+#: src/Tools/Importer.php:285
+#, php-format
+msgid "Rule \"%1$s\" skipped: %2$s"
+msgstr ""
+
+#: src/Tools/Importer.php:303
+#: src/Tools/Importer.php:308
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:53
+msgid "This file isn't a WP Affiliate Disclosure export. Your rules weren't changed."
+msgstr ""
+
+#: src/Tools/Importer.php:314
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:58
 msgid "This export was created by a newer plugin version. Update WP Affiliate Disclosure and try again."
 msgstr ""
 
-#: src/Tools/Importer.php:79
+#: src/Tools/Importer.php:319
 msgid "This export was created by a newer version; unknown fields were ignored."
 msgstr ""
 
-#: src/Tools/Importer.php:91
+#: src/Tools/Importer.php:331
 msgid "The import file is not valid."
 msgstr ""
 
-#: src/Tools/Importer.php:97
+#: src/Tools/Importer.php:337
 msgid "This file uses an old pre-release export layout. Export it again with this version of WP Affiliate Disclosure."
 msgstr ""
 
 #. translators: %d: maximum number of rules
-#: src/Tools/Importer.php:115
+#: src/Tools/Importer.php:355
 #, php-format
 msgid "The file has too many rules (the limit is %d)."
 msgstr ""
 
-#: src/Tools/Importer.php:122
+#: src/Tools/Importer.php:362
 msgid "Custom templates are not supported in this version and were ignored."
 msgstr ""
 
-#: src/Tools/Importer.php:122
+#: src/Tools/Importer.php:362
 msgid "Custom styling presets are not supported in this version and were ignored."
 msgstr ""
 
 #. translators: %s: validation error
-#: src/Tools/Importer.php:139
+#: src/Tools/Importer.php:379
 #, php-format
 msgid "The import file is not valid: %s"
 msgstr ""
 
 #. translators: 1: rule number, 2: rule name, 3: reason
-#: src/Tools/Importer.php:163
+#: src/Tools/Importer.php:404
 #, php-format
 msgid "Rule #%1$d \"%2$s\" skipped: %3$s"
 msgstr ""
 
-#: src/Tools/Importer.php:197
+#: src/Tools/Importer.php:440
 msgid "The file has no valid rules. A Replace import would delete every rule, so it was refused."
 msgstr ""
 
-#: src/Tools/Importer.php:248
+#: src/Tools/Importer.php:472
+msgid "The site style in the file can't be used on this site, so it was left as it is."
+msgstr ""
+
+#: src/Tools/Importer.php:569
 msgid "Untitled rule"
 msgstr ""
 
 #. translators: 1: rule name, 2: meta key
-#: src/Tools/Importer.php:298
+#: src/Tools/Importer.php:622
 #, php-format
 msgid "Rule \"%1$s\": extra_meta key \"%2$s\" duplicates a mapped field and was ignored."
 msgstr ""
 
 #. translators: 1: rule name, 2: source post ID, 3: post slug
-#: src/Tools/Importer.php:339
+#: src/Tools/Importer.php:673
 #, php-format
 msgid "Rule \"%1$s\": post #%2$d (%3$s) was not found on this site and was removed from the rule."
 msgstr ""
 
-#: src/Tools/Importer.php:367
+#: src/Tools/Importer.php:716
+#: src/Tools/Importer.php:824
 msgid "The backup could not be saved, so nothing was changed."
 msgstr ""
 
-#: src/Tools/Importer.php:400
+#: src/Tools/Importer.php:760
 msgid "The import failed, so the Replace import was undone and your previous rules were restored."
 msgstr ""
 
-#: src/Tools/Importer.php:410
+#: src/Tools/Importer.php:769
 msgid "Some rules could not be imported, so the Replace import was undone and your previous rules were restored."
 msgstr ""
 
-#: src/Tools/Importer.php:466
+#. translators: %d: number of rules imported (TL-12).
+#: src/Tools/Importer.php:777
+#, php-format
+msgid "%d rule imported."
+msgid_plural "%d rules imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/Importer.php:781
+msgid "The previous rules are saved in a backup."
+msgstr ""
+
+#: src/Tools/Importer.php:819
+msgid "The backup can't be read, so nothing was changed."
+msgstr ""
+
+#: src/Tools/Importer.php:833
+msgid "The restore failed, so your rules were left as they were."
+msgstr ""
+
+#. translators: 1: number of rules, 2: backup date, e.g. "3 Dec 2026, 14:05" (TL-19).
+#: src/Tools/Importer.php:846
+#, php-format
+msgid "Restored %1$d rule from the backup of %2$s. Your rules from before the restore are now the backup."
+msgid_plural "Restored %1$d rules from the backup of %2$s. Your rules from before the restore are now the backup."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rules.
+#: src/Tools/Importer.php:852
+#, php-format
+msgid "Restored %d rule from the backup. Your rules from before the restore are now the backup."
+msgid_plural "Restored %d rules from the backup. Your rules from before the restore are now the backup."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/Importer.php:961
 msgid "The rule could not be saved."
 msgstr ""
 
-#: src/Tools/ToolsController.php:137
-#: src/Tools/ToolsController.php:149
-msgid "No file uploaded."
+#: src/Tools/Importer.php:1229
+#: src/Tools/Importer.php:1584
+msgid "On"
+msgstr ""
+
+#: src/Tools/Importer.php:1229
+#: src/Tools/Importer.php:1584
+msgid "Off"
+msgstr ""
+
+#: src/Tools/Importer.php:1267
+msgid "Style source"
+msgstr ""
+
+#: src/Tools/Importer.php:1268
+#: build/admin/index.js:60
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/StyleRow.js:172
+#: src/Admin/app/screens/style/RulesUsing.js:157
+msgid "Own style"
+msgstr ""
+
+#: src/Tools/Importer.php:1269
+#: src/Tools/Importer.php:1288
+#: build/admin/index.js:61
+#: build/admin/index.js:103
+#: src/Admin/app/screens/editor/StyleRow.js:279
+#: src/Admin/app/screens/style/ColoursSection.js:145
+msgid "Preset"
+msgstr ""
+
+#: src/Tools/Importer.php:1270
+#: src/Tools/Importer.php:1290
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:32
+msgid "Background"
+msgstr ""
+
+#: src/Tools/Importer.php:1271
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/StyleRow.js:312
+msgid "Text colour"
+msgstr ""
+
+#: src/Tools/Importer.php:1272
+msgid "Border colour"
+msgstr ""
+
+#: src/Tools/Importer.php:1273
+msgid "Border style"
+msgstr ""
+
+#: src/Tools/Importer.php:1274
+msgid "Border width"
+msgstr ""
+
+#: src/Tools/Importer.php:1275
+msgid "Corner radius"
+msgstr ""
+
+#: src/Tools/Importer.php:1276
+msgid "Padding top and bottom"
+msgstr ""
+
+#: src/Tools/Importer.php:1277
+msgid "Padding left and right"
+msgstr ""
+
+#: src/Tools/Importer.php:1278
+msgid "Margin top and bottom"
+msgstr ""
+
+#: src/Tools/Importer.php:1279
+msgid "Margin left and right"
+msgstr ""
+
+#: src/Tools/Importer.php:1280
+msgid "HTML"
+msgstr ""
+
+#: src/Tools/Importer.php:1281
+#: src/Tools/Importer.php:1282
+msgid "Post IDs"
+msgstr ""
+
+#: src/Tools/Importer.php:1283
+#: src/Tools/Importer.php:1284
+msgid "Slugs"
+msgstr ""
+
+#: src/Tools/Importer.php:1285
+#: src/Tools/Importer.php:1403
+msgid "Template"
+msgstr ""
+
+#: src/Tools/Importer.php:1286
+#: src/Tools/Importer.php:1404
+msgid "Template variant"
+msgstr ""
+
+#: src/Tools/Importer.php:1287
+#: src/Tools/Importer.php:1405
+msgid "Content selector"
+msgstr ""
+
+#: src/Tools/Importer.php:1289
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:236
+msgid "Colours"
+msgstr ""
+
+#: src/Tools/Importer.php:1292
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:34
+msgid "Border"
+msgstr ""
+
+#: src/Tools/Importer.php:1293
+msgid "Link"
+msgstr ""
+
+#: src/Tools/Importer.php:1302
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/RuleCards.js:71
+#: src/Admin/app/screens/rules/RulesTable.js:97
+#: src/Admin/app/screens/rules/RulesTable.js:180
+msgid "Status"
+msgstr ""
+
+#: src/Tools/Importer.php:1303
+#: build/admin/index.js:62
+#: build/admin/index.js:92
+#: build/Blocks/notice/index.js:9
+#: src/Admin/app/screens/editor/TextSection.js:134
+#: src/Admin/app/screens/rules/Setup.js:785
+#: src/Blocks/notice/edit.js:198
+msgid "Disclosure text"
+msgstr ""
+
+#: src/Tools/Importer.php:1304
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/RuleCards.js:64
+#: src/Admin/app/screens/rules/RulesTable.js:91
+#: src/Admin/app/screens/rules/RulesTable.js:153
+msgid "Placement"
+msgstr ""
+
+#: src/Tools/Importer.php:1305
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:320
+msgid "Post type"
+msgstr ""
+
+#: src/Tools/Importer.php:1306
+#: build/admin/index.js:23
+#: build/admin/index.js:92
+#: src/Admin/app/screens/editor/ShowsOnSection.js:316
+#: src/Admin/app/screens/rules/Setup.js:852
+msgid "Shows on"
+msgstr ""
+
+#: src/Tools/Importer.php:1307
+#: src/Tools/Importer.php:1374
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:370
+msgid "Specific posts"
+msgstr ""
+
+#: src/Tools/Importer.php:1308
+#: src/Tools/Importer.php:1377
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:252
+msgid "Categories and tags"
+msgstr ""
+
+#: src/Tools/Importer.php:1309
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:112
+#: src/Admin/app/screens/editor/ExceptionsRow.js:138
+#: src/Admin/app/screens/editor/ExceptionsRow.js:196
+#: src/Admin/app/screens/editor/ExceptionsRow.js:203
+msgid "Exceptions"
+msgstr ""
+
+#: src/Tools/Importer.php:1311
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/RulesTable.js:84
+#: src/Admin/app/screens/rules/RulesTable.js:120
+msgid "Order"
+msgstr ""
+
+#: src/Tools/Importer.php:1312
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:162
+msgid "Label"
+msgstr ""
+
+#: src/Tools/Importer.php:1313
+msgid "Other settings"
+msgstr ""
+
+#. translators: %s: post titles (an exception in the import review).
+#: src/Tools/Importer.php:1387
+#, php-format
+msgid "Posts: %s"
+msgstr ""
+
+#. translators: %s: category and tag names (an exception in the import review).
+#: src/Tools/Importer.php:1391
+#, php-format
+msgid "Categories and tags: %s"
+msgstr ""
+
+#: src/Tools/Importer.php:1422
+#: build/admin/index.js:44
+#: build/admin/index.js:116
+#: src/Admin/app/components/StatusLabel.js:14
+#: src/Admin/app/screens/tools/ImportReview.js:163
+msgid "Live"
+msgstr ""
+
+#: src/Tools/Importer.php:1424
+msgid "Pending"
+msgstr ""
+
+#: src/Tools/Importer.php:1426
+msgid "Private"
+msgstr ""
+
+#: src/Tools/Importer.php:1428
+#: build/admin/index.js:44
+#: build/admin/index.js:116
+#: src/Admin/app/components/StatusLabel.js:15
+#: src/Admin/app/screens/tools/ImportReview.js:164
+msgid "Draft"
+msgstr ""
+
+#: src/Tools/Importer.php:1507
+#: src/Tools/Importer.php:1545
+msgid "Site style"
+msgstr ""
+
+#: src/Tools/Importer.php:1546
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/MarkupSection.js:46
+msgid "Accessible markup"
+msgstr ""
+
+#: src/Tools/Importer.php:1547
+msgid "Default placement"
+msgstr ""
+
+#: src/Tools/Importer.php:1548
+msgid "Shortcode"
+msgstr ""
+
+#: src/Tools/Importer.php:1549
+msgid "CSS class prefix"
+msgstr ""
+
+#: src/Tools/Importer.php:1587
+msgid "Before and after the content"
+msgstr ""
+
+#. translators: %d: number of rules on the site now (CF-7).
+#: src/Tools/ImportPlan.php:186
+#, php-format
+msgid "Replace %d rule"
+msgid_plural "Replace %d rules"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of rules on the site now, 2: number of rules in the file (CF-7).
+#: src/Tools/ImportPlan.php:191
+#, php-format
+msgid "Replace your %1$d rule with %2$d from the file?"
+msgid_plural "Replace your %1$d rules with %2$d from the file?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/ImportPlan.php:196
+msgid "The file matches your rules. Nothing would change."
+msgstr ""
+
+#. translators: %d: number of rules the import adds (TL-10).
+#: src/Tools/ImportPlan.php:200
+#, php-format
+msgid "Import %d rule"
+msgid_plural "Import %d rules"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Tools/ImportPlan.php:208
+msgid "Nothing to import on the free plan."
+msgstr ""
+
+#: src/Tools/ImportPlan.php:209
+msgid "The file has no rules to import."
 msgstr ""
 
 #. translators: %s: human-readable size limit
-#: src/Tools/ToolsController.php:142
+#: src/Tools/ToolsController.php:163
+#: src/Tools/ToolsController.php:254
 #, php-format
 msgid "File too large. The maximum size is %s."
 msgstr ""
 
-#: src/Tools/ToolsController.php:160
-#: src/Tools/ToolsController.php:189
+#: src/Tools/ToolsController.php:167
+#: src/Tools/ToolsController.php:249
+#: src/Tools/ToolsController.php:261
+msgid "No file uploaded."
+msgstr ""
+
+#: src/Tools/ToolsController.php:227
+msgid "This review has expired. Choose the file again."
+msgstr ""
+
+#: src/Tools/ToolsController.php:272
+#: src/Tools/ToolsController.php:301
 msgid "The file could not be uploaded. Try again."
 msgstr ""
 
-#: src/Tools/ToolsController.php:172
+#: src/Tools/ToolsController.php:284
 msgid "Only .json files are accepted."
 msgstr ""
 
-#: src/Tools/ToolsController.php:199
+#: src/Tools/ToolsController.php:311
 msgid "Could not read the uploaded file."
 msgstr ""
 
-#: src/Tools/ToolsController.php:222
+#: src/Tools/ToolsController.php:347
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:82
+msgid "Your rules changed after this review. Review the import again."
+msgstr ""
+
+#: src/Tools/ToolsController.php:418
 msgid "An import is already in progress. Please wait and try again."
 msgstr ""
 
-#: src/Tools/ToolsController.php:228
-msgid "This preview has expired. Run Preview again."
+#: build/admin/index.js:1
+#: build/admin/index.js:80
+#: src/Admin/app/components/Skeleton.js:23
+#: src/Admin/app/screens/rules/OverlapNotes.js:105
+msgid "Loading…"
 msgstr ""
 
-#: src/Tools/ToolsController.php:233
-msgid "Confirm the Replace import to continue."
+#: build/admin/index.js:1
+#: src/Admin/app/components/ConfirmDialog.js:178
+msgid "Couldn't work out how many posts this affects."
 msgstr ""
 
-#: src/Tools/ToolsController.php:238
-msgid "Rules changed since the preview. Run Preview again."
+#: build/admin/index.js:1
+#: src/Admin/app/components/ConfirmDialog.js:213
+msgid "Working out how many posts this affects…"
 msgstr ""
 
-#: src/Blocks/notice/edit.js:31
-msgid "Select a rule in the block settings panel."
-msgstr ""
-
-#: src/Blocks/notice/edit.js:46
-#: src/Blocks/notice/inspector.js:75
-msgid "Could not load rules."
-msgstr ""
-
-#: src/Blocks/notice/edit.js:47
-#: src/Blocks/notice/inspector.js:98
-msgid "Bound rule not found or not published."
-msgstr ""
-
-#: src/Blocks/notice/edit.js:60
-msgid "Appearance and full text come from the rule."
-msgstr ""
-
-#: src/Blocks/notice/edit.js:105
-msgid "Enter disclosure text in the block settings panel."
-msgstr ""
-
-#: src/Blocks/notice/index.js:26
-msgid "Disclosure in a bordered box."
-msgstr ""
-
-#: src/Blocks/notice/index.js:38
-msgid "Full-width banner disclosure."
-msgstr ""
-
-#: src/Blocks/notice/index.js:49
-msgid "Minimal inline disclosure text."
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:22
-msgid "None"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:32
-msgid "— Select a rule —"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:56
-msgid "Replace existing disclosure text with template text?"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:77
-#: src/Editor/sidebar/RulePreview.js:18
-msgid "Retry"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:87
-msgid "Select rule"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:111
-msgid "Content Source"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:116
-msgid "Bind to rule"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:125
-msgid "Disclosure text"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:139
-msgid "Use template"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:152
-msgid "Style"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:158
-msgid "Preset"
-msgstr ""
-
-#: src/Blocks/notice/inspector.js:165
-msgid "A bound block uses the rule's appearance."
-msgstr ""
-
-#: src/Editor/sidebar/DisclosurePanel.js:92
-msgid "This post contains an Affiliate Disclosure block. The block handles disclosure output directly."
-msgstr ""
-
-#: src/Editor/sidebar/OverrideControls.js:26
-msgid "Default (use rule)"
-msgstr ""
-
-#. translators: %s: the matched rule's placement or preset, e.g. "Boxed".
-#: src/Editor/sidebar/OverrideControls.js:30
-#, js-format
-msgid "Default (use rule): %s"
-msgstr ""
-
-#: src/Editor/sidebar/OverrideControls.js:78
-msgid "Disable disclosure for this post"
-msgstr ""
-
-#: src/Editor/sidebar/OverrideControls.js:89
-msgid "Override text"
-msgstr ""
-
-#: src/Editor/sidebar/OverrideControls.js:99
-msgid "Override placement"
-msgstr ""
-
-#: src/Editor/sidebar/OverrideControls.js:110
-msgid "Override preset"
-msgstr ""
-
-#: src/Editor/sidebar/OverrideControls.js:123
-msgid "Reset overrides"
-msgstr ""
-
-#: src/Editor/sidebar/RulePreview.js:13
-msgid "Could not check which rule applies."
-msgstr ""
-
-#: src/Editor/sidebar/RulePreview.js:27
-msgid "No disclosure rule matches this post."
-msgstr ""
-
-#: src/Editor/sidebar/RulePreview.js:42
-msgid "Active rule:"
-msgstr ""
-
-#: src/Tools/ui/ExportSection.js:29
-msgid "Export Configuration"
-msgstr ""
-
-#: src/Tools/ui/ExportSection.js:31
-msgid "Download all rules, templates, and settings as a JSON file."
-msgstr ""
-
-#: src/Tools/ui/ExportSection.js:42
-msgid "Download Configuration (.json)"
-msgstr ""
-
-#. translators: %d: number of existing rules
-#: src/Tools/ui/ImportSection.js:26
-#, js-format
-msgid "Replace mode: this will DELETE %d existing rule."
-msgid_plural "Replace mode: this will DELETE %d existing rules."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Tools/ui/ImportSection.js:37
-msgid "Merge mode: existing rules and settings are kept."
-msgstr ""
-
-#. translators: %d: number of rules in the file
-#: src/Tools/ui/ImportSection.js:47
-#, js-format
-msgid "%d rule will be imported."
-msgid_plural "%d rules will be imported."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Tools/ui/ImportSection.js:62
-msgid "Settings will be overwritten."
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:103
-msgid "Please select a file."
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:132
-msgid "Validation failed."
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:169
-msgid "Import failed."
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:198
-msgid "Import Configuration"
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:200
-msgid "Upload a previously exported configuration file."
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:207
-msgid "Import mode"
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:212
-msgid "Merge (keep existing rules)"
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:219
-msgid "Replace (delete existing first)"
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:251
-msgid "Preview"
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:274
-msgid "Apply Import"
-msgstr ""
-
-#: src/Tools/ui/ImportSection.js:281
-#: src/Tools/ui/ImportSection.js:374
+#: build/admin/index.js:1
+#: build/admin/index.js:7
+#: build/admin/index.js:61
+#: build/admin/index.js:124
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/ConfirmDialog.js:252
+#: src/Admin/app/components/LinkInserter.js:399
+#: src/Admin/app/components/SaveBar.js:29
+#: src/Admin/app/screens/tools/ImportReview.js:434
 msgid "Cancel"
 msgstr ""
 
-#: src/Tools/ui/ImportSection.js:293
-msgid "Import complete."
+#: build/admin/index.js:1
+#: build/admin/index.js:7
+#: build/editor/sidebar.js:5
+#: src/Admin/app/api.js:80
+#: src/Admin/app/components/ConfirmDialog.js:61
+msgid "Couldn't finish that. Your data has not changed."
 msgstr ""
 
-#. translators: %d: number of rules added
-#: src/Tools/ui/ImportSection.js:296
+#: build/admin/index.js:1
+#: build/admin/index.js:7
+#: build/admin/index.js:31
+#: build/admin/index.js:74
+#: build/admin/index.js:75
+#: build/admin/index.js:88
+#: build/admin/index.js:92
+#: build/admin/index.js:105
+#: build/admin/index.js:110
+#: build/admin/index.js:115
+#: build/admin/index.js:125
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/ConfirmDialog.js:264
+#: src/Admin/app/components/SaveBar.js:83
+#: src/Admin/app/LoadState.js:85
+#: src/Admin/app/screens/editor/PreviewPanel.js:581
+#: src/Admin/app/screens/help/Checker.js:480
+#: src/Admin/app/screens/help/Checker.js:572
+#: src/Admin/app/screens/rules/Setup.js:397
+#: src/Admin/app/screens/rules/Setup.js:889
+#: src/Admin/app/screens/style/RulesUsing.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:205
+#: src/Admin/app/screens/tools/ExportCard.js:73
+#: src/Admin/app/screens/tools/ImportCard.js:431
+#: src/Editor/sidebar/StatusCard.js:128
+msgid "Try again"
+msgstr ""
+
+#: build/admin/index.js:1
+#: src/Admin/app/components/PageHeader.js:24
+msgid "Breadcrumb"
+msgstr ""
+
+#. translators: 1: comma-separated items, 2: the last item.
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:118
 #, js-format
-msgid "%d rule added."
-msgid_plural "%d rules added."
+msgctxt "list of items"
+msgid "%1$s and %2$s"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:152
+msgid "after the content"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:153
+msgid "after paragraph 1"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:154
+msgid "after paragraph 2"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:155
+msgid "after paragraph 3"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:156
+msgid "where [affiliate_disclosure] is typed"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/format.js:160
+msgid "in a widget"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/Blocks/notice/index.js:3
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/PricingLink.js:46
+#: src/Blocks/notice/LinkedRule.js:74
+#: src/Editor/sidebar/OverrideControls.js:51
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: build/admin/index.js:5
+#: src/Admin/app/components/UpgradePrompt.js:96
+msgid "Show a different disclosure on different posts, for example an Amazon notice on reviews only."
+msgstr ""
+
+#. translators: %s: number of posts, formatted (may end in +).
+#: build/admin/index.js:6
+#: src/Admin/app/components/UpgradePrompt.js:119
+#, js-format
+msgid "on %s post"
+msgid_plural "on %s posts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Tools/ui/ImportSection.js:308
+#. translators: %s: the rule's name.
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:131
+#, js-format
+msgid "You're using it for \"%s\""
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:150
+msgid "Your free plan includes 1 disclosure rule"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:158
+msgid "More placements are part of Premium"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:162
+msgid "The free plan shows a disclosure before or after the content."
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:169
+msgid "More post types per rule are part of Premium"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:173
+msgid "On the free plan each rule covers one post type."
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:180
+msgid "Exceptions are part of Premium"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:184
+msgid "On the free plan a rule shows on every post it matches."
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:191
+msgid "What Premium adds"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:54
+msgid "Unlimited rules, so each kind of post gets its own disclosure"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:61
+msgid "After paragraph 1–3 and shortcode placements"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:68
+msgid "More than one post type per rule"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:75
+msgid "Skip chosen posts, categories or tags"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:82
+msgid "Choose which rule wins when two match"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:262
+msgid "(what you tried)"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:273
+msgid "Your current rules keep working either way, even if Premium ends later."
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/UpgradePrompt.js:286
+msgid "Maybe later"
+msgstr ""
+
+#: build/admin/index.js:7
+#: build/admin/index.js:8
+#: src/Admin/app/components/UpgradePrompt.js:289
+#: src/Admin/app/screens/rules/notices.js:250
+msgid "See Premium plans"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/SaveBar.js:26
+msgid "Discard unsaved changes?"
+msgstr ""
+
+#: build/admin/index.js:7
+#: build/admin/index.js:16
+#: build/admin/index.js:105
+#: src/Admin/app/components/SaveBar.js:28
+#: src/Admin/app/screens/style/StyleScreen.js:227
+#: src/Admin/app/useUnsavedGuard.js:57
+msgid "Discard changes"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/SaveBar.js:69
+msgid "Save"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/components/SaveBar.js:93
+msgid "Discard"
+msgstr ""
+
+#: build/admin/index.js:7
+#: src/Admin/app/LoadState.js:90
+msgid "Couldn't load this page. Check your connection and try again."
+msgstr ""
+
+#: build/admin/index.js:7
+#: build/admin/index.js:14
+#: src/Admin/app/screens/rules/notices.js:166
+#: src/Admin/app/screens/rules/notices.js:535
+msgid "Notice dismissed."
+msgstr ""
+
+#. translators: %s: how many rules were set to Draft.
+#: build/admin/index.js:8
+#: src/Admin/app/screens/rules/notices.js:220
+#, js-format
+msgid "%s rule wasn't showing anywhere, so it's now Draft. Turn it on to use it."
+msgid_plural "%s rules weren't showing anywhere, so they're now Draft. Turn them on to use them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:8
+#: src/Admin/app/screens/rules/notices.js:230
+msgid "Show Draft rules"
+msgstr ""
+
+#: build/admin/index.js:8
+#: src/Admin/app/screens/rules/notices.js:244
+msgid "Your Premium plan has ended. Every rule keeps showing as it is. To change a rule that uses a Premium setting, pick a free option or renew."
+msgstr ""
+
+#. translators: %s: rule name.
+#: build/admin/index.js:9
+#: src/Admin/app/screens/rules/notices.js:264
+#, js-format
+msgid "Rule \"%s\" is set to specific posts, but none are picked, so it shows nowhere."
+msgstr ""
+
+#. translators: %s: rule name.
+#: build/admin/index.js:10
+#: src/Admin/app/screens/rules/notices.js:272
+#, js-format
+msgid "Rule \"%s\" is set to certain categories or tags, but none are picked, so it shows nowhere."
+msgstr ""
+
+#: build/admin/index.js:10
+#: src/Admin/app/screens/rules/notices.js:287
+msgid "Pick posts"
+msgstr ""
+
+#: build/admin/index.js:10
+#: src/Admin/app/screens/rules/notices.js:288
+msgid "Pick categories or tags"
+msgstr ""
+
+#. translators: %s: where the disclosure shows, for example "before the content".
+#: build/admin/index.js:11
+#: src/Admin/app/screens/rules/notices.js:415
+#, js-format
+msgid "Your disclosure is live. Readers now see it %s."
+msgstr ""
+
+#: build/admin/index.js:11
+#: src/Admin/app/screens/rules/notices.js:423
+msgid "Your disclosure is live. It shows on posts as you publish them."
+msgstr ""
+
+#. translators: 1: "4 posts", 2: where the disclosure shows, for example "before the content".
+#: build/admin/index.js:14
+#: src/Admin/app/screens/rules/notices.js:454
+#, js-format
+msgid "Your disclosure is live on %1$s. Readers now see it %2$s."
+msgstr ""
+
+#. translators: %s: the post's title.
+#: build/admin/index.js:15
+#: src/Admin/app/screens/rules/notices.js:553
+#, js-format
+msgid "View \"%s\""
+msgstr ""
+
+#: build/admin/index.js:15
+#: src/Admin/app/screens/rules/notices.js:562
+msgid "Change the style"
+msgstr ""
+
+#: build/admin/index.js:15
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:223
+#: src/Admin/app/useUnsavedGuard.js:42
+msgid "You have unsaved changes to the site style. If you leave now, they are lost."
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:16
+#: src/Admin/app/useUnsavedGuard.js:48
+#, js-format
+msgid "You have unsaved changes to \"%s\". If you leave now, they are lost."
+msgstr ""
+
+#: build/admin/index.js:16
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:222
+#: src/Admin/app/useUnsavedGuard.js:55
+msgid "Leave without saving?"
+msgstr ""
+
+#: build/admin/index.js:16
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:231
+#: src/Admin/app/useUnsavedGuard.js:61
+msgid "Keep editing"
+msgstr ""
+
+#: build/admin/index.js:16
+#: build/admin/index.js:20
+#: build/admin/index.js:25
+#: build/admin/index.js:92
+#: src/Admin/app/components/ChoiceTiles.js:192
+#: src/Admin/app/screens/editor/FieldError.js:20
+#: src/Admin/app/screens/editor/PlacementSection.js:257
+#: src/Admin/app/screens/rules/Setup.js:819
+msgid "Error:"
+msgstr ""
+
+#. translators: %s: a row name such as "Style".
+#: build/admin/index.js:17
+#: src/Admin/app/screens/editor/SummaryRow.js:67
+#, js-format
+msgid "Close %s"
+msgstr ""
+
+#. translators: %s: a row name such as "Style".
+#: build/admin/index.js:18
+#: src/Admin/app/screens/editor/SummaryRow.js:75
+#, js-format
+msgid "Change %s"
+msgstr ""
+
+#: build/admin/index.js:18
+#: src/Admin/app/screens/editor/SummaryRow.js:85
+msgid "Close"
+msgstr ""
+
+#: build/admin/index.js:18
+#: build/admin/index.js:122
+#: src/Admin/app/screens/editor/SummaryRow.js:86
+#: src/Admin/app/screens/tools/ImportReview.js:349
+msgid "Change"
+msgstr ""
+
+#: build/admin/index.js:18
+#: src/Admin/app/screens/editor/AdvancedRow.js:28
+msgid "Detected automatically"
+msgstr ""
+
+#. translators: %s: a CSS selector such as ".site-main .content".
+#: build/admin/index.js:19
+#: src/Admin/app/screens/editor/AdvancedRow.js:31
+#, js-format
+msgid "Content wrapper %s"
+msgstr ""
+
+#: build/admin/index.js:19
+#: src/Admin/app/screens/editor/AdvancedRow.js:37
+msgid "Advanced"
+msgstr ""
+
+#: build/admin/index.js:19
+#: src/Admin/app/screens/editor/AdvancedRow.js:44
+msgid "Theme content wrapper (developers)"
+msgstr ""
+
+#: build/admin/index.js:19
+#: src/Admin/app/screens/editor/AdvancedRow.js:58
+msgid "Most themes are detected automatically (.entry-content, .wp-block-post-content). Change this only if After paragraph disclosures land in the wrong place."
+msgstr ""
+
+#: build/admin/index.js:19
+#: build/admin/index.js:44
+#: src/Admin/app/components/LockedOption.js:24
+#: src/Admin/app/components/StatusLabel.js:16
+msgid "Premium"
+msgstr ""
+
+#. translators: %s: the name of a Premium option.
+#: build/admin/index.js:20
+#: build/admin/index.js:25
+#: src/Admin/app/components/LockedOption.js:54
+#: src/Admin/app/screens/editor/PlacementSection.js:66
+#, js-format
+msgid "%s, Premium"
+msgstr ""
+
+#: build/admin/index.js:20
+#: build/admin/index.js:23
+#: build/admin/index.js:24
+#: build/admin/index.js:25
+#: build/admin/index.js:80
+#: build/admin/index.js:93
+#: build/admin/index.js:124
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LockedOption.js:64
+#: src/Admin/app/screens/editor/ExceptionsRow.js:103
+#: src/Admin/app/screens/editor/PlacementSection.js:94
+#: src/Admin/app/screens/editor/PlacementSection.js:275
+#: src/Admin/app/screens/editor/ShowsOnSection.js:234
+#: src/Admin/app/screens/help/Guides.js:49
+#: src/Admin/app/screens/rules/RulesScreen.js:215
+#: src/Admin/app/screens/tools/ImportReview.js:464
+#: src/Editor/sidebar/OverrideControls.js:48
+msgid "See what Premium adds"
+msgstr ""
+
+#: build/admin/index.js:20
+#: src/Admin/app/components/TokenPicker.js:204
+msgid "Couldn't search. Type again to retry."
+msgstr ""
+
+#: build/admin/index.js:20
+#: src/Admin/app/components/TokenPicker.js:209
+msgid "No match."
+msgstr ""
+
+#: build/admin/index.js:20
+#: src/Admin/app/components/TokenPicker.js:240
+msgid "Added."
+msgstr ""
+
+#: build/admin/index.js:20
+#: src/Admin/app/components/TokenPicker.js:241
+msgid "Removed."
+msgstr ""
+
+#: build/admin/index.js:20
+#: src/Admin/app/components/TokenPicker.js:242
+msgid "Remove"
+msgstr ""
+
+#: build/admin/index.js:20
+#: src/Admin/app/components/TokenPicker.js:243
+msgid "Pick one of the suggestions."
+msgstr ""
+
+#. translators: 1: a name, 2: a detail in brackets, for example "Reviews (category)" or "All posts (12)".
+#: build/admin/index.js:21
+#: build/admin/index.js:92
+#: src/Admin/app/screens/editor/targets.js:85
+#: src/Admin/app/screens/rules/Setup.js:661
+#, js-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:72
+msgid "Posts"
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:73
+msgid "Pages"
+msgstr ""
+
+#: build/admin/index.js:23
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:264
+#: src/Admin/app/screens/editor/ShowsOnSection.js:256
+msgid "Add a category or tag…"
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:276
+msgid "Posts to show on"
+msgstr ""
+
+#: build/admin/index.js:23
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:229
+#: src/Admin/app/screens/editor/ShowsOnSection.js:280
+msgid "Add a post by title…"
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:300
+msgid "Type a name to search every category and tag of the chosen post types."
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:304
+msgid "Type a title to search the chosen post types."
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:348
+msgid "Which posts"
+msgstr ""
+
+#: build/admin/index.js:23
+#: build/admin/index.js:92
+#: src/Admin/app/screens/editor/ShowsOnSection.js:358
+#: src/Admin/app/screens/rules/Setup.js:702
+msgid "All posts"
+msgstr ""
+
+#: build/admin/index.js:23
+#: src/Admin/app/screens/editor/ShowsOnSection.js:362
+msgid "Posts in certain categories or tags"
+msgstr ""
+
+#. translators: %s: post titles or term names, for example "Desk setup 2026".
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:76
+#, js-format
+msgid "Except %s"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:79
+msgid "Except nothing yet"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:93
+msgid "Remove the exception"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:119
+msgid "Skip posts or categories"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:123
+msgid "Skip posts, categories or tags."
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:151
+#: src/Admin/app/screens/editor/ExceptionsRow.js:216
+msgid "Skip specific posts"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:155
+#: src/Admin/app/screens/editor/ExceptionsRow.js:251
+msgid "Skip categories or tags"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:209
+msgid "No exceptions"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:225
+msgid "Posts to skip"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:260
+msgid "Categories and tags to skip"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:289
+msgid "The disclosure does not show on the posts you pick."
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/ExceptionsRow.js:293
+msgid "The disclosure does not show on posts in the categories or tags you pick."
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/NameSection.js:26
+msgid "Rule name"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/NameSection.js:28
+msgid "e.g. All blog posts"
+msgstr ""
+
+#: build/admin/index.js:24
+#: src/Admin/app/screens/editor/NameSection.js:40
+msgid "e.g. All blog posts. Shown to you and to people who can edit posts, in the post editor."
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/editor/PlacementSection.js:116
+#: src/Admin/app/screens/editor/PlacementSection.js:120
+#: src/Admin/app/screens/editor/PlacementSection.js:124
+msgid "Place it next to the first product link in the post."
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/editor/PlacementSection.js:128
+msgid "Put it exactly where you type [affiliate_disclosure]."
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/editor/PlacementSection.js:195
+msgid "After paragraph 1, 2 or 3"
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/editor/PlacementSection.js:227
+msgid "Widget is no longer a placement. Existing widgets keep working; add the disclosure block to a widget area instead. Untick to remove it."
+msgstr ""
+
+#: build/admin/index.js:25
+#: build/admin/index.js:92
+#: build/editor/sidebar.js:7
+#: src/Admin/app/screens/editor/PlacementSection.js:244
+#: src/Admin/app/screens/rules/Setup.js:834
+#: src/Editor/sidebar/OverrideControls.js:328
+msgid "Where in the post"
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/editor/PlacementSection.js:247
+msgid "Pick at least one. A rule with no placement can't be saved."
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/rules/EmptyState.js:30
+msgid "This post contains affiliate links. We may earn a commission if you buy through them."
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/rules/EmptyState.js:141
+msgid "Your next post"
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/rules/EmptyState.js:173
+msgid "No disclosure yet"
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/rules/EmptyState.js:176
+msgid "Add one and it starts showing on your posts."
+msgstr ""
+
+#: build/admin/index.js:25
+#: build/admin/index.js:102
+#: build/admin/index.js:125
+#: src/Admin/app/App.js:46
+#: src/Admin/app/screens/rules/EmptyState.js:187
+#: src/Admin/app/screens/rules/RulesScreen.js:477
+msgid "Add rule"
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/rules/EmptyState.js:193
+msgid "Import an export file"
+msgstr ""
+
+#: build/admin/index.js:25
+#: src/Admin/app/screens/rules/EmptyState.js:202
+msgid "How it looks on a post"
+msgstr ""
+
+#: build/admin/index.js:25
+#: build/admin/index.js:85
+#: src/Admin/app/screens/editor/PreviewPanel.js:306
+#: src/Admin/app/screens/rules/Setup.js:268
+msgid "Preview of the post"
+msgstr ""
+
+#: build/admin/index.js:26
+#: src/Admin/app/screens/editor/PreviewPanel.js:377
+msgid "List them"
+msgstr ""
+
+#. translators: %s: number of further posts, formatted.
+#: build/admin/index.js:27
+#: build/admin/index.js:81
+#: src/Admin/app/screens/editor/PreviewPanel.js:388
+#: src/Admin/app/screens/rules/OverlapNotes.js:123
+#, js-format
+msgid "and %s more"
+msgstr ""
+
+#. translators: %s: a post's title.
+#: build/admin/index.js:28
+#: src/Admin/app/screens/editor/PreviewPanel.js:426
+#, js-format
+msgid "%s (not shown)"
+msgstr ""
+
+#: build/admin/index.js:28
+#: build/admin/index.js:86
+#: src/Admin/app/screens/editor/PreviewPanel.js:455
+#: src/Admin/app/screens/rules/Setup.js:352
+msgid "Couldn't count the posts."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:29
+#: src/Admin/app/screens/editor/PreviewPanel.js:462
+#, js-format
+msgid "Matches %s."
+msgstr ""
+
+#. translators: %s: number of further posts, formatted.
+#: build/admin/index.js:30
+#: src/Admin/app/screens/editor/PreviewPanel.js:469
+#, js-format
+msgid "It also matches %s more where an earlier rule is used for the same placement."
+msgstr ""
+
+#. translators: %s: "posts" or "pages".
+#: build/admin/index.js:31
+#: build/admin/index.js:86
+#: src/Admin/app/screens/editor/PreviewPanel.js:497
+#: src/Admin/app/screens/rules/Setup.js:328
+#, js-format
+msgid "No published %s yet. The disclosure shows on new ones as you publish them."
+msgstr ""
+
+#: build/admin/index.js:31
+#: src/Admin/app/screens/editor/PreviewPanel.js:523
+msgid "Preview"
+msgstr ""
+
+#: build/admin/index.js:31
+#: src/Admin/app/screens/editor/PreviewPanel.js:529
+#: src/Admin/app/screens/editor/PreviewPanel.js:543
+msgid "Preview on a matching post"
+msgstr ""
+
+#: build/admin/index.js:31
+#: src/Admin/app/screens/editor/PreviewPanel.js:558
+msgid "This rule doesn't show on this post."
+msgstr ""
+
+#: build/admin/index.js:31
+#: src/Admin/app/screens/editor/PreviewPanel.js:566
+msgid "Preview as it will look once you turn it on."
+msgstr ""
+
+#: build/admin/index.js:31
+#: src/Admin/app/screens/editor/PreviewPanel.js:575
+msgid "Couldn't load the preview. Your changes are still here."
+msgstr ""
+
+#. translators: %s: the post's title.
+#: build/admin/index.js:32
+#: src/Admin/app/screens/editor/PreviewPanel.js:595
+#, js-format
+msgid "View \"%s\" on the site"
+msgstr ""
+
+#: build/admin/index.js:32
+#: src/Admin/app/screens/editor/PreviewPanel.js:603
+msgid "Edit post"
+msgstr ""
+
+#: build/admin/index.js:32
+#: src/Admin/app/screens/editor/PreviewPanel.js:633
+msgid "Preview uses your theme's content width. The live site uses your theme's fonts."
+msgstr ""
+
+#. translators: 1: number of pages, formatted; 2: placements in words, for example "before the content".
+#: build/admin/index.js:33
+#: src/Admin/app/screens/rules/RowActions.js:93
+#, js-format
+msgid "Readers will see it on %1$s published page, %2$s."
+msgid_plural "Readers will see it on %1$s published pages, %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of posts, formatted; 2: placements in words, for example "before the content".
+#: build/admin/index.js:34
+#: src/Admin/app/screens/rules/RowActions.js:105
+#, js-format
+msgid "Readers will see it on %1$s published post, %2$s."
+msgid_plural "Readers will see it on %1$s published posts, %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:34
+#: src/Admin/app/screens/rules/RowActions.js:148
+msgid "Readers won't see it on any published page yet."
+msgstr ""
+
+#: build/admin/index.js:34
+#: src/Admin/app/screens/rules/RowActions.js:152
+msgid "Readers won't see it on any published post yet."
+msgstr ""
+
+#. translators: %s: placements in words, for example "before the content".
+#: build/admin/index.js:35
+#: src/Admin/app/screens/rules/RowActions.js:161
+#, js-format
+msgid "No published pages match it yet. It shows %s on matching ones as you publish them."
+msgstr ""
+
+#. translators: %s: placements in words, for example "before the content".
+#: build/admin/index.js:36
+#: src/Admin/app/screens/rules/RowActions.js:172
+#, js-format
+msgid "No published posts match it yet. It shows %s on matching ones as you publish them."
+msgstr ""
+
+#. translators: %s: where the shortcode is typed, in words.
+#: build/admin/index.js:37
+#: src/Admin/app/screens/rules/RowActions.js:137
+#, js-format
+msgid "Readers will see it %s."
+msgstr ""
+
+#. translators: 1: placement in words, 2: number of posts, 3: the earlier rule names, quoted.
+#: build/admin/index.js:38
+#: src/Admin/app/screens/rules/RowActions.js:186
+#, js-format
+msgid "An earlier rule is used %1$s on %2$s (%3$s)."
+msgid_plural "Earlier rules are used %1$s on %2$s (%3$s)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts, formatted.
+#: build/admin/index.js:39
+#: src/Admin/app/screens/rules/RowActions.js:204
+#, js-format
+msgid "%s more matching post has its own disclosure block, so the rule won't show there."
+msgid_plural "%s more matching posts have their own disclosure block, so the rule won't show there."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:40
+#: src/Admin/app/screens/rules/RowActions.js:228
+#, js-format
+msgid "Readers stop seeing it on %s right away. You can turn it back on any time."
+msgstr ""
+
+#: build/admin/index.js:40
+#: src/Admin/app/screens/rules/RowActions.js:236
+msgid "It doesn't show on any page now. You can turn it back on any time."
+msgstr ""
+
+#: build/admin/index.js:40
+#: src/Admin/app/screens/rules/RowActions.js:241
+msgid "It doesn't show on any post now. You can turn it back on any time."
+msgstr ""
+
+#. translators: %s: number of pages, for example "3 pages".
+#: build/admin/index.js:41
+#: src/Admin/app/screens/rules/RowActions.js:263
+#, js-format
+msgid "It shows on %s. Those pages lose this disclosure right away."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:42
+#: src/Admin/app/screens/rules/RowActions.js:271
+#, js-format
+msgid "It shows on %s. Those posts lose this disclosure right away."
+msgstr ""
+
+#: build/admin/index.js:42
+#: src/Admin/app/screens/rules/RowActions.js:279
+msgid "This can't be undone."
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:44
+#: src/Admin/app/screens/rules/RowActions.js:603
+#, js-format
+msgid "More actions for \"%s\""
+msgstr ""
+
+#: build/admin/index.js:44
+#: build/admin/index.js:46
+#: build/admin/index.js:69
+#: build/admin/index.js:98
+#: src/Admin/app/screens/editor/statusActions.js:169
+#: src/Admin/app/screens/editor/StatusRow.js:85
+#: src/Admin/app/screens/rules/RowActions.js:478
+#: src/Admin/app/screens/rules/RowActions.js:616
+msgid "Turn off"
+msgstr ""
+
+#: build/admin/index.js:44
+#: build/admin/index.js:46
+#: build/admin/index.js:66
+#: build/admin/index.js:91
+#: build/admin/index.js:95
+#: src/Admin/app/screens/editor/statusActions.js:77
+#: src/Admin/app/screens/editor/StatusRow.js:86
+#: src/Admin/app/screens/rules/RowActions.js:388
+#: src/Admin/app/screens/rules/RowActions.js:620
+#: src/Admin/app/screens/rules/Setup.js:652
+msgid "Turn on"
+msgstr ""
+
+#: build/admin/index.js:44
+#: src/Admin/app/screens/rules/RowActions.js:624
+msgid "Duplicate"
+msgstr ""
+
+#: build/admin/index.js:44
+#: src/Admin/app/screens/rules/RowActions.js:630
+msgid "Delete"
+msgstr ""
+
+#: build/admin/index.js:44
+#: build/admin/index.js:116
+#: src/Admin/app/components/StatusLabel.js:17
+#: src/Admin/app/screens/tools/ImportReview.js:169
+msgid "New"
+msgstr ""
+
+#: build/admin/index.js:44
+#: build/admin/index.js:116
+#: src/Admin/app/components/StatusLabel.js:18
+#: src/Admin/app/screens/tools/ImportReview.js:181
+msgid "Changed"
+msgstr ""
+
+#: build/admin/index.js:44
+#: build/admin/index.js:116
+#: src/Admin/app/components/StatusLabel.js:19
+#: src/Admin/app/screens/tools/ImportReview.js:202
+msgid "Removed"
+msgstr ""
+
+#: build/admin/index.js:44
+#: src/Admin/app/screens/editor/StatusRow.js:29
+msgid "New rules start as Draft. Nothing shows until you turn it on."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:45
+#: src/Admin/app/screens/editor/StatusRow.js:43
+#, js-format
+msgid "Shows on %s"
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:46
+#: src/Admin/app/screens/editor/StatusRow.js:49
+#, js-format
+msgid "Draft: would show on %s"
+msgstr ""
+
+#: build/admin/index.js:46
+#: build/admin/index.js:83
+#: src/Admin/app/screens/editor/StatusRow.js:37
+#: src/Admin/app/screens/rules/UsedOnCell.js:169
+msgid "Count not ready yet"
+msgstr ""
+
+#: build/admin/index.js:46
+#: build/admin/index.js:83
+#: src/Admin/app/screens/editor/StatusRow.js:38
+#: src/Admin/app/screens/rules/UsedOnCell.js:156
+msgid "Counting posts…"
+msgstr ""
+
+#: build/admin/index.js:46
+#: src/Admin/app/screens/style/ContrastCheck.js:160
+msgid "Match theme is built from your theme's text colour, so its contrast is your theme's."
+msgstr ""
+
+#: build/admin/index.js:46
+#: src/Admin/app/screens/style/ContrastCheck.js:165
+msgid "No style: the disclosure uses your theme's own text colours."
+msgstr ""
+
+#. translators: The bold lead word of the contrast verdict when the text contrast is too low.
+#: build/admin/index.js:48
+#: src/Admin/app/screens/style/ContrastCheck.js:177
+msgid "Low contrast."
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 4.52.
+#: build/admin/index.js:49
+#: src/Admin/app/screens/style/ContrastCheck.js:180
+#, js-format
+msgid "Text contrast is %s:1. Aim for at least 4.5:1 so every reader can read it."
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 4.52.
+#: build/admin/index.js:50
+#: src/Admin/app/screens/style/ContrastCheck.js:190
+#, js-format
+msgid "Link contrast is %s:1. Aim for at least 4.5:1."
+msgstr ""
+
+#. translators: The bold lead word of the contrast verdict when the text contrast is enough.
+#: build/admin/index.js:52
+#: src/Admin/app/screens/style/ContrastCheck.js:199
+msgid "Passes."
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 4.52.
+#: build/admin/index.js:53
+#: src/Admin/app/screens/style/ContrastCheck.js:202
+#, js-format
+msgid "Text contrast is %s:1. That passes (4.5:1 needed)."
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 4.52.
+#: build/admin/index.js:54
+#: src/Admin/app/screens/style/ContrastCheck.js:216
+#, js-format
+msgid "Text on background: %s:1 (4.5:1 needed)"
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 4.52.
+#: build/admin/index.js:55
+#: src/Admin/app/screens/style/ContrastCheck.js:230
+#, js-format
+msgid "Links on background: %s:1 (4.5:1 needed; links are underlined)"
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 3.2.
+#: build/admin/index.js:56
+#: src/Admin/app/screens/style/ContrastCheck.js:245
+#, js-format
+msgid "Border against the page: %s:1 (3:1 needed)"
+msgstr ""
+
+#. translators: %s: a contrast ratio such as 3.2.
+#: build/admin/index.js:57
+#: src/Admin/app/screens/style/ContrastCheck.js:253
+#, js-format
+msgid "Border against the page: %s:1 (the fill sets it apart, so the border is decorative)"
+msgstr ""
+
+#. translators: %s: a field label such as "Background".
+#: build/admin/index.js:58
+#: build/admin/index.js:103
+#: src/Admin/app/screens/editor/StyleRow.js:122
+#: src/Admin/app/screens/style/ColoursSection.js:120
+#, js-format
+msgid "%s: pick a colour"
+msgstr ""
+
+#. translators: %s: a style name such as "Soft".
+#: build/admin/index.js:59
+#: src/Admin/app/screens/editor/StyleRow.js:161
+#, js-format
+msgid "Site default (%s)"
+msgstr ""
+
+#: build/admin/index.js:59
+#: src/Admin/app/screens/editor/StyleRow.js:164
+msgid "Site default"
+msgstr ""
+
+#. translators: %s: a style name such as "Soft".
+#: build/admin/index.js:60
+#: src/Admin/app/screens/editor/StyleRow.js:169
+#, js-format
+msgid "Own style (%s)"
+msgstr ""
+
+#: build/admin/index.js:60
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/StyleRow.js:203
+#: src/Admin/app/screens/style/PresetTiles.js:92
+msgid "No style (as in 1.4)"
+msgstr ""
+
+#. translators: %s: a style name such as "Soft".
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/StyleRow.js:224
+#, js-format
+msgid "Currently %s."
+msgstr ""
+
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/StyleRow.js:228
+msgid "Changing the site style changes this rule too."
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/admin/index.js:80
+#: src/Admin/app/screens/editor/StyleRow.js:234
+#: src/Admin/app/screens/help/guides.js:149
+msgid "Open Style"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/StyleRow.js:257
+#: src/Admin/app/screens/style/RulesUsing.js:138
+msgid "Use the site style"
+msgstr ""
+
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/StyleRow.js:265
+msgid "Give this rule its own style"
+msgstr ""
+
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/StyleRow.js:297
+msgid "Background colour"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:158
+msgid "Use a link that starts with https://, http://, / or mailto:."
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:194
+msgid "(no title)"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:99
+msgid "Page"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:102
+msgid "Post"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:205
+msgid "Results found. Use the up and down arrow keys to choose one."
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:209
+#: src/Admin/app/components/LinkInserter.js:378
+msgid "No pages or posts found."
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:287
+msgid "Add a link"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:295
+msgid "Link text"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:306
+msgid "Link to"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:324
+msgid "Search pages and posts, or paste a URL"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:342
+msgid "Pages and posts"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:385
+msgid "Pick a page or post, or enter a link that starts with https://, / or mailto:."
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:406
+msgid "Insert link"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:508
+msgid "Add link"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/editor/sidebar.js:5
+#: src/Admin/app/components/LinkInserter.js:496
+msgid "Link added."
+msgstr ""
+
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/TextSection.js:36
+msgid "Insert FTC text"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/Blocks/notice/index.js:3
+#: src/Admin/app/screens/editor/TextSection.js:37
+#: src/Blocks/notice/editorData.js:217
+msgid "General FTC"
+msgstr ""
+
+#: build/admin/index.js:61
+#: src/Admin/app/screens/editor/TextSection.js:41
+msgid "Insert Amazon text"
+msgstr ""
+
+#: build/admin/index.js:61
+#: build/admin/index.js:92
+#: src/Admin/app/screens/editor/TextSection.js:110
+#: src/Admin/app/screens/rules/Setup.js:746
+msgid "What it says"
+msgstr ""
+
+#. translators: %s: template name, "General FTC" or "Amazon Associates".
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:86
+#, js-format
+msgid "Replaced the text with the %s template."
+msgstr ""
+
+#: build/admin/index.js:62
+#: build/admin/index.js:114
+#: build/Blocks/notice/index.js:3
+#: build/editor/sidebar.js:7
+#: src/Admin/app/screens/editor/TextSection.js:94
+#: src/Admin/app/screens/tools/BackupCard.js:179
+#: src/Blocks/notice/useRules.js:148
+#: src/Editor/sidebar/OverrideControls.js:225
+msgid "Undo"
+msgstr ""
+
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:98
+msgid "Text restored."
+msgstr ""
+
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:124
+msgid "Replaces the text below. You can undo it."
+msgstr ""
+
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:151
+msgid "Readers see this exactly as written. Use Add link for a link; HTML works too."
+msgstr ""
+
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:173
+msgid "Shown in bold before the text, and used as its name for screen readers."
+msgstr ""
+
+#: build/admin/index.js:62
+#: src/Admin/app/screens/editor/TextSection.js:177
+msgid "Shown in bold before the text once Accessible markup is on. Your site still prints the 1.4 markup."
+msgstr ""
+
+#. translators: %s: placement names, for example "After paragraph 1 and Shortcode only".
+#: build/admin/index.js:64
+#: src/Admin/app/screens/editor/useRuleDraft.js:317
+#, js-format
+msgid "%s are Premium placements. Choose Before or After the content to save on the free plan."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:436
+#, js-format
+msgid "Saved. Shows on %s."
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:439
+msgid "Saved."
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:441
+msgid "Saved as Draft. It doesn't show anywhere until you turn it on."
+msgstr ""
+
+#: build/admin/index.js:65
+#: build/admin/index.js:109
+#: src/Admin/app/screens/editor/useRuleDraft.js:754
+#: src/Admin/app/screens/style/StyleScreen.js:371
+msgid "Changes discarded."
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:761
+msgid "Saving…"
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:763
+msgid "Couldn't save. Fix the fields marked below; your changes are still here."
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:769
+msgid "Couldn't save. Your changes are still here."
+msgstr ""
+
+#: build/admin/index.js:65
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/useRuleDraft.js:781
+#: src/Admin/app/screens/style/StyleScreen.js:510
+msgid "Unsaved changes"
+msgstr ""
+
+#: build/admin/index.js:65
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/useRuleDraft.js:784
+#: src/Admin/app/screens/style/StyleScreen.js:378
+#: src/Admin/app/screens/style/StyleScreen.js:507
+msgid "All changes saved."
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:775
+msgid "Not saved yet. New rules start as Draft."
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:787
+msgid "Save draft"
+msgstr ""
+
+#: build/admin/index.js:65
+#: src/Admin/app/screens/editor/useRuleDraft.js:791
+msgid "Save and update live"
+msgstr ""
+
+#: build/admin/index.js:65
+#: build/admin/index.js:105
+#: src/Admin/app/screens/editor/useRuleDraft.js:792
+#: src/Admin/app/screens/style/StyleScreen.js:623
+msgid "Save changes"
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:66
+#: build/admin/index.js:95
+#: src/Admin/app/screens/editor/statusActions.js:72
+#: src/Admin/app/screens/rules/RowActions.js:385
+#, js-format
+msgid "Turn on \"%s\"?"
+msgstr ""
+
+#: build/admin/index.js:66
+#: src/Admin/app/screens/editor/statusActions.js:76
+msgid "Save and turn on"
+msgstr ""
+
+#: build/admin/index.js:66
+#: src/Admin/app/screens/editor/statusActions.js:98
+msgid "Your unsaved edits are saved too."
+msgstr ""
+
+#: build/admin/index.js:66
+#: src/Admin/app/screens/editor/statusActions.js:91
+msgid "The new rule is saved too."
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:67
+#: build/admin/index.js:96
+#: src/Admin/app/screens/editor/statusActions.js:131
+#: src/Admin/app/screens/rules/RowActions.js:440
+#, js-format
+msgid "\"%s\" is live."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:68
+#: build/admin/index.js:97
+#: src/Admin/app/screens/editor/statusActions.js:139
+#: src/Admin/app/screens/rules/RowActions.js:448
+#, js-format
+msgid "Shows on %s."
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:69
+#: build/admin/index.js:98
+#: src/Admin/app/screens/editor/statusActions.js:156
+#: src/Admin/app/screens/rules/RowActions.js:465
+#, js-format
+msgid "Turn off \"%s\"?"
+msgstr ""
+
+#: build/admin/index.js:69
+#: src/Admin/app/screens/editor/statusActions.js:42
+msgid "Turned off. It doesn't show anywhere until you turn it on."
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:70
+#: build/admin/index.js:99
+#: src/Admin/app/screens/editor/statusActions.js:189
+#: src/Admin/app/screens/rules/RowActions.js:495
+#, js-format
+msgid "\"%s\" is off. It no longer shows anywhere."
+msgstr ""
+
+#: build/admin/index.js:70
+#: src/Admin/app/screens/editor/fields.js:155
+msgid "New disclosure rule"
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:136
+#, js-format
+msgid "Your changes to \"%s\" since the last save are lost."
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:142
+msgid "Your changes to this rule are lost."
+msgstr ""
+
+#: build/admin/index.js:71
+#: build/admin/index.js:125
+#: build/Blocks/notice/index.js:3
+#: src/Admin/app/App.js:45
+#: src/Admin/app/screens/editor/EditorScreen.js:176
+#: src/Blocks/notice/LinkedRule.js:71
+msgid "Edit rule"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:178
+msgid "What readers see, where in the post, and which posts it shows on. Nothing changes on the site until you save."
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:193
+msgid "New rule"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:211
+msgid "Couldn't load this rule. Check your connection and try again."
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:344
+msgid "Rule not found"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:359
+msgid "Back to Disclosure rules"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/editor/EditorScreen.js:366
+msgid "This rule doesn't exist or is in the Trash."
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:82
+msgid "draft"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:83
+msgid "private"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:84
+msgid "in the Trash"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:85
+msgid "pending"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:86
+msgid "scheduled"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:192
+msgid "What the plugin checked"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:209
+msgid "What you can do"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:230
+msgid "Open in the editor"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:242
+msgid "View the post (opens in a new tab)"
+msgstr ""
+
+#: build/admin/index.js:71
+#: src/Admin/app/screens/help/Checker.js:247
+msgid "View the post"
+msgstr ""
+
+#. translators: %d: number of posts that match the search.
+#: build/admin/index.js:73
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/Checker.js:400
+#: src/Admin/app/screens/help/Checker.js:599
+#, js-format
+msgid "%d post matches."
+msgid_plural "%d posts match."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: what was searched for.
+#: build/admin/index.js:74
+#: build/admin/index.js:76
+#: src/Admin/app/screens/help/Checker.js:410
+#: src/Admin/app/screens/help/Checker.js:586
+#, js-format
+msgid "No post matches \"%s\"."
+msgstr ""
+
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:445
+msgid "Choose a post…"
+msgstr ""
+
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:467
+msgid "Checking the post…"
+msgstr ""
+
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:489
+msgid "That post doesn't exist."
+msgstr ""
+
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:493
+msgid "Couldn't check this post. Nothing on your site changed."
+msgstr ""
+
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:506
+msgid "Pick a post to see which disclosure shows on it, and why. It checks the rules, any disclosure block, and the post's own settings."
+msgstr ""
+
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:525
+msgid "Post title or address"
+msgstr ""
+
+#. translators: Placeholder of the checker search: an example post title and an example address.
+#: build/admin/index.js:74
+#: src/Admin/app/screens/help/Checker.js:531
+msgid "e.g. How we test, or https://example.com/how-we-test/"
+msgstr ""
+
+#. translators: Placeholder of the checker search: an example post title and an example address.
+#: build/admin/index.js:75
+#: src/Admin/app/screens/help/Checker.js:546
+msgid "Check"
+msgstr ""
+
+#: build/admin/index.js:75
+#: src/Admin/app/screens/help/Checker.js:551
+msgid "Or pick a post"
+msgstr ""
+
+#: build/admin/index.js:75
+#: src/Admin/app/screens/help/Checker.js:576
+msgid "Couldn't search your posts. Try again, or pick a post from the list."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:15
+msgid "Why doesn't my disclosure show on a post?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:20
+msgid "Use the checker on this page: pick the post and it lists every reason, with a link to fix each one. The editor sidebar shows the same answer while you edit."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:29
+msgid "Is the shortcode free?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/faq.js:31
+#: src/Admin/app/screens/help/guides.js:204
+msgid "No. [affiliate_disclosure] and [wpadc] are a Premium placement. On the free plan, place a disclosure by hand with the WP Affiliate Disclosure block, which is free."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:40
+msgid "A post has the block and also matches a rule. Which one shows?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:45
+msgid "The block. While a post has a disclosure block with text, no automatic disclosure is added to it, at any placement."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:54
+msgid "I added the block, but the automatic disclosure still shows."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:59
+msgid "The block is empty, or it is hidden. An empty block does not count, and a block hidden on some screens counts as absent, so the automatic disclosure shows too. The chip under the block in the editor says which."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:68
+msgid "Two rules match the same post. Which one is used?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:73
+msgid "Rules are checked top to bottom. For each placement, the first rule that matches is used, and the others are not. A rule after paragraph 2 and a rule before the content can both show."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:82
+msgid "Does turning off the automatic disclosure for a post remove the block too?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:87
+msgid "No. It removes only the automatic disclosure. A disclosure block in the post still shows. Remove the block in the editor if you want no disclosure at all."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:96
+msgid "What happens if Premium ends?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:98
+msgid "Every rule keeps showing as it is, including Premium placements. You cannot save a new Premium setting until you pick a free option or renew."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:107
+msgid "Can I still use the WP Affiliate Disclosure widget?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:112
+msgid "A widget that is already in place keeps working. For a new one, add the WP Affiliate Disclosure block to a widget area instead."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:121
+msgid "Does it work on WordPress below 6.6?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:126
+msgid "Your disclosures still show. To manage rules, and to use the block, the post sidebar and Tools, update WordPress to 6.6 or later. Until you update, a post with a disclosure block shows the block's saved text and no automatic disclosure."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:135
+msgid "Is the disclosure accessible?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:137
+msgid "With Accessible markup on, each disclosure is a note with a visible \"Affiliate disclosure:\" label, full-size text and underlined links. New sites start with it on; upgraded sites turn it on in Style."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:146
+msgid "Does a Draft rule show anywhere?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:151
+msgid "No. A rule shows only once you turn it on. Turning a rule off makes it a Draft again; nothing is deleted."
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:160
+msgid "How do I link to my full disclosure page?"
+msgstr ""
+
+#: build/admin/index.js:77
+#: src/Admin/app/screens/help/faq.js:165
+msgid "Open the rule and use Add link under its Disclosure text: pick your disclosure page and choose the words to link. In a disclosure block, select the words and use the block's link button. The link shows wherever the rule shows."
+msgstr ""
+
+#. translators: %d: number of FAQ questions that match the search.
+#: build/admin/index.js:78
+#: src/Admin/app/screens/help/Faq.js:54
+#, js-format
+msgid "%d question matches."
+msgid_plural "%d questions match."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:78
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Faq.js:62
+#: src/Admin/app/screens/help/Faq.js:124
+msgid "No question matches."
+msgstr ""
+
+#: build/admin/index.js:78
+#: src/Admin/app/screens/help/Faq.js:88
+msgid "Search the FAQ"
+msgstr ""
+
+#. translators: 1: number of FAQ questions that match the search, 2: number of FAQ questions.
+#: build/admin/index.js:79
+#: src/Admin/app/screens/help/Faq.js:102
+#, js-format
+msgid "%1$d of %2$d questions match."
+msgid_plural "%1$d of %2$d questions match."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of FAQ questions.
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Faq.js:113
+#, js-format
+msgid "%d question."
+msgid_plural "%d questions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Faq.js:126
+msgid "Try the checker for a specific post."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Faq.js:158
+msgid "Open the checker"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:20
+msgid "Add your first disclosure"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:23
+msgid "Open Disclosure rules. On a new site it starts with a short setup."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:27
+msgid "Pick the text, where in the post it goes, and which posts it shows on. The preview shows a real post."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:31
+msgid "Choose Save draft to keep working, or Turn on to show it. A new rule starts as a Draft and shows nowhere until you turn it on. Once it is live, Save and update live applies your changes to the site."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:40
+msgid "The new rule screen: Disclosure rules in the menu, the text and placement fields, the preview, and the Turn on and Save draft buttons. Numbers 1 to 3 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:47
+#: src/Admin/app/screens/help/guides.js:219
+#: src/Admin/app/screens/help/guides.js:250
+msgid "Open Disclosure rules"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:52
+msgid "Place one by hand with the block"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:58
+msgid "In the post editor, add the \"WP Affiliate Disclosure\" block where you want it, or insert the FTC or Amazon pattern."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:62
+msgid "Type the text in the block. While it has text, the automatic disclosure is not added to that post."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:66
+msgid "An empty block does not count: the automatic disclosure keeps showing until you type something."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:75
+msgid "The post editor with the WP Affiliate Disclosure block in the inserter and a disclosure block in the post. Numbers 1 and 2 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:82
+#: src/Admin/app/screens/help/guides.js:117
+msgid "Open Posts"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:87
+msgid "Change it or turn it off for one post"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:93
+msgid "In the post editor, open the WP Affiliate Disclosure panel in the sidebar. It says what shows on the post and why."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:97
+msgid "Choose Customize for this post. You can change the text, the placement or the style for this post only."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:101
+msgid "\"Don't add the automatic disclosure to this post\" removes only the automatic one. A disclosure block in the post still shows."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:110
+msgid "The post editor with the WP Affiliate Disclosure panel in the sidebar and its override options. Numbers 1 to 3 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:122
+msgid "Choose the look"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:125
+msgid "Open Style to set the site style. Every rule uses it unless the rule has its own."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:129
+msgid "The contrast check warns when the text is hard to read. Choose Save changes to keep your choice."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:133
+msgid "Sites upgraded from 1.4 keep the old markup until they turn on Accessible markup there."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:142
+msgid "The Style screen: the site style choices, the contrast check and the Accessible markup switch. Numbers 1 to 3 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:154
+msgid "Show it in a sidebar or footer"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:160
+msgid "Add the WP Affiliate Disclosure block to a widget area: Appearance › Widgets, or the Site Editor for block themes."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:164
+msgid "A widget that is already in place keeps working."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:173
+msgid "The Site Editor showing a footer with a disclosure block. Number 1 marks the step above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:180
+msgid "Open Appearance"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:185
+msgid "Place it exactly with the shortcode"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:191
+msgid "Type [affiliate_disclosure] in the post content where the disclosure should show."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:195
+msgid "Add rule=\"ID\" to use one rule's text, for example [affiliate_disclosure rule=\"12\"]."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:199
+msgid "Use rule, not id, to pick a rule: id=\"12\" only sets the HTML id of the box, as it did in version 1.4."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:212
+msgid "The post editor with a Shortcode block that holds [affiliate_disclosure rule=\"609\"]. Numbers 1 and 2 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:224
+msgid "Show different disclosures on different posts"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:230
+msgid "Add a rule for each case, for example an Amazon notice on reviews only."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:234
+msgid "Rules are checked top to bottom. For each placement, the first rule that matches a post is used. Drag rules to change the order."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:243
+msgid "The Disclosure rules table with three rules in order. Numbers 1 and 2 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:255
+msgid "Copy your setup to another site"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:261
+msgid "Tools › Export saves your rules and style in one file."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:265
+msgid "Tools › Import shows what would be added, changed and removed before anything changes."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:269
+msgid "Replace saves your current rules as a backup first. Restore brings them back."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:278
+msgid "The Tools screen with Export, Import and Last backup. Numbers 1 to 3 mark the steps above."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/guides.js:285
+msgid "Open Tools"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Guides.js:100
+msgid "Enlarge screenshot"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Guides.js:177
+msgid "Short answers for the things the screens can't say in place."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/Guides.js:205
+msgid ", Premium"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:15
+msgid "One admin app for rules, Style, Tools and Help, with a first-run setup that ends with Turn on."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:19
+msgid "Style: one site style for every rule, with a contrast check and Accessible markup."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:23
+msgid "The block is edited in place, and the post sidebar says what shows on the post and why."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:27
+msgid "Tools reviews an import (what it adds, changes and removes) before anything changes, and keeps your last backup with Restore."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:31
+msgid "Fixed: an exclusion now removes only its own rule. It no longer clears a disclosure that an earlier rule produced."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:35
+msgid "You need WordPress 6.6 or later to manage rules. Your disclosures keep showing on older versions."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:44
+msgid "The WP Affiliate Disclosure block for the block editor."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:48
+msgid "A post sidebar panel with settings for one post: turn the automatic disclosure off, or change its text, placement or style."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:52
+msgid "Patterns for the block."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:53
+msgid "Tools: export your rules to a file and import them with Merge or Replace. Replace keeps a backup."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/WhatsNew.js:62
+msgid "Rule priority, after-paragraph placements and the shortcode (Premium)."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/HelpScreen.js:96
+msgid "Guides, a checker that says why a disclosure does or doesn't show, and answers."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/HelpScreen.js:104
+msgid "Help sections"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/HelpScreen.js:26
+msgid "Guides"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/HelpScreen.js:29
+msgid "Why isn't it showing?"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/HelpScreen.js:31
+msgid "FAQ"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/help/HelpScreen.js:32
+msgid "What's new"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:70
+msgid "Thanks. You can change this under Account."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:77
+msgid "Dismissed. We won't ask again."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:90
+msgid "Usage data"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:100
+msgid "Help improve WP Affiliate Disclosure."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:105
+msgid "Share which WordPress and PHP versions you use and which features you turn on, through Freemius. No post content and nothing about your readers."
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:118
+msgid "Allow and continue"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OptInPrompt.js:127
+msgid "Not now: dismiss the usage data prompt"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OverlapNotes.js:90
+msgid "Show these posts"
+msgstr ""
+
+#: build/admin/index.js:80
+#: src/Admin/app/screens/rules/OverlapNotes.js:97
+msgid "Couldn't load the post titles. Close this and open it again to retry."
+msgstr ""
+
+#: build/admin/index.js:81
+#: src/Admin/app/screens/rules/ReorderControls.js:291
+msgid "Drag, or use the arrows"
+msgstr ""
+
+#: build/admin/index.js:81
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/ReorderControls.js:338
+#: src/Admin/app/screens/rules/RuleCards.js:99
+msgid "Position"
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:82
+#: src/Admin/app/screens/rules/ReorderControls.js:350
+#, js-format
+msgid "Move \"%s\" up"
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:83
+#: src/Admin/app/screens/rules/ReorderControls.js:363
+#, js-format
+msgid "Move \"%s\" down"
+msgstr ""
+
+#: build/admin/index.js:83
+#: src/Admin/app/screens/rules/UsedOnCell.js:131
+msgid "Not showing on posts by itself"
+msgstr ""
+
+#: build/admin/index.js:83
+#: src/Admin/app/screens/rules/UsedOnCell.js:139
+msgid "No placement"
+msgstr ""
+
+#: build/admin/index.js:83
+#: src/Admin/app/screens/rules/UsedOnCell.js:150
+#: src/Admin/app/screens/rules/UsedOnCell.js:193
+msgid "Not showing"
+msgstr ""
+
+#: build/admin/index.js:83
+#: src/Admin/app/screens/rules/UsedOnCell.js:166
+msgid "No count yet"
+msgstr ""
+
+#. translators: %s: number of posts the rule would show on, formatted.
+#: build/admin/index.js:84
+#: src/Admin/app/screens/rules/UsedOnCell.js:199
+#, js-format
+msgid "%s when on"
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/UsedOnCell.js:212
+#, js-format
+msgid "View an example post for \"%s\""
+msgstr ""
+
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/UsedOnCell.js:219
+msgid "View an example"
+msgstr ""
+
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/UsedOnCell.js:225
+msgid "Updating…"
+msgstr ""
+
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/UsedOnCell.js:230
+msgid "Count may be out of date"
+msgstr ""
+
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/RuleCards.js:45
+#: src/Admin/app/screens/rules/RulesTable.js:75
+msgid "Disclosure rules, in the order they are checked"
+msgstr ""
+
+#: build/admin/index.js:85
+#: build/admin/index.js:122
+#: build/Blocks/notice/index.js:2
+#: build/editor/sidebar.js:5
+#: src/Admin/app/screens/rules/RulesTable.js:88
+#: src/Admin/app/screens/rules/RulesTable.js:144
+#: src/Admin/app/screens/tools/ImportReview.js:346
+#: src/Blocks/notice/editorData.js:166
+#: src/Editor/sidebar/StatusCard.js:202
+msgid "Rule"
+msgstr ""
+
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/RuleCards.js:78
+#: src/Admin/app/screens/rules/RulesTable.js:94
+#: src/Admin/app/screens/rules/RulesTable.js:164
+msgid "Used on"
+msgstr ""
+
+#: build/admin/index.js:85
+#: src/Admin/app/screens/rules/RulesTable.js:101
+#: src/Admin/app/screens/rules/RulesTable.js:189
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: number of pages, formatted.
+#: build/admin/index.js:87
+#: src/Admin/app/screens/rules/Setup.js:103
+#, js-format
+msgid "Will show on %s published page"
+msgid_plural "Will show on %s published pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts, formatted.
+#: build/admin/index.js:88
+#: src/Admin/app/screens/rules/Setup.js:114
+#, js-format
+msgid "Will show on %s published post"
+msgid_plural "Will show on %s published posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:88
+#: src/Admin/app/screens/rules/Setup.js:363
+#: src/Admin/app/screens/rules/Setup.js:369
+#: src/Admin/app/screens/rules/Setup.js:378
+msgid "Live preview"
+msgstr ""
+
+#: build/admin/index.js:88
+#: src/Admin/app/screens/rules/Setup.js:391
+msgid "Couldn't load the preview. You can still turn it on."
+msgstr ""
+
+#. translators: %s: how many posts, for example "4 posts".
+#: build/admin/index.js:89
+#: src/Admin/app/screens/rules/Setup.js:649
+#, js-format
+msgid "Turn on for %s"
+msgstr ""
+
+#: build/admin/index.js:92
+#: build/admin/index.js:125
+#: src/Admin/app/screens/rules/Setup.js:671
+#: src/Admin/app/screens/rules/Setup.js:761
+#: src/Admin/app/screens/tools/ImportCard.js:480
+msgid "Recommended"
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:672
+msgid "Readers see it before any affiliate link."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:680
+msgid "Easy to miss if links appear early."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:688
+msgid "Right next to your first product mention."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:709
+msgid "All pages"
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:724
+msgid "Add your affiliate disclosure"
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:730
+msgid "About a minute. You can change everything later."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:752
+msgid "Starting text"
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:775
+msgid "Write my own"
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:808
+msgid "Readers see this exactly as written. Links and bold work."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:858
+msgid "You can narrow this to categories, tags or single posts later."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:896
+msgid "Couldn't turn it on. Your answers are still here."
+msgstr ""
+
+#: build/admin/index.js:92
+#: src/Admin/app/screens/rules/Setup.js:919
+msgid "Set up later"
+msgstr ""
+
+#. translators: 1: rules used, 2: rules the free plan includes.
+#: build/admin/index.js:93
+#: src/Admin/app/screens/rules/RulesScreen.js:198
+#, js-format
+msgid "Free plan: %1$s of %2$s rule used."
+msgstr ""
+
+#. translators: %s: the new rule's name.
+#: build/admin/index.js:94
+#: src/Admin/app/screens/rules/RulesScreen.js:261
+#, js-format
+msgid "Added \"%s\" as a Draft."
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:100
+#: src/Admin/app/screens/rules/RowActions.js:515
+#, js-format
+msgid "Delete \"%s\"?"
+msgstr ""
+
+#: build/admin/index.js:100
+#: src/Admin/app/screens/rules/RowActions.js:528
+msgid "Delete rule"
+msgstr ""
+
+#. translators: %s: the rule's name.
+#: build/admin/index.js:101
+#: src/Admin/app/screens/rules/RowActions.js:551
+#, js-format
+msgid "Deleted \"%s\"."
+msgstr ""
+
+#. translators: 1: the rule's name, 2: its new position, 3: number of rules.
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/ReorderControls.js:114
+#, js-format
+msgid "Moved \"%1$s\" to position %2$s of %3$s."
+msgstr ""
+
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/ReorderControls.js:143
+msgid "Order saved."
+msgstr ""
+
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/ReorderControls.js:153
+msgid "Couldn't save the new order. The previous order is back."
+msgstr ""
+
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/RulesScreen.js:367
+#: src/Admin/app/screens/rules/RulesScreen.js:517
+msgid "Couldn't load your rules. Check your connection and try again."
+msgstr ""
+
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/RulesScreen.js:484
+msgid "Each rule says what readers see, where in the post, and which posts it shows on."
+msgstr ""
+
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/RulesScreen.js:490
+msgid "Rules are checked top to bottom. For each placement, the first rule that matches a post is used."
+msgstr ""
+
+#: build/admin/index.js:102
+#: src/Admin/app/screens/rules/RulesScreen.js:497
+msgid "Drag a rule, or use its arrows, to change the order."
+msgstr ""
+
+#: build/admin/index.js:103
+#: src/Admin/app/screens/style/ColoursSection.js:160
+msgid "Custom colour."
+msgstr ""
+
+#: build/admin/index.js:103
+#: src/Admin/app/screens/style/ColoursSection.js:161
+msgid "Uses the preset's colour."
+msgstr ""
+
+#. translators: %s: a style name such as "Soft".
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:204
+#, js-format
+msgid "Optional. Leave a colour empty to use the %s colour."
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:210
+msgid "Pick a style above to set colours."
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:247
+msgid "Turn on accessible markup"
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:254
+msgid "Custom colours show only with the accessible markup. With the 1.4 markup the preset colours are used."
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:35
+msgid "Links"
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/ColoursSection.js:287
+msgid "No rule uses the site style yet, so these colours show nowhere. Set a rule's style to \"Use the site style\" in the rule editor."
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/MarkupSection.js:42
+msgid "Markup"
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/MarkupSection.js:50
+msgid "Marks each disclosure as a note for screen readers, adds the visible label (for example \"Affiliate disclosure:\") and uses colours your theme can adjust."
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/MarkupSection.js:66
+msgid "Each disclosure prints:"
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/MarkupSection.js:70
+msgid "Each disclosure prints (1.4 markup):"
+msgstr ""
+
+#: build/admin/index.js:104
+#: src/Admin/app/screens/style/PresetTiles.js:160
+msgid "Default"
+msgstr ""
+
+#. translators: %s: the style's 1.x name, such as "Boxed".
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/PresetTiles.js:170
+#, js-format
+msgid "was %s"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/PresetTiles.js:182
+msgid "Prints no style class, as in 1.4. Your theme decides how it looks."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/RulesUsing.js:118
+msgid "Couldn't load your rules. Your style is not affected."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/RulesUsing.js:127
+msgid "No rules yet. The first one will use this style."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/RulesUsing.js:139
+#: src/Admin/app/screens/style/StyleScreen.js:97
+msgid "No rule uses the site style."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/RulesUsing.js:182
+msgid "Rules using it"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:297
+msgid "Accessible markup is on."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:298
+msgid "Accessible markup is off."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:301
+msgid "Site style changed. Accessible markup is on."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:305
+msgid "Site style changed. Accessible markup is off."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:542
+msgid "Default style"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:549
+#: src/Admin/app/screens/style/StyleScreen.js:555
+msgid "Preview on"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:564
+msgid "Light theme"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:571
+msgid "Dark theme"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:581
+msgid "Every rule set to \"Use the site style\" looks like this. New rules use it too."
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:431
+msgid "Change the site style?"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:432
+msgid "Change style"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:435
+msgid "Turn on Accessible markup?"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:436
+msgid "Turn off Accessible markup?"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:441
+msgid "Turn on Accessible markup"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:442
+msgid "Turn off Accessible markup"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:445
+msgid "Change the site style and the markup?"
+msgstr ""
+
+#: build/admin/index.js:105
+#: src/Admin/app/screens/style/StyleScreen.js:449
+msgid "Change style and markup"
+msgstr ""
+
+#. translators: 1: number of rules, 2: number of those that are Live.
+#: build/admin/index.js:106
+#: src/Admin/app/screens/style/StyleScreen.js:101
+#, js-format
+msgid "%1$s rule uses the site style (%2$s of them Live)."
+msgid_plural "%1$s rules use the site style (%2$s of them Live)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:107
+#: src/Admin/app/screens/style/StyleScreen.js:114
+#, js-format
+msgid "Readers see the new look on %s right away."
+msgstr ""
+
+#: build/admin/index.js:107
+#: src/Admin/app/screens/style/StyleScreen.js:120
+msgid "No published post shows it yet, so readers see no change now."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:108
+#: src/Admin/app/screens/style/StyleScreen.js:142
+#, js-format
+msgid "Every disclosure's HTML changes back to the 1.4 markup on %s: no note for screen readers, no visible label, and site colours stop applying."
+msgstr ""
+
+#. translators: %s: number of posts, for example "3 posts".
+#: build/admin/index.js:109
+#: src/Admin/app/screens/style/StyleScreen.js:153
+#, js-format
+msgid "Every disclosure's HTML changes on %s: each one is marked as a note for screen readers and gets a visible label."
+msgstr ""
+
+#: build/admin/index.js:109
+#: src/Admin/app/screens/style/StyleScreen.js:162
+msgid "Your site was upgraded from an earlier version. Theme or custom CSS aimed at the old wrapper (#wpadc-wrapper) may stop applying, so check a post afterwards."
+msgstr ""
+
+#: build/admin/index.js:109
+#: src/Admin/app/screens/style/StyleScreen.js:504
+msgid "Site style changed."
+msgstr ""
+
+#: build/admin/index.js:109
+#: src/Admin/app/screens/style/StyleScreen.js:360
+msgid "Your changes to the site style since the last save are lost."
+msgstr ""
+
+#: build/admin/index.js:109
+#: src/Admin/app/screens/style/StyleScreen.js:641
+msgid "How disclosures look on your site. Each rule uses this unless you give it its own style."
+msgstr ""
+
+#: build/admin/index.js:109
+#: src/Admin/app/screens/style/StyleScreen.js:648
+msgid "Couldn't load the site style. Check your connection and try again."
+msgstr ""
+
+#. translators: %s: number of rules, formatted.
+#: build/admin/index.js:110
+#: src/Admin/app/screens/tools/BackupCard.js:34
+#, js-format
+msgid "%s rule"
+msgid_plural "%s rules"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:110
+#: src/Admin/app/screens/tools/BackupCard.js:90
+msgid "Restore undone."
+msgstr ""
+
+#: build/admin/index.js:110
+#: src/Admin/app/screens/tools/BackupCard.js:93
+msgid "Couldn't undo the restore. Your rules weren't changed."
+msgstr ""
+
+#: build/admin/index.js:110
+#: src/Admin/app/screens/tools/BackupCard.js:209
+msgid "Couldn't load the last backup."
+msgstr ""
+
+#: build/admin/index.js:110
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/BackupCard.js:191
+#: src/Admin/app/screens/tools/ImportCard.js:116
+msgid "Couldn't download the backup. Try again."
+msgstr ""
+
+#: build/admin/index.js:110
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/BackupCard.js:255
+#: src/Admin/app/screens/tools/ImportCard.js:138
 msgid "Download backup"
 msgstr ""
 
-#: src/Tools/ui/ImportSection.js:319
-msgid "These rules could not be imported:"
+#. translators: %s: number of rules on the site now, formatted.
+#: build/admin/index.js:111
+#: src/Admin/app/screens/tools/BackupCard.js:119
+#, js-format
+msgid "Your current %s rule is replaced"
+msgid_plural "Your current %s rules are replaced"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of rules in the backup, formatted.
+#: build/admin/index.js:112
+#: src/Admin/app/screens/tools/BackupCard.js:129
+#, js-format
+msgid "by the %s rule saved"
+msgid_plural "by the %s rules saved"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Your current N rules are replaced", 2: "by the M rules saved", 3: the backup date, for example "29 Nov 2026, 15:42".
+#: build/admin/index.js:113
+#: src/Admin/app/screens/tools/BackupCard.js:140
+#, js-format
+msgid "%1$s %2$s on %3$s."
 msgstr ""
 
-#: src/Tools/ui/ImportSection.js:345
-msgid "Replace all rules?"
+#. translators: 1: "Your current N rules are replaced", 2: "by the M rules saved".
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:147
+#, js-format
+msgid "%1$s %2$s in the backup."
 msgstr ""
 
-#: src/Tools/ui/ImportSection.js:355
-msgid "A backup of the current rules and settings is created automatically first."
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:154
+msgid "Rules that use Premium settings come back as they were and keep showing. To change them later, pick free options or renew."
 msgstr ""
 
-#: src/Tools/ui/ImportSection.js:368
-msgid "Yes, replace"
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:162
+msgid "Restore the backup?"
 msgstr ""
 
-#: src/Tools/ui/index.js:11
-msgid "WP Affiliate Disclosure — Tools"
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:164
+msgid "Restore backup"
 msgstr ""
 
-#: src/Tools/ui/PreviewTable.js:29
-msgid "Rules to import"
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:267
+msgid "Restore"
 msgstr ""
 
-#: src/Tools/ui/PreviewTable.js:42
-msgid "Rules skipped"
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:272
+msgid "Restoring swaps: the rules you have now become the backup, so you can undo it."
 msgstr ""
 
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:229
+msgid "No backup yet. A Replace import saves your rules here first."
+msgstr ""
+
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:220
+msgid "Loading the last backup…"
+msgstr ""
+
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/BackupCard.js:288
+msgid "Last backup"
+msgstr ""
+
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/ExportCard.js:37
+msgid "Export file ready."
+msgstr ""
+
+#: build/admin/index.js:114
+#: src/Admin/app/screens/tools/ExportCard.js:52
+msgid "Export"
+msgstr ""
+
+#. translators: %s: number of rules, formatted.
+#: build/admin/index.js:115
+#: src/Admin/app/screens/tools/ExportCard.js:57
+#, js-format
+msgid "Saves your %s rule, the site style and the markup setting in one export file. Use it to copy your setup to another site."
+msgid_plural "Saves your %s rules, the site style and the markup setting in one export file. Use it to copy your setup to another site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:115
+#: src/Admin/app/screens/tools/ExportCard.js:77
+msgid "Couldn't create the export file. Nothing on your site changed."
+msgstr ""
+
+#: build/admin/index.js:115
+#: src/Admin/app/screens/tools/ExportCard.js:90
+msgid "Download export file"
+msgstr ""
+
+#: build/admin/index.js:115
+#: src/Admin/app/screens/tools/ImportReview.js:152
+msgid "Renamed"
+msgstr ""
+
+#. translators: %s: the name the rule gets, for example "Main disclosure (2)".
+#: build/admin/index.js:116
+#: src/Admin/app/screens/tools/ImportReview.js:155
+#, js-format
+msgid "Imported as \"%s\""
+msgstr ""
+
+#: build/admin/index.js:116
+#: src/Admin/app/screens/tools/ImportReview.js:203
+msgid "Not in the file. Saved in the backup first."
+msgstr ""
+
+#: build/admin/index.js:116
+#: src/Admin/app/screens/tools/ImportReview.js:215
+msgid "Not imported"
+msgstr ""
+
+#: build/admin/index.js:116
+#: src/Admin/app/screens/tools/ImportReview.js:226
+msgid "Changed by plan"
+msgstr ""
+
+#. translators: 1: file name, 2: the mode, Merge or Replace.
+#: build/admin/index.js:117
+#: src/Admin/app/screens/tools/ImportReview.js:50
+#, js-format
+msgid "Review: %1$s · %2$s"
+msgstr ""
+
+#: build/admin/index.js:117
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:491
+#: src/Admin/app/screens/tools/ImportReview.js:53
+msgid "Replace"
+msgstr ""
+
+#: build/admin/index.js:117
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:479
+#: src/Admin/app/screens/tools/ImportReview.js:54
+msgid "Merge"
+msgstr ""
+
+#. translators: 1: rules added, 2: rules changed, 3: rules removed.
+#: build/admin/index.js:118
+#: src/Admin/app/screens/tools/ImportReview.js:69
+#, js-format
+msgid "%1$s added · %2$s changed · %3$s removed"
+msgstr ""
+
+#. translators: %s: number of rules the import adds.
+#: build/admin/index.js:119
+#: src/Admin/app/screens/tools/ImportReview.js:80
+#, js-format
+msgid "%s to add"
+msgstr ""
+
+#. translators: %s: number of rules that get "(2)" added to their name.
+#: build/admin/index.js:120
+#: src/Admin/app/screens/tools/ImportReview.js:91
+#, js-format
+msgid "%s renamed"
+msgstr ""
+
+#. translators: 1: a setting name in lower case, for example "site style", 2: the value now, 3: the value in the file.
+#: build/admin/index.js:121
+#: src/Admin/app/screens/tools/ImportReview.js:255
+#, js-format
+msgid "Settings: %1$s %2$s → %3$s."
+msgstr ""
+
+#. translators: 1: a setting name, for example "Accessible markup", 2: the value now, 3: the value in the file.
+#: build/admin/index.js:122
+#: src/Admin/app/screens/tools/ImportReview.js:265
+#, js-format
+msgid "%1$s %2$s → %3$s."
+msgstr ""
+
+#: build/admin/index.js:122
+#: src/Admin/app/screens/tools/ImportReview.js:338
+msgid "What the import changes"
+msgstr ""
+
+#: build/admin/index.js:122
+#: src/Admin/app/screens/tools/ImportReview.js:355
+msgid "Detail"
+msgstr ""
+
+#. translators: 1: number of rules, 2: their names in quotes, separated by commas.
+#: build/admin/index.js:123
+#: src/Admin/app/screens/tools/ImportReview.js:383
+#, js-format
+msgid "%1$s rule is the same in the file: %2$s."
+msgid_plural "%1$s rules are the same in the file: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:123
+#: src/Admin/app/screens/tools/ImportReview.js:404
+msgid "Changing the mode above re-runs this review."
+msgstr ""
+
+#. translators: %s: number of minutes left, formatted.
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportReview.js:411
+#, js-format
+msgid "This review expires in %s minute."
+msgid_plural "This review expires in %s minutes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:78
+#: src/Admin/app/screens/tools/ImportReview.js:419
+msgid "This review has expired. Choose \"Review import\" to run it again."
+msgstr ""
+
+#: build/admin/index.js:124
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:389
+#: src/Admin/app/screens/tools/ImportReview.js:433
+msgid "Keep my rules"
+msgstr ""
+
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:63
+msgid "Couldn't read this file. Your rules weren't changed."
+msgstr ""
+
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:132
+msgid "View rules"
+msgstr ""
+
+#: build/admin/index.js:124
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:338
+#: src/Admin/app/screens/tools/ImportCard.js:438
+msgid "Couldn't import the file. Your rules weren't changed."
+msgstr ""
+
+#: build/admin/index.js:124
+#: src/Admin/app/screens/tools/ImportCard.js:374
+msgid "Your current rules are saved in a backup first. You can restore them from \"Last backup\" on this screen."
+msgstr ""
+
+#. translators: 1: rules added, 2: rules changed, 3: rules removed.
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:380
+#, js-format
+msgid "%1$s added, %2$s changed, %3$s removed."
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:424
+msgid "Review again"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:455
+msgid "Import"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:458
+msgid "Nothing changes until you confirm the review."
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:467
+msgid "1. What to do with your current rules"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:484
+msgid "Adds the file's rules next to yours. A rule with the same name gets \"(2)\" added."
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:492
+msgid "Your rules become the file's rules. Yours are saved in a backup first, and you can restore them."
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:503
+msgid "2. Choose an export file"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:510
+msgid "Export file"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:525
+msgid "Choose file"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:544
+msgid "Review import"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:552
+msgid "Choose another file"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ImportCard.js:309
+msgid "Import cancelled. Your rules weren't changed."
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/screens/tools/ToolsScreen.js:48
+msgid "Copy your disclosure setup between sites, and undo an import."
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/App.js:180
+msgid "Reload the page"
+msgstr ""
+
+#: build/admin/index.js:125
+#: src/Admin/app/App.js:187
+msgid "Something went wrong showing this page. Reload the page to try again."
+msgstr ""
+
+#: build/Blocks/notice/index.js:1
+#: src/Blocks/notice/editorData.js:73
+msgid "Site"
+msgstr ""
+
+#. translators: %s: name of the site's default style, such as Soft.
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:76
+#, js-format
+msgid "Site style (%s)"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:85
+msgid "Custom"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:151
+msgid "Own"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:152
+#: src/Blocks/notice/editorData.js:153
+msgid "Own text"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:156
+msgid "FTC template"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:157
+#: src/Blocks/notice/editorData.js:158
+msgid "General FTC template"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:161
+msgid "Amazon template"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:162
+#: src/Blocks/notice/editorData.js:163
+msgid "Amazon Associates template"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:167
+msgid "Use a rule's text and style"
+msgstr ""
+
+#: build/Blocks/notice/index.js:2
+#: src/Blocks/notice/editorData.js:168
+msgid "Rule's text and style"
+msgstr ""
+
+#. translators: %s: template name, General FTC or Amazon Associates.
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/useRules.js:137
+#, js-format
+msgid "Text replaced with the %s template."
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/inspector.js:83
+msgid "While it has text, the automatic disclosure is not added to this post."
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/inspector.js:94
+msgid "Uses the linked rule's style."
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/LinkedRule.js:32
+msgid "Rule not available"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/LinkedRule.js:37
+msgid "Choose a rule"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/edit.js:96
+#: src/Blocks/notice/LinkedRule.js:46
+msgid "Could not load rules."
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/LinkedRule.js:48
+msgid "Retry"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/LinkedRule.js:55
+msgid "Linked to rule"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/LinkedRule.js:82
+msgid "Uses the rule's text and style. The rule's placement doesn't apply: the block shows here."
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/StatusChip.js:34
+msgid "mobile"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/StatusChip.js:35
+msgid "tablet"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/StatusChip.js:36
+msgid "desktop"
+msgstr ""
+
+#: build/Blocks/notice/index.js:3
+#: src/Blocks/notice/StatusChip.js:40
+msgid "some screen sizes"
+msgstr ""
+
+#: build/Blocks/notice/index.js:4
+#: src/Blocks/notice/StatusChip.js:67
+msgid "Replaces the automatic disclosure on this post"
+msgstr ""
+
+#: build/Blocks/notice/index.js:4
+#: src/Blocks/notice/StatusChip.js:76
+msgid "Not before the post content: the automatic disclosure still shows on posts that have one."
+msgstr ""
+
+#: build/Blocks/notice/index.js:4
+#: src/Blocks/notice/StatusChip.js:85
+msgid "Empty: until it has text, the automatic disclosure shows instead."
+msgstr ""
+
+#: build/Blocks/notice/index.js:4
+#: src/Blocks/notice/StatusChip.js:94
+msgid "The linked rule is missing, a Draft or has no text, so this block shows nothing. The automatic disclosure shows instead."
+msgstr ""
+
+#: build/Blocks/notice/index.js:4
+#: src/Blocks/notice/StatusChip.js:103
+msgid "Hidden, so it counts as absent and the automatic disclosure shows."
+msgstr ""
+
+#. translators: %s: screen sizes the block is hidden on, such as "mobile".
+#: build/Blocks/notice/index.js:5
+#: src/Blocks/notice/StatusChip.js:114
+#, js-format
+msgid "Hidden on %s, so the automatic disclosure also shows there."
+msgstr ""
+
+#. translators: %s: current text source, such as Own or FTC template.
+#: build/Blocks/notice/index.js:8
+#: src/Blocks/notice/editorData.js:196
+#, js-format
+msgid "Text: %s"
+msgstr ""
+
+#. translators: %s: current text source, such as Own text.
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/editorData.js:201
+#, js-format
+msgid "Text source: %s"
+msgstr ""
+
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/toolbar.js:91
+msgid "Style: from the rule"
+msgstr ""
+
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/toolbar.js:109
+msgid "Text source"
+msgstr ""
+
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/edit.js:84
+msgid "Choose a rule below."
+msgstr ""
+
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/edit.js:107
+msgid "The linked rule has no text."
+msgstr ""
+
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/edit.js:97
+msgid "The linked rule is not available."
+msgstr ""
+
+#: build/Blocks/notice/index.js:9
+#: src/Blocks/notice/edit.js:206
+msgid "Type your disclosure. Until it has text, the automatic disclosure shows instead."
+msgstr ""
+
+#. translators: %s: rule name and its placements.
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:74
+#, js-format
+msgid "%s (opens in a new tab)"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:108
+#: src/Editor/sidebar/StatusCard.js:174
+msgid "No disclosure on this post."
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:123
+msgid "Couldn't check this post. Your edits are still here."
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:137
+#: src/Editor/sidebar/StatusCard.js:164
+msgid "What shows on this post"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:145
+msgid "Checking what shows on this post…"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:181
+msgid "Why:"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:188
+msgid "Preview of the automatic disclosure"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:200
+msgid "Automatic"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:210
+msgid "Override"
+msgstr ""
+
+#: build/editor/sidebar.js:5
+#: src/Editor/sidebar/StatusCard.js:216
+msgid "Based on your unsaved edits."
+msgstr ""
+
+#. translators: %s: placement, for example "After paragraph 1".
+#: build/editor/sidebar.js:6
+#: src/Editor/sidebar/OverrideControls.js:153
+#, js-format
+msgid "%s (Premium)"
+msgstr ""
+
+#. translators: %s: placement, for example "After paragraph 2".
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:175
+#, js-format
+msgid "%s is a Premium placement."
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:216
+msgid "Overrides reset. This post follows the rule again."
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:241
+msgid "Reset to rule"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:257
+msgid "Edit override"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:258
+msgid "Customize for this post"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:270
+msgid "Override for this post"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:277
+msgid "Don't add the automatic disclosure to this post"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:299
+msgid "Disclosure text for this post"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:303
+msgid "Applies to every rule that matches this post. Leave it empty to use the rule's text."
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:307
+msgid "Uses the rule's text"
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:332
+msgid "Replaces every placement of the matching rules on this post. \"Shortcode only\" means no automatic disclosure."
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:350
+msgid "After paragraph 1–3 and Shortcode only need Premium."
+msgstr ""
+
+#: build/editor/sidebar.js:7
+#: src/Editor/sidebar/OverrideControls.js:371
+msgid "Done"
+msgstr ""
+
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block title"
-msgid "Affiliate Disclosure"
+msgid "WP Affiliate Disclosure"
 msgstr ""
 
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block description"
-msgid "Display an FTC-compliant affiliate disclosure statement."
+msgid "Shows your affiliate disclosure here. Replaces the automatic disclosure on this post once it has text. Two disclosure patterns are under Patterns."
 msgstr ""
 
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block keyword"
 msgid "affiliate"
 msgstr ""
 
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block keyword"
 msgid "disclosure"
 msgstr ""
 
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block keyword"
 msgid "ftc"
 msgstr ""
 
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block keyword"
 msgid "amazon"
 msgstr ""
 
+#: build/Blocks/notice/block.json
 #: src/Blocks/notice/block.json
 msgctxt "block keyword"
-msgid "disclaimer"
+msgid "notice"
 msgstr ""

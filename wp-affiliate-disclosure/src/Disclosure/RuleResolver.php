@@ -2,13 +2,15 @@
 declare(strict_types=1);
 namespace WPADC\Disclosure;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Adapter over the legacy wpadc CPT rule storage.
  *
  * The front end renders through the v1.4 path (WPADC_Disclosure_Statement::render()).
  * This class answers the same question for a post outside the global query, for
  * the editor sidebar (ResolveController) and for bound blocks (find()). Its
- * matching mirrors includes/disclosure_statement/controller.php (fix 03.4).
+ * matching is \WPADC\Disclosure\Matcher, shared with includes/disclosure_statement/controller.php.
  */
 final class RuleResolver {
 
@@ -16,8 +18,7 @@ final class RuleResolver {
     const NON_AUTO_POSITIONS = array( 'shortcode', 'widget' );
 
     /**
-     * The first rule (v1.4 model order: free = first rule only, premium = all
-     * by priority) that matches the post, regardless of its positions.
+     * The first Live rule (ENG-4 order, every tier) that matches the post, regardless of its positions.
      * Use auto_positions() to learn whether it inserts automatically.
      *
      * @param int $post_id
@@ -82,99 +83,27 @@ final class RuleResolver {
     }
 
     /**
-     * Whether a rule array matches a post. Same checks, same comparisons as
-     * WPADC_Disclosure_Statement::render() on a singular view of $post.
+     * Whether a rule array matches a post: Matcher code `match` (ENG-7 (b)–(e)),
+     * the same test WPADC_Disclosure_Statement::render() applies on a
+     * singular view of $post.
      *
      * @param array    $rule
      * @param \WP_Post $post
      * @return bool
      */
     private static function rule_matches( array $rule, \WP_Post $post ): bool {
-        if ( empty( $rule['disclosure_statement'] ) ) {
-            return false;
-        }
-
-        // Post type: v1.4 needs a non-empty list; an empty list matches nothing.
-        $post_types = ! empty( $rule['post_type'] ) ? explode( ',', (string) $rule['post_type'] ) : array();
-        $type_match = false;
-        foreach ( $post_types as $post_type ) {
-            if ( '' !== $post_type && $post_type === $post->post_type ) {
-                $type_match = true;
-                break;
-            }
-        }
-        if ( ! $type_match ) {
-            return false;
-        }
-
-        $condition = (string) ( $rule['condition'] ?? '' );
-        if ( 'ids' === $condition ) {
-            if ( empty( $rule['ids'] ) ) {
-                return false;
-            }
-            // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- loose on purpose, as in v1.4.
-            if ( ! in_array( $post->ID, explode( ',', (string) $rule['ids'] ) ) ) {
-                return false;
-            }
-        } elseif ( 'taxonomy' === $condition ) {
-            if ( ! self::post_has_term_slug( $post, explode( ',', (string) ( $rule['taxonomies'] ?? '' ) ) ) ) {
-                return false;
-            }
-        }
-
-        return ! self::is_excluded( $rule, $post );
+        return Matcher::MATCH === Matcher::evaluate( $rule, $post );
     }
 
     /**
-     * Premium exclusions (`exclude_ids`, `exclude_taxonomy`). Read from the same
-     * Freemius global as v1.4, so one stub drives both paths in tests.
+     * The rule's own exception (`exclude_ids`, `exclude_taxonomy`), applied on
+     * every tier (ENG-8, RP-9).
      *
      * @param array    $rule
      * @param \WP_Post $post
      * @return bool
      */
     private static function is_excluded( array $rule, \WP_Post $post ): bool {
-        global $wp_affiliate_disclosure_fs;
-        if ( ! is_object( $wp_affiliate_disclosure_fs )
-            || ! $wp_affiliate_disclosure_fs->is__premium_only()
-            || ! $wp_affiliate_disclosure_fs->can_use_premium_code() ) {
-            return false;
-        }
-
-        $filter = (string) ( $rule['advanced_filter'] ?? '' );
-        if ( 'exclude_ids' === $filter ) {
-            if ( empty( $rule['excludes_ids'] ) ) {
-                return false;
-            }
-            // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- loose on purpose, as in v1.4.
-            return in_array( $post->ID, explode( ',', (string) $rule['excludes_ids'] ) );
-        }
-        if ( 'exclude_taxonomy' === $filter ) {
-            return self::post_has_term_slug( $post, explode( ',', (string) ( $rule['exclude_taxonomies'] ?? '' ) ) );
-        }
-        return false;
-    }
-
-    /**
-     * Whether the post has a term (any taxonomy of its type) whose slug is listed.
-     *
-     * @param \WP_Post $post
-     * @param string[] $slugs
-     * @return bool
-     */
-    private static function post_has_term_slug( \WP_Post $post, array $slugs ): bool {
-        foreach ( get_object_taxonomies( $post->post_type ) as $taxonomy ) {
-            $terms = wp_get_post_terms( $post->ID, $taxonomy );
-            if ( ! is_array( $terms ) ) {
-                continue;
-            }
-            foreach ( $terms as $term ) {
-                // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- loose on purpose, as in v1.4.
-                if ( $term->slug && in_array( $term->slug, $slugs ) ) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return Matcher::is_excluded( $rule, $post );
     }
 }

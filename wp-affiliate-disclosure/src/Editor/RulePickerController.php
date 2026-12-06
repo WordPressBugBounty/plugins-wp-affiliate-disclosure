@@ -2,6 +2,11 @@
 declare(strict_types=1);
 namespace WPADC\Editor;
 
+defined( 'ABSPATH' ) || exit;
+
+use WPADC\Blocks\NoticeRenderer;
+use WPADC\Disclosure\RuleResolver;
+use WPADC\Styling\StyleResolver;
 use WP_Error;
 use WP_Query;
 use WP_REST_Request;
@@ -12,8 +17,12 @@ use WP_REST_Server;
  * Read-only rule list for the block inspector's rule picker (fix 04.1, D9).
  *
  * `GET /wpadc/v1/rules/picker`, gated on `edit_posts`, returns only
- * `{ id, title, preview, text, status }` per published rule. The `wpadc` post type
- * stays out of `/wp/v2`, and the `manage_options` CRUD route
+ * `{ id, title, preview, text, html, label, preset, style, status }` per
+ * published rule: `text` is the rule's full text sanitized with
+ * `wp_kses_post`, `html` the same as the front end prints it, `preset` and
+ * `style` the resolved style of a linked block (ED-10). Draft rules are not
+ * listed, so their text never reaches `edit_posts` users. The `wpadc` post
+ * type stays out of `/wp/v2`, and the `manage_options` CRUD route
  * `/wpadc/v1/rules` (RulesController) is unchanged.
  */
 final class RulePickerController {
@@ -74,12 +83,25 @@ final class RulePickerController {
         foreach ( $query->posts as $post ) {
             $id        = (int) $post->ID;
             $statement = (string) get_post_meta( $id, '_wpadc_disclosure_statement', true );
+            $rule      = RuleResolver::find( $id );
+            $view      = $rule ? NoticeRenderer::linked_view( $rule ) : array(
+                'html'   => wpautop( wp_kses_post( $statement ) ),
+                'preset' => '',
+                'site'   => false,
+                'style'  => '',
+            );
             $items[] = [
                 'id'      => $id,
                 'title'   => wp_specialchars_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES ),
                 'preview' => TextPreview::excerpt( $statement, 120 ),
-                // Full plain text for the block's saved fallback copy (shown only when the plugin is inactive).
-                'text'    => TextPreview::excerpt( $statement, 0 ),
+                // Full text, sanitized: the canvas of a linked block and the block's saved fallback copy read it.
+                'text'    => wp_kses_post( $rule ? $rule->text : $statement ),
+                'html'    => $view['html'],
+                'label'   => StyleResolver::label( $id ),
+                'preset'  => $view['preset'],
+                // The rule follows the site style: the canvas marks the box `wpadc-style-site` (accessible markup).
+                'site'    => $view['site'],
+                'style'   => $view['style'],
                 'status'  => (string) $post->post_status,
             ];
         }

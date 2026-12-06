@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace WPADC\Disclosure;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Value object representing a matched disclosure rule.
  *
